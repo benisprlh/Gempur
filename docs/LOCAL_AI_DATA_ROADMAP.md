@@ -62,3 +62,9 @@ Halaman paper Amikom tidak menautkan rilis dataset hostname yang dapat diverifik
 ## Pemeriksaan 26 November 2026
 
 Landing Amikom masih menyatakan download data belum tersedia; COMNETS masih restricted dan metadata sesi trafik belum menyediakan label hostname/kontrol negatif independen yang diperlukan. Tidak ada impor/kontak atau training. [Amikom](https://hostjournals.com/bulletincsr/article/view/586) · [COMNETS](https://zenodo.org/records/15233150). Tool [audit review](DOMAIN_REVIEW_AUDIT.md) kini menyiapkan pemeriksaan struktural catatan berikutnya, bukan solusi perolehan label. Lisensi artikel tidak otomatis melisensikan dataset; SPDX yang dicatat adalah assertion operator.480 kandidat tetap pending.
+
+## Pemeriksaan 29 November 2026
+
+[Wikidata structured data](https://www.wikidata.org/wiki/Wikidata:Licensing) memakai CC0, sehingga dapat menjadi sumber kandidat kontrol regional berikutnya. Namun[P856 official website](https://www.wikidata.org/wiki/Property:P856) mencakup URL kini atau dahulu, termasuk instruksi mempertahankan URL yang mati/dibajak. Properti itu bukan label benign, reputasi terkini atau alasan auto-allowlist. Pool Indonesia memerlukan pin revision/timestamp/hash, referensi/rank/qualifier, normalisasi hostname, review status/konten bertanggal serta pemisahan source/time/family sebelum fit. Tidak ada query dataset, impor, anotasi manusia atau training dilakukan pada run ini. Lisensi struktur Wikidata tidak melisensikan ulang konten situs yang ditautkan. V1 dan 480 kandidat tetap beku/pending; label independen0.
+
+COMNETS tetap restricted **walau metadata Rights mencantumkan CC BY4.0**. Akses bytes, format/provenance, label hostname serta kontrol negatif independen belum tersedia untuk evaluasi Gempur. Tidak meminta akses atau menghubungi penulis. Pemeriksaan ulang Amikom timeout; dataset belum berhasil diperoleh, tanpa klaim baru mengenai isi Downloads.

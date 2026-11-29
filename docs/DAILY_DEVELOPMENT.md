@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 29 November 2026 — hasil polling terikat konteks
+
+Kandidat **0.3.14-alpha.1/code17** membatasi pembaruan status error/retry dan reset retry polling ke generasi consent, akun, epoch serta instance layanan yang masih cocok. Pembaruan lokal dijalankan di dalam urutan lock yang sama; callback status/retry lama dilepas bila konteks berubah/tidak terbaca. Batas ini tidak menyelesaikan seluruh jalur sukses, manual stop atau lifecycle Android. [Laporan](development/2026-11-29.md).
+
 ## 28 November 2026 — penghentian autentikasi bersyarat
 
 Kandidat **0.3.13-alpha.1/code16** mengikat pemeriksaan dan mutasi lokal401 dengan coordinator consent, lock akun dan conditional epoch vault. Aktivasi ditolak selama fence milik layanan menunggu cleanup teardown serta efek stop selesai. Ini batas atomik antar-thread dalam proses untuk jalur401, **bukan** transaksi crash-atomic lintas file, jaminan lifecycle OS, atau penyelesaian semua race manual stop. [Laporan](development/2026-11-28.md).

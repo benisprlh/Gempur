@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.14-alpha.1 — 29 November 2026
+
+- Status error dan retry polling/inbox hanya diperbarui bila generasi consent, akun, epoch serta instance layanan tetap cocok pada commit lokal. Hasil lama tidak boleh mengubah retry pilihan baru. Manual stop dan seluruh efek sukses/lifecycle tetap memerlukan review dan QA.
+
 ## 0.3.13-alpha.1 — 28 November 2026
 
 - Conditional401 stop mengikat akun, epoch dan generasi consent; fence pemilik menahan aktivasi sampai cleanup dan efek stop selesai. Rejected instance tidak memiliki cleanup consent. Tidak mengklaim crash atomicity atau QA lifecycle HP.

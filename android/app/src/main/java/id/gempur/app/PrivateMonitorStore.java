@@ -66,6 +66,14 @@ final class PrivateMonitorStore {
 
     long epoch() throws Exception { return transaction(false, value -> value.optLong("epoch", 0)); }
     JSONObject sharing() throws Exception { return transaction(false, value -> copy(value.optJSONObject("sharing"))); }
+    /** Read-only epoch guard: no pruning/write after a local completion has committed. */
+    boolean ifEpochCurrent(long expectedEpoch, PrivateSessionCoordinator.CheckedAction action) throws Exception {
+        synchronized (LOCK) {
+            if (expectedEpoch < 0 || action == null || load().optLong("epoch", 0) != expectedEpoch) return false;
+            return action.run();
+        }
+    }
+
 
     boolean enable(long expectedEpoch, String pairingId, int consentVersion, int automationVersion, JSONArray scopes, String endpoint, String accountId) throws Exception {
         if (pairingId == null || !pairingId.matches("pair_[a-f0-9]{32}") || consentVersion < 1 || automationVersion < 1) {
