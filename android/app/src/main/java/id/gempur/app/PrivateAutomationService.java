@@ -71,11 +71,13 @@ public final class PrivateAutomationService extends Service {
         JSONObject dispatchedAccount = null;
         long dispatchedEpoch = -1;
         long dispatchedGeneration = -1;
+        boolean dispatchedWatching = false;
         try {
             dispatchedGeneration = PrivateMonitoring.authenticationGeneration();
             dispatchedEpoch = PrivateMonitoring.sharingEpoch(this);
             JSONObject grant = PrivateMonitoring.sharing(this);
             boolean watching = PrivateMonitoring.companionWatching(this);
+            dispatchedWatching = watching;
             boolean sharing = grant.optBoolean("enabled");
             if (!sharing && !watching) {
                 PrivateMonitoring.state(this, "local_only", "Deteksi lokal saja; tidak ada pengiriman otomatis ke pendamping.");
@@ -93,22 +95,28 @@ public final class PrivateAutomationService extends Service {
             String role = account.optString("role"); if (role.isEmpty()) role = "participant";
             if (sharing && "participant".equals(role)) upload(account, grant);
             else if (sharing) endGrant(grant);
-            if (watching && "companion".equals(role)) pollCompanion(account);
+            if (watching && "companion".equals(role)) pollCompanion(account, dispatchedEpoch, dispatchedGeneration);
             else if (watching) PrivateMonitoring.setCompanionWatching(this, false);
-            failures = 0; nextAttemptAt = 0;
+            completeOutcome(account, dispatchedEpoch, dispatchedGeneration, watching, () -> { failures = 0; nextAttemptAt = 0; });
         } catch (CompanionClient.ApiException rejected) {
             if (rejected.status == 401) {
                 PrivateMonitoring.stopForAuthenticationIfCurrent(this, dispatchedAccount, dispatchedEpoch,
                         dispatchedGeneration, authenticationStopOwner, () -> instanceAlive.get() && RUNNING.get(),
                         () -> { instanceAlive.set(false); RUNNING.set(false); });
             } else {
-                failures++;
-                nextAttemptAt = SystemClock.elapsedRealtime() + (rejected.status == 429 ? 5 * 60_000 : backoff());
-                PrivateMonitoring.state(this, rejected.status == 429 ? "server_busy" : "server_rejected", "Server belum menerima pembaruan. Proteksi lokal tetap tersedia; periksa koneksi dan izin berbagi.");
+                long completedAt = SystemClock.elapsedRealtime();
+                completeOutcome(dispatchedAccount, dispatchedEpoch, dispatchedGeneration, dispatchedWatching, () -> {
+                    failures++;
+                    nextAttemptAt = completedAt + (rejected.status == 429 ? 5 * 60_000 : backoff());
+                    PrivateMonitoring.state(this, rejected.status == 429 ? "server_busy" : "server_rejected", "Server belum menerima pembaruan. Proteksi lokal tetap tersedia; periksa koneksi dan izin berbagi.");
+                });
             }
         } catch (Exception unavailable) {
-            failures++; nextAttemptAt = SystemClock.elapsedRealtime() + backoff();
-            PrivateMonitoring.state(this, "offline_or_unavailable", "Pembaruan belum tersinkron. Antrean berbatas waktu; tidak ada klaim pendamping sudah menerima.");
+            long completedAt = SystemClock.elapsedRealtime();
+            completeOutcome(dispatchedAccount, dispatchedEpoch, dispatchedGeneration, dispatchedWatching, () -> {
+                failures++; nextAttemptAt = completedAt + backoff();
+                PrivateMonitoring.state(this, "offline_or_unavailable", "Pembaruan belum tersinkron. Antrean berbatas waktu; tidak ada klaim pendamping sudah menerima.");
+            });
         }
     }
 
@@ -156,7 +164,12 @@ public final class PrivateAutomationService extends Service {
                 && account.optString("pendingRevocation").isEmpty() && account.optString("pendingAutomationOffPairing").isEmpty();
     }
 
-    private void pollCompanion(JSONObject account) throws Exception {
+    private boolean completeOutcome(JSONObject account, long epoch, long generation, boolean watching, Runnable completion) {
+        return PrivateMonitoring.completeOutcomeIfCurrent(this, account, epoch, generation, watching,
+                () -> instanceAlive.get() && RUNNING.get(), completion);
+    }
+
+    private void pollCompanion(JSONObject account, long epoch, long generation) throws Exception {
         String pairId = account.optString("pairingId");
         if (!pairId.matches("pair_[a-f0-9]{32}")) {
             PrivateMonitoring.setCompanionWatching(this, false);
@@ -191,23 +204,25 @@ public final class PrivateAutomationService extends Service {
             if (detectionInboxRetry.canAttempt(SystemClock.elapsedRealtime())) {
                 try {
                     inbox = api.requestPinned("GET", "/api/detections?pairingId=" + pairId, null, account);
-                    detectionInboxRetry.succeeded();
+                    if (!completeOutcome(account, epoch, generation, true, detectionInboxRetry::succeeded)) return;
                 } catch (CompanionClient.ApiException rejected) {
                     if (rejected.status == 401) throw rejected; // Expired authentication still stops the session.
-                    detectionInboxRetry.failed(SystemClock.elapsedRealtime(), rejected.status);
+                    long completedAt = SystemClock.elapsedRealtime();
+                    if (!completeOutcome(account, epoch, generation, true, () -> detectionInboxRetry.failed(completedAt, rejected.status))) return;
                 } catch (Exception unavailable) {
-                    detectionInboxRetry.failed(SystemClock.elapsedRealtime(), 0);
+                    long completedAt = SystemClock.elapsedRealtime();
+                    if (!completeOutcome(account, epoch, generation, true, () -> detectionInboxRetry.failed(completedAt, 0))) return;
                 }
             }
             if (!watchStillCurrent(account)) return;
             if (inbox == null) {
-                PrivateMonitoring.state(this, "companion_inbox_deferred", "Bantuan/koreksi diperiksa. Inbox temuan belum tersedia; retry inbox terpisah dari bantuan. Notifikasi tetap dapat tertunda.");
+                completeOutcome(account, epoch, generation, true, () -> PrivateMonitoring.state(this, "companion_inbox_deferred", "Bantuan/koreksi diperiksa. Inbox temuan belum tersedia; retry inbox terpisah dari bantuan. Notifikasi tetap dapat tertunda."));
                 return;
             }
             // Storage/notification errors stay outside the fetch catch, so they are never treated as received.
             postDetectionSummary(account, pairId, inbox, store, notified);
         }
-        PrivateMonitoring.state(this, "companion_polling", "Pendamping diperiksa berkala sekitar 30 detik saat layanan terlihat. Notifikasi dapat tertunda.");
+        completeOutcome(account, epoch, generation, true, () -> PrivateMonitoring.state(this, "companion_polling", "Pendamping diperiksa berkala sekitar 30 detik saat layanan terlihat. Notifikasi dapat tertunda."));
     }
 
     private void postCompanionRequests(JSONObject account, String pairId, JSONObject dashboard,

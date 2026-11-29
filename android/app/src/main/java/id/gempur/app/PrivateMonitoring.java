@@ -194,6 +194,18 @@ public final class PrivateMonitoring {
         clearAllowances(context);
     }
     static long authenticationGeneration() { return PrivateSessionCoordinator.INSTANCE.generation(); }
+    /** Binds retry/status only. Unreadable or obsolete contexts publish no unbound fallback status. */
+    static boolean completeOutcomeIfCurrent(Context context, JSONObject account, long epoch, long generation, boolean watching,
+            java.util.function.BooleanSupplier serviceCurrent, Runnable completion) {
+        if (!BuildConfig.PRIVATE_BUILD || account == null || serviceCurrent == null) return false;
+        try {
+            return PrivateSessionCoordinator.INSTANCE.completeIfCurrent(generation,
+                    () -> serviceCurrent.getAsBoolean() && companionWatching(context) == watching,
+                    action -> new LocalStore(context).ifRemoteContextCurrent(account,
+                            () -> new PrivateMonitorStore(context).ifEpochCurrent(epoch, action)), completion);
+        } catch (Exception unavailable) { return false; }
+    }
+
     /** Atomically binds only the local conditional mutation; remote revocation still needs proof. */
     static boolean stopForAuthenticationIfCurrent(Context context, JSONObject account, long epoch, long generation,
             Object owner, java.util.function.BooleanSupplier serviceCurrent, Runnable markStopping) {

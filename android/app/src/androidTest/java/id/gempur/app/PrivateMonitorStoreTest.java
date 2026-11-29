@@ -218,4 +218,30 @@ public final class PrivateMonitorStoreTest {
             assertEquals("synthetic-before", tokenInside.get()); assertEquals("synthetic-after", account.get("token"));
         } finally { account.put("endpoint", oldEndpoint); account.put("token", oldToken); }
     }
+    @Test public void boundEpochOutcomeRejectsOldEpochAndBlocksDisableWriter() throws Exception {
+        enable(PAIR_A, 9); record(store, "fixture-risk.org"); long epoch = store.epoch();
+        assertFalse(store.ifEpochCurrent(epoch - 1, () -> { fail("Old epoch must not apply retry/status"); return true; }));
+        CountDownLatch inside = new CountDownLatch(1), attempted = new CountDownLatch(1), release = new CountDownLatch(1);
+        AtomicReference<Throwable> failure = new AtomicReference<>(); AtomicReference<Long> epochInside = new AtomicReference<>();
+        Thread outcome = new Thread(() -> {
+            try { assertTrue(store.ifEpochCurrent(epoch, () -> {
+                inside.countDown(); assertTrue(release.await(5, java.util.concurrent.TimeUnit.SECONDS));
+                epochInside.set(store.epoch()); return true;
+            })); } catch (Throwable error) { failure.compareAndSet(null, error); }
+        });
+        Thread disable = new Thread(() -> {
+            try { assertTrue(inside.await(5, java.util.concurrent.TimeUnit.SECONDS)); attempted.countDown(); new PrivateMonitorStore(context).disable(); }
+            catch (Throwable error) { failure.compareAndSet(null, error); }
+        });
+        outcome.start(); disable.start();
+        try { assertTrue(attempted.await(5, java.util.concurrent.TimeUnit.SECONDS)); } finally { release.countDown(); }
+        outcome.join(5000); disable.join(5000); assertFalse(outcome.isAlive()); assertFalse(disable.isAlive());
+        if (failure.get() != null) throw new AssertionError(failure.get());
+        assertEquals(Long.valueOf(epoch), epochInside.get());
+        assertFalse(store.ifEpochCurrent(epoch, () -> { fail("Disable must invalidate old outcome"); return true; }));
+        assertEquals(1, store.events().length());
+        assertEquals(PAIR_A, store.pendingServerOff().getString("pairingId"));
+        assertEquals(9, store.pendingServerOff().getInt("automationVersion"));
+    }
+
 }

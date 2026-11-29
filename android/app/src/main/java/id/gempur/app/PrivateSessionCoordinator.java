@@ -8,6 +8,23 @@ final class PrivateSessionCoordinator {
     private Object stopOwner;
     private boolean effectsFinished, teardownFinished;
 
+    interface CheckedAction { boolean run() throws Exception; }
+    interface BoundContext { boolean run(CheckedAction action) throws Exception; }
+
+    /** The bounded completion must only mutate local retry/status, never framework or network state. */
+    boolean completeIfCurrent(long expectedGeneration, java.util.function.BooleanSupplier serviceCurrent,
+            BoundContext context, Runnable completion) throws Exception {
+        synchronized (lock) {
+            if (serviceCurrent == null || context == null || completion == null
+                    || !canStop(expectedGeneration) || !serviceCurrent.getAsBoolean()) return false;
+            return context.run(() -> {
+                if (!canStop(expectedGeneration) || !serviceCurrent.getAsBoolean()) return false;
+                completion.run();
+                return true;
+            });
+        }
+    }
+
     long generation() { synchronized (lock) { return generation; } }
     void requireActivationAllowed() {
         synchronized (lock) {

@@ -80,4 +80,67 @@ public final class PrivateSessionCoordinatorTest {
         if (failure.get() != null) throw new AssertionError(failure.get());
         gate.effectsFinished(owner); gate.requireActivationAllowed();
     }
+    @Test public void currentOutcomeCommitsRetryAndStatusButRejectedContextDoesNeither() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+        DetectionInboxRetry retry = new DetectionInboxRetry(); AtomicReference<String> status = new AtomicReference<>("ready");
+        Runnable failed = () -> { retry.failed(100, 429); status.set("deferred"); };
+        assertFalse(gate.completeIfCurrent(gate.generation(), () -> true, action -> false, failed));
+        assertTrue(retry.canAttempt(100)); assertEquals("ready", status.get());
+        assertTrue(gate.completeIfCurrent(gate.generation(), () -> true, action -> action.run(), failed));
+        assertFalse(retry.canAttempt(300_099)); assertTrue(retry.canAttempt(300_100)); assertEquals("deferred", status.get());
+        assertTrue(gate.completeIfCurrent(gate.generation(), () -> true, action -> action.run(), retry::succeeded));
+        assertTrue(retry.canAttempt(100));
+    }
+    @Test public void staleGenerationDeadOwnerAndPendingFenceCannotReachOutcome() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator(); long old = gate.generation();
+        PrivateSessionCoordinator.BoundContext forbidden = action -> { fail("Obsolete outcome must not enter account/vault context"); return false; };
+        Runnable forbiddenOutcome = () -> fail("Obsolete outcome must not mutate retry/status");
+        gate.activationCommitted();
+        assertFalse(gate.completeIfCurrent(old, () -> true, forbidden, forbiddenOutcome));
+        assertFalse(gate.completeIfCurrent(gate.generation(), () -> false, forbidden, forbiddenOutcome));
+        assertTrue(gate.beginStop(new Object(), gate.generation()));
+        assertFalse(gate.completeIfCurrent(gate.generation(), () -> true, forbidden, forbiddenOutcome));
+    }
+    @Test public void unreadableContextAndOwnerChangeDuringContextDoNotCommit() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator(); Runnable forbidden = () -> fail("Unknown context must not publish fallback state");
+        try {
+            gate.completeIfCurrent(gate.generation(), () -> true, action -> { throw new java.io.IOException("synthetic vault failure"); }, forbidden);
+            fail("Context failure must propagate to the containing facade");
+        } catch (java.io.IOException expected) { assertEquals("synthetic vault failure", expected.getMessage()); }
+        java.util.concurrent.atomic.AtomicBoolean alive = new java.util.concurrent.atomic.AtomicBoolean(true);
+        assertFalse(gate.completeIfCurrent(gate.generation(), alive::get, action -> { alive.set(false); return action.run(); }, forbidden));
+        java.util.concurrent.atomic.AtomicBoolean watching = new java.util.concurrent.atomic.AtomicBoolean(true);
+        assertFalse(gate.completeIfCurrent(gate.generation(), () -> watching.get(),
+                action -> { watching.set(false); return action.run(); }, forbidden));
+        AtomicReference<String> partial = new AtomicReference<>("unchanged");
+        try {
+            gate.completeIfCurrent(gate.generation(), () -> true, action -> action.run(), () -> {
+                partial.set("local-callback-started"); throw new IllegalStateException("synthetic status failure");
+            });
+            fail("Callback error must reach the facade; no rollback is implied");
+        } catch (IllegalStateException expected) { assertEquals("synthetic status failure", expected.getMessage()); }
+        assertEquals("local-callback-started", partial.get());
+    }
+    @Test public void acceptedActivationWaitsUntilCurrentOutcomeCallbackFinishes() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator(); long old = gate.generation();
+        CountDownLatch inside = new CountDownLatch(1), attempted = new CountDownLatch(1), release = new CountDownLatch(1);
+        AtomicReference<Throwable> failure = new AtomicReference<>(); AtomicReference<String> status = new AtomicReference<>("pending");
+        Thread outcome = new Thread(() -> {
+            try { assertTrue(gate.completeIfCurrent(old, () -> true, action -> {
+                inside.countDown(); assertTrue(release.await(5, TimeUnit.SECONDS)); return action.run();
+            }, () -> { assertEquals(old, gate.generation()); status.set("completed-before-activation"); })); }
+            catch (Throwable error) { failure.compareAndSet(null, error); }
+        });
+        Thread activation = new Thread(() -> {
+            try { assertTrue(inside.await(5, TimeUnit.SECONDS)); attempted.countDown();
+                synchronized (gate.lock) { assertEquals("completed-before-activation", status.get()); gate.activationCommitted(); }
+            } catch (Throwable error) { failure.compareAndSet(null, error); }
+        });
+        outcome.start(); activation.start();
+        try { assertTrue(attempted.await(5, TimeUnit.SECONDS)); } finally { release.countDown(); }
+        outcome.join(5000); activation.join(5000); assertFalse(outcome.isAlive()); assertFalse(activation.isAlive());
+        if (failure.get() != null) throw new AssertionError(failure.get());
+        assertFalse(gate.completeIfCurrent(old, () -> true, action -> action.run(), () -> fail("Activation invalidates old completion")));
+    }
+
 }
