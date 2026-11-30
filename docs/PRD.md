@@ -581,3 +581,5 @@ P-FR-21: Hasil/error HTTP diperiksa ulang terhadap8key snapshotakun. Penanganan4
 P-FR-22: Jalur401 privat harus melakukan conditional local mutation yang terserial terhadap penulis akun dan aktivasi consent produksi. Selama teardown/effects pemilik belum selesai, aktivasi baru ditolak dengan pesan coba lagi setelah berhenti; tidak diterima lalu dimatikan cleanup lama. Batasnya dalam proses, bukan crash-atomic lintas vault atau seluruh jalur stop.
 
 P-FR-23: Completion polling untuk status error/backoff, reset retry luar dan retry inbox harus terikat generasi consent,8key akun, epoch vault dan layanan hidup saat commit lokal. Perubahan/tidak terbaca menolak callback tanpa fallback status tak terikat. Uji callback/latch host terpisah dari actual vault/HTTP/lifecycle QA; bukan jaminan seluruh efek sukses/manual stop race-free.
+
+P-FR-24: ACK unggah dan status server_received harus terikat konteks consent/akun/epoch saat mutasi lokal. Grant berbeda atau error penyimpanan tidak menerbitkan sukses. Bukti callback JVM dipisahkan dari actual vault/transport/lifecycle QA.

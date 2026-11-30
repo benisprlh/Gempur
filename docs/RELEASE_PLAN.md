@@ -89,3 +89,5 @@ Kandidat22 November0.3.9/code12 menambah isolasi retry inbox. Pilot14hari tetap 
 28 November: kandidat0.3.13/code16 memperkuat conditional401 dan menahan reaktivasi selama teardown. Pilot14hari tetap belum dimulai; signer asli dan QA2HP harus mencakup lifecycle, storage failure, blocked activation/retry dan manual stop. Tidak ada tanggal publik/Play baru yang dijanjikan.
 
 Per29November, kandidat0.3.14/code17 memperkuat commit status/retry polling terhadap konteks lama. Pilot14hari tetap belum dimulai: signer instalasi asli, dua HP dan QA heldrequest/consent/manualstop/lifecycle masih diperlukan. Tanggal Play tetap belum dijadwalkan; tidak ada pengajuan atau deployment publik.
+
+30 November: kandidat0.3.15/code18 memperkuat ACK unggah. Pilot14hari tetap menunggu signer asli dan QA dua HP; tanggal Play belum dijadwalkan ulang. AAB unsigned bukan pengajuan.

@@ -93,7 +93,7 @@ public final class PrivateAutomationService extends Service {
                 return;
             }
             String role = account.optString("role"); if (role.isEmpty()) role = "participant";
-            if (sharing && "participant".equals(role)) upload(account, grant);
+            if (sharing && "participant".equals(role)) upload(account, grant, dispatchedEpoch, dispatchedGeneration, watching);
             else if (sharing) endGrant(grant);
             if (watching && "companion".equals(role)) pollCompanion(account, dispatchedEpoch, dispatchedGeneration);
             else if (watching) PrivateMonitoring.setCompanionWatching(this, false);
@@ -120,7 +120,7 @@ public final class PrivateAutomationService extends Service {
         }
     }
 
-    private void upload(JSONObject account, JSONObject grant) throws Exception {
+    private void upload(JSONObject account, JSONObject grant, long epoch, long generation, boolean watching) throws Exception {
         PrivateMonitorStore store = new PrivateMonitorStore(this);
         if (!grant.optString("pairingId").equals(account.optString("pairingId"))
                 || !grant.optString("endpoint").equals(account.optString("endpoint")) || !grant.optString("accountId").equals(account.optString("deviceId"))
@@ -140,8 +140,12 @@ public final class PrivateAutomationService extends Service {
             // Only acknowledge IDs from this exact immutable batch; unexpected server IDs cannot mutate other events.
             Set<String> sent = new java.util.HashSet<>(); for (int i = 0; i < events.length(); i++) sent.add(events.getJSONObject(i).getString("eventId"));
             JSONArray checked = new JSONArray(); for (int i = 0; i < accepted.length(); i++) { String id = accepted.getString(i); if (sent.contains(id)) checked.put(id); }
-            store.accepted(grant, checked);
-            PrivateMonitoring.state(this, "server_received", "Server menerima deteksi yang disepakati. Ini belum membuktikan notifikasi terkirim atau dibaca.");
+            PrivateMonitoring.completeUploadIfCurrent(this, account, epoch, generation, watching,
+                    () -> instanceAlive.get() && RUNNING.get(), () -> {
+                        if (!store.accepted(grant, checked)) return false;
+                        PrivateMonitoring.state(this, "server_received", "Server menerima deteksi yang disepakati. Ini belum membuktikan notifikasi terkirim atau dibaca.");
+                        return true;
+                    });
         } catch (CompanionClient.ApiException rejected) {
             if (rejected.status == 400 || rejected.status == 403 || rejected.status == 404 || rejected.status == 409) {
                 endGrant(grant);

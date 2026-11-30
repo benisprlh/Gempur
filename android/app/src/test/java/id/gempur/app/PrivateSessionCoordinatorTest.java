@@ -143,4 +143,34 @@ public final class PrivateSessionCoordinatorTest {
         assertFalse(gate.completeIfCurrent(old, () -> true, action -> action.run(), () -> fail("Activation invalidates old completion")));
     }
 
+    @Test public void checkedStorageCompletionRejectsStaleContextBeforeAckAndStatus() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+        long dispatched = gate.generation(); AtomicReference<String> result = new AtomicReference<>("pending");
+        PrivateSessionCoordinator.CheckedAction ack = () -> { result.set("accepted"); return true; };
+        assertFalse(gate.completeCheckedIfCurrent(dispatched, () -> true, action -> false, ack));
+        assertEquals("pending", result.get());
+        gate.activationCommitted(); // Same account and epoch can still represent a newer local choice.
+        assertFalse(gate.completeCheckedIfCurrent(dispatched, () -> true,
+                action -> { fail("New consent must reject before account/vault callback"); return false; }, ack));
+        assertEquals("pending", result.get());
+        assertTrue(gate.completeCheckedIfCurrent(gate.generation(), () -> true, action -> action.run(), ack));
+        assertEquals("accepted", result.get());
+    }
+    @Test public void checkedStorageFailurePropagatesAndFalseIsNotSuccessfulCompletion() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+        java.io.IOException storageFailure = new java.io.IOException("synthetic ACK write failure");
+        AtomicReference<String> result = new AtomicReference<>("pending");
+        try {
+            gate.completeCheckedIfCurrent(gate.generation(), () -> true, action -> action.run(), () -> {
+                throw storageFailure;
+            });
+            fail("Matching storage failure must reach outer bound error handling");
+        } catch (java.io.IOException expected) { assertSame(storageFailure, expected); }
+        assertEquals("pending", result.get());
+        assertFalse(gate.completeCheckedIfCurrent(gate.generation(), () -> true, action -> action.run(), () -> false));
+        assertEquals("pending", result.get());
+        // Failed callbacks do not create a teardown fence or grant a fresh activation implicitly.
+        gate.requireActivationAllowed(); assertEquals(0, gate.generation());
+    }
+
 }

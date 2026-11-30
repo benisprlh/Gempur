@@ -118,7 +118,7 @@ public final class PrivateMonitorStoreTest {
         JSONObject retry = store.batch(grant).getJSONObject(0);
         assertEquals(first.toString(), retry.toString());
         assertEquals(3, store.events().getJSONObject(0).getInt("count"));
-        store.accepted(grant, new JSONArray().put(first.getString("eventId")));
+        assertTrue(store.accepted(grant, new JSONArray().put(first.getString("eventId"))));
         assertEquals(0, store.batch(grant).length());
     }
     @Test public void revocationInvalidatesLateEnableAndNeverReplaysToNewPair() throws Exception {
@@ -134,7 +134,7 @@ public final class PrivateMonitorStoreTest {
         store.acknowledgeServerOff(pending);
         enable(PAIR_B, 2);
         assertEquals(0, store.batch(store.sharing()).length());
-        store.accepted(oldGrant, new JSONArray().put(oldId));
+        assertFalse(store.accepted(oldGrant, new JSONArray().put(oldId)));
         record(store, "fixture-risk.org");
         JSONObject fresh = store.batch(store.sharing()).getJSONObject(0);
         assertNotEquals(oldId, fresh.getString("eventId"));
@@ -242,6 +242,32 @@ public final class PrivateMonitorStoreTest {
         assertEquals(1, store.events().length());
         assertEquals(PAIR_A, store.pendingServerOff().getString("pairingId"));
         assertEquals(9, store.pendingServerOff().getInt("automationVersion"));
+    }
+
+    @Test public void checkedEpochAckRetainsHistoryAndDoesNotAcknowledgeAfterDisable() throws Exception {
+        enable(PAIR_A, 10); record(store, "fixture-risk.org");
+        JSONObject grant = store.sharing(); long epoch = store.epoch();
+        JSONArray batch = store.batch(grant); String id = batch.getJSONObject(0).getString("eventId");
+        assertFalse(store.accepted(grant, new JSONArray()));
+        assertFalse(store.accepted(grant, new JSONArray().put("unsubmitted-synthetic-id")));
+        assertEquals(1, store.batch(grant).length());
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+        AtomicReference<String> published = new AtomicReference<>("pending");
+        assertTrue(gate.completeCheckedIfCurrent(gate.generation(), () -> true,
+                action -> store.ifEpochCurrent(epoch, action), () -> {
+                    if (!store.accepted(grant, new JSONArray().put(id))) return false;
+                    published.set("server_received"); return true;
+                }));
+        assertEquals("server_received", published.get());
+        assertEquals(1, store.events().length()); assertEquals(0, store.batch(grant).length());
+        store.disable(); JSONObject proof = store.pendingServerOff(); published.set("stopped");
+        assertFalse(gate.completeCheckedIfCurrent(gate.generation(), () -> true,
+                action -> store.ifEpochCurrent(epoch, action), () -> {
+                    published.set("wrong"); return store.accepted(grant, new JSONArray().put(id));
+                }));
+        assertEquals("stopped", published.get()); assertEquals(1, store.events().length());
+        assertEquals(proof.toString(), store.pendingServerOff().toString());
+        assertFalse(store.accepted(grant, new JSONArray().put(id)));
     }
 
 }

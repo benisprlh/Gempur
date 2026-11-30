@@ -1,5 +1,15 @@
 # Release Readiness
 
+## 30 November 2026 — konfirmasi unggah terikat konteks
+
+Kandidat **0.3.15-alpha.1/code18** mengikat ACK lokal dan status penerimaan server ke konteks consent/akun/epoch yang masih cocok. Kesalahan simpan tidak menjadi status sukses. Lingkup ini tidak menyelesaikan seluruh manual stop, notifikasi atau lifecycle Android. [Laporan](development/2026-11-30.md).
+
+| Acceptance P-FR-24 | Bukti | Batas |
+| --- | --- | --- |
+| ACK/status current-context dan checked failure | JVM checked callback + review | Bukan live transport/Android vault |
+| Empty/unknown/stale ACK | Fixture actual vault | Compile-only |
+| Manual stop/notifikasi/lifecycle | PENDING | Belum seluruhnya terserial |
+
 ## 29 November 2026 — hasil polling terikat konteks
 
 Kandidat **0.3.14-alpha.1/code17** membatasi pembaruan status error/retry dan reset retry polling ke generasi consent, akun, epoch serta instance layanan yang masih cocok. Pembaruan lokal dijalankan di dalam urutan lock yang sama; callback status/retry lama dilepas bila konteks berubah/tidak terbaca. Batas ini tidak menyelesaikan seluruh jalur sukses, manual stop atau lifecycle Android. [Laporan](development/2026-11-29.md).
