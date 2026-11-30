@@ -14,13 +14,21 @@ final class PrivateSessionCoordinator {
     /** The bounded completion must only mutate local retry/status, never framework or network state. */
     boolean completeIfCurrent(long expectedGeneration, java.util.function.BooleanSupplier serviceCurrent,
             BoundContext context, Runnable completion) throws Exception {
+        if (completion == null) return false;
+        return completeCheckedIfCurrent(expectedGeneration, serviceCurrent, context, () -> {
+            completion.run(); return true;
+        });
+    }
+
+    /** Checked local storage callbacks propagate failures; false means no successful completion. */
+    boolean completeCheckedIfCurrent(long expectedGeneration, java.util.function.BooleanSupplier serviceCurrent,
+            BoundContext context, CheckedAction completion) throws Exception {
         synchronized (lock) {
             if (serviceCurrent == null || context == null || completion == null
                     || !canStop(expectedGeneration) || !serviceCurrent.getAsBoolean()) return false;
             return context.run(() -> {
                 if (!canStop(expectedGeneration) || !serviceCurrent.getAsBoolean()) return false;
-                completion.run();
-                return true;
+                return completion.run();
             });
         }
     }

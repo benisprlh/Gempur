@@ -155,3 +155,7 @@ Di lab sintetis, tahan401 lalu ubah akun/token, epoch grant, atau pilih consent 
 ## Uji completion polling lama — kandidat0.3.14
 
 Pada lab sintetis, tahan dashboard/inbox request lalu ubah akun/token, consent lokal/watch/sharing pada akun yang sama, atau revoke epoch. Lepaskan request dengan500/429/IOException serta sukses inbox. Periksa status pilihan baru tidak ditimpa error lama dan retry lama tidak menunda pilihan baru. Ulangi setelah stop/destroy/restart serta ketika vault tidak terbaca; HTTP401 tetap jalur conditionalstop terpisah. Catat waktu tiap tahap dan status grant/proof; status HTTP tidak menggantikan acknowledgement server-off. Tes ini belum dijalankan di HP/emulator. Jangan reset/uninstall atau menjalankan fixture destructive pada HP fisik.
+
+## Uji ACK tertahan — kandidat0.3.15
+
+Pada lab sintetis, tahan respons unggah lalu ubah token/akun, pilih consent baru pada akun sama, atau revoke epoch. Lepaskan sukses dan periksa ACK/status lama ditolak. Ulangi dengan kegagalan simpan vault; jangan menampilkan server_received bila ACK lokal gagal. Uji tetap perlu HP/emulator yang disetujui; fixture destructive hanya emulator disposable dengan opt-in, tanpa uninstall/reset HP.

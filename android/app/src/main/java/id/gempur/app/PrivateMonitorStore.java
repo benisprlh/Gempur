@@ -231,16 +231,20 @@ final class PrivateMonitorStore {
         });
     }
 
-    void accepted(JSONObject grant, JSONArray ids) throws Exception {
+    /** True only after a current-grant event matched an accepted ID and the vault write completed. */
+    boolean accepted(JSONObject grant, JSONArray ids) throws Exception {
         Set<String> accepted = new HashSet<>(); for (int i = 0; i < ids.length(); i++) accepted.add(ids.getString(i));
-        transaction(true, value -> {
-            if (!sameGrant(value.optJSONObject("sharing"), grant)) return null;
-            JSONArray events = value.optJSONArray("events"); if (events == null) return null;
+        return transaction(true, value -> {
+            if (!sameGrant(value.optJSONObject("sharing"), grant)) return false;
+            JSONArray events = value.optJSONArray("events"); if (events == null) return false;
+            boolean matched = false;
             for (int i = 0; i < events.length(); i++) {
                 JSONObject event = events.getJSONObject(i);
-                if (sameGrant(event.optJSONObject("grant"), grant) && accepted.contains(event.optString("eventId"))) event.put("pending", false).put("serverAccepted", true);
+                if (sameGrant(event.optJSONObject("grant"), grant) && accepted.contains(event.optString("eventId"))) {
+                    event.put("pending", false).put("serverAccepted", true); matched = true;
+                }
             }
-            return null;
+            return matched;
         });
     }
 

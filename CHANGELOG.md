@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.15-alpha.1 — 30 November 2026
+
+- Konfirmasi unggah lokal dan status penerimaan server hanya diterapkan pada konteks consent/akun/epoch yang masih cocok. Kegagalan simpan ACK tidak boleh memublikasikan sukses; bukan bukti notifikasi dibaca atau revokasi server.
+
 ## 0.3.14-alpha.1 — 29 November 2026
 
 - Status error dan retry polling/inbox hanya diperbarui bila generasi consent, akun, epoch serta instance layanan tetap cocok pada commit lokal. Hasil lama tidak boleh mengubah retry pilihan baru. Manual stop dan seluruh efek sukses/lifecycle tetap memerlukan review dan QA.

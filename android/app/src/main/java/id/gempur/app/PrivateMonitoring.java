@@ -206,6 +206,17 @@ public final class PrivateMonitoring {
         } catch (Exception unavailable) { return false; }
     }
 
+    /** Upload ACK/status only: checked vault failure must reach the bound outer error handler. */
+    static boolean completeUploadIfCurrent(Context context, JSONObject account, long epoch, long generation, boolean watching,
+            java.util.function.BooleanSupplier serviceCurrent, PrivateSessionCoordinator.CheckedAction completion) throws Exception {
+        if (!BuildConfig.PRIVATE_BUILD || account == null || serviceCurrent == null) return false;
+        return PrivateSessionCoordinator.INSTANCE.completeCheckedIfCurrent(generation,
+                () -> serviceCurrent.getAsBoolean() && companionWatching(context) == watching
+                        && localObservationConsent != null && prefs(context).getBoolean("local_enabled", false),
+                action -> new LocalStore(context).ifRemoteContextCurrent(account,
+                        () -> new PrivateMonitorStore(context).ifEpochCurrent(epoch, action)), completion);
+    }
+
     /** Atomically binds only the local conditional mutation; remote revocation still needs proof. */
     static boolean stopForAuthenticationIfCurrent(Context context, JSONObject account, long epoch, long generation,
             Object owner, java.util.function.BooleanSupplier serviceCurrent, Runnable markStopping) {
