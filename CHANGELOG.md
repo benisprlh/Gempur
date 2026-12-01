@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.16-alpha.1 — 1 Desember 2026
+
+- Penghentian grant pada jalur unggah terikat konteks consent/akun/epoch; aktivasi menunggu upaya cleanup allowance selesai. Riwayat dan bukti server-off dipertahankan; bukan jaminan seluruh lifecycle atau cleanup OS.
+
 ## 0.3.15-alpha.1 — 30 November 2026
 
 - Konfirmasi unggah lokal dan status penerimaan server hanya diterapkan pada konteks consent/akun/epoch yang masih cocok. Kegagalan simpan ACK tidak boleh memublikasikan sukses; bukan bukti notifikasi dibaca atau revokasi server.

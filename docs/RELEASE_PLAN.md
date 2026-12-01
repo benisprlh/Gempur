@@ -91,3 +91,5 @@ Kandidat22 November0.3.9/code12 menambah isolasi retry inbox. Pilot14hari tetap 
 Per29November, kandidat0.3.14/code17 memperkuat commit status/retry polling terhadap konteks lama. Pilot14hari tetap belum dimulai: signer instalasi asli, dua HP dan QA heldrequest/consent/manualstop/lifecycle masih diperlukan. Tanggal Play tetap belum dijadwalkan; tidak ada pengajuan atau deployment publik.
 
 30 November: kandidat0.3.15/code18 memperkuat ACK unggah. Pilot14hari tetap menunggu signer asli dan QA dua HP; tanggal Play belum dijadwalkan ulang. AAB unsigned bukan pengajuan.
+
+1 Desember: kandidat0.3.16/code19 memperkuat penghentian grant unggah. Pilot14hari tetap menunggu signer asli dan QA dua HP, termasuk heldresponse/cleanupfailure/aktivasi tertunda. Tanggal Play belum ditetapkan; AAB unsigned bukan pengajuan.

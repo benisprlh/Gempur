@@ -159,3 +159,7 @@ Pada lab sintetis, tahan dashboard/inbox request lalu ubah akun/token, consent l
 ## Uji ACK tertahan — kandidat0.3.15
 
 Pada lab sintetis, tahan respons unggah lalu ubah token/akun, pilih consent baru pada akun sama, atau revoke epoch. Lepaskan sukses dan periksa ACK/status lama ditolak. Ulangi dengan kegagalan simpan vault; jangan menampilkan server_received bila ACK lokal gagal. Uji tetap perlu HP/emulator yang disetujui; fixture destructive hanya emulator disposable dengan opt-in, tanpa uninstall/reset HP.
+
+## Uji grant unggah berakhir — kandidat0.3.16
+
+Pada lab sintetis, tahan respons unggah400/403/404/409 lalu ubah token/akun/consent atau epoch. Pastikan respons lama tidak mematikan grant baru atau menimpa statusnya. Pada konteks cocok, periksa pending server-off dan riwayat tetap ada; coba aktivasi selama cleanup allowance tertahan, lalu ulangi setelah upaya selesai. Uji writer/cleanup/status failure terpisah dan catat hasil sebenarnya; tidak ada klaim pencabutan server hanya dari HTTP error. Langkah ini belum dijalankan pada HP/emulator. Jangan uninstall/reset; fixture destructive hanya emulator disposable yang diopt-in.

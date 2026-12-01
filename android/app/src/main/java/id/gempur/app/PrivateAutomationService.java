@@ -94,7 +94,7 @@ public final class PrivateAutomationService extends Service {
             }
             String role = account.optString("role"); if (role.isEmpty()) role = "participant";
             if (sharing && "participant".equals(role)) upload(account, grant, dispatchedEpoch, dispatchedGeneration, watching);
-            else if (sharing) endGrant(grant);
+            else if (sharing) endGrant(account, grant, dispatchedEpoch, dispatchedGeneration, watching, "grant_changed", "Peran akun berubah. Tinjau ulang berbagi otomatis.");
             if (watching && "companion".equals(role)) pollCompanion(account, dispatchedEpoch, dispatchedGeneration);
             else if (watching) PrivateMonitoring.setCompanionWatching(this, false);
             completeOutcome(account, dispatchedEpoch, dispatchedGeneration, watching, () -> { failures = 0; nextAttemptAt = 0; });
@@ -125,8 +125,7 @@ public final class PrivateAutomationService extends Service {
         if (!grant.optString("pairingId").equals(account.optString("pairingId"))
                 || !grant.optString("endpoint").equals(account.optString("endpoint")) || !grant.optString("accountId").equals(account.optString("deviceId"))
                 || !Integer.toString(grant.optInt("consentVersion")).equals(account.optString("consentVersion"))) {
-            endGrant(grant);
-            PrivateMonitoring.state(this, "grant_changed", "Pasangan/izin berubah. Tinjau ulang berbagi otomatis."); return;
+            endGrant(account, grant, epoch, generation, watching, "grant_changed", "Pasangan/izin berubah. Tinjau ulang berbagi otomatis."); return;
         }
         JSONArray events = store.batch(grant);
         if (events.length() == 0) { PrivateMonitoring.state(this, "sharing_ready", "Berbagi otomatis aktif; belum ada antrean yang perlu dikirim."); return; }
@@ -148,8 +147,7 @@ public final class PrivateAutomationService extends Service {
                     });
         } catch (CompanionClient.ApiException rejected) {
             if (rejected.status == 400 || rejected.status == 403 || rejected.status == 404 || rejected.status == 409) {
-                endGrant(grant);
-                PrivateMonitoring.state(this, "grant_ended", "Pengiriman dihentikan karena izin/protokol berubah. Tinjau ulang di HP ini.");
+                endGrant(account, grant, epoch, generation, watching, "grant_ended", "Pengiriman dihentikan karena izin/protokol berubah. Tinjau ulang di HP ini.");
                 return;
             }
             throw rejected;
@@ -285,8 +283,10 @@ public final class PrivateAutomationService extends Service {
                 && account.optString("deviceId").equals(previous.optString("deviceId")) && account.optString("pendingRevocation").isEmpty();
     }
     private long backoff() { return Math.min(5 * 60_000L, 30_000L * (1L << Math.min(failures, 4))); }
-    private void endGrant(JSONObject grant) throws Exception {
-        if (new PrivateMonitorStore(this).disableIfCurrent(grant)) PrivateMonitoring.clearAllowances(this);
+    private void endGrant(JSONObject account, JSONObject grant, long epoch, long generation, boolean watching,
+            String status, String message) throws Exception {
+        PrivateMonitoring.endUploadGrantIfCurrent(this, account, grant, epoch, generation, watching,
+                () -> instanceAlive.get() && RUNNING.get(), status, message);
     }
     private void permissionLost() {
         PrivateMonitoring.stop(this);

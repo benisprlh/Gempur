@@ -173,4 +173,68 @@ public final class PrivateSessionCoordinatorTest {
         gate.requireActivationAllowed(); assertEquals(0, gate.generation());
     }
 
+    @Test public void staleOrFailedGrantEndCannotPublishOrRunCleanup() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator(); long old = gate.generation();
+        Runnable forbidden = () -> fail("Rejected grant end must not publish or clean allowances");
+        assertFalse(gate.completeWithEffectsIfCurrent(old, () -> true, action -> false,
+                () -> { fail("Wrong account/epoch must not disable grant"); return true; }, forbidden, forbidden));
+        assertFalse(gate.completeWithEffectsIfCurrent(old, () -> true, action -> action.run(), () -> false, forbidden, forbidden));
+        java.io.IOException failure = new java.io.IOException("synthetic grant write failure");
+        try {
+            gate.completeWithEffectsIfCurrent(old, () -> true, action -> action.run(), () -> { throw failure; }, forbidden, forbidden);
+            fail("Storage failure must propagate");
+        } catch (java.io.IOException expected) { assertSame(failure, expected); }
+        gate.requireActivationAllowed(); assertEquals(old, gate.generation());
+        gate.activationCommitted();
+        assertFalse(gate.completeWithEffectsIfCurrent(old, () -> true, action -> action.run(), () -> {
+            fail("Same-account new consent must reject old grant end"); return true;
+        }, forbidden, forbidden));
+    }
+    @Test public void grantCleanupRunsOutsideLocksAndFencesActivationUntilAttemptFinishes() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator(); Object accountAndEpoch = new Object();
+        CountDownLatch cleaning = new CountDownLatch(1), release = new CountDownLatch(1);
+        AtomicReference<Throwable> failure = new AtomicReference<>(); AtomicReference<String> state = new AtomicReference<>("enabled");
+        long old = gate.generation();
+        Thread end = new Thread(() -> {
+            try {
+                assertTrue(gate.completeWithEffectsIfCurrent(old, () -> true,
+                    action -> { synchronized (accountAndEpoch) { return action.run(); } },
+                    () -> { assertTrue(Thread.holdsLock(accountAndEpoch)); state.set("disabled"); return true; },
+                    () -> { assertTrue(Thread.holdsLock(accountAndEpoch)); state.set("grant-ended"); },
+                    () -> {
+                        assertFalse(Thread.holdsLock(gate.lock)); assertFalse(Thread.holdsLock(accountAndEpoch));
+                        cleaning.countDown();
+                        try { assertTrue(release.await(5, TimeUnit.SECONDS)); }
+                        catch (InterruptedException interrupted) { throw new AssertionError(interrupted); }
+                    }));
+            } catch (Throwable error) { failure.set(error); }
+        });
+        end.start();
+        try {
+            assertTrue(cleaning.await(5, TimeUnit.SECONDS)); assertEquals("grant-ended", state.get());
+            rejectedActivation(gate); assertFalse(gate.canStop(gate.generation()));
+            assertFalse(gate.beginStop(new Object(), gate.generation()));
+            gate.effectsFinished(new Object()); gate.teardownFinished(new Object()); rejectedActivation(gate);
+        } finally { release.countDown(); }
+        end.join(5000); assertFalse(end.isAlive()); if (failure.get() != null) throw new AssertionError(failure.get());
+        gate.requireActivationAllowed(); assertEquals(old + 1, gate.generation());
+        assertFalse(gate.canStop(old)); // Late results remain obsolete after cleanup releases its fence.
+        gate.activationCommitted(); assertEquals(old + 2, gate.generation());
+    }
+    @Test public void publicationOrCleanupExceptionCannotLeakGrantEffectFence() throws Exception {
+        for (boolean publicationFails : new boolean[]{true, false}) {
+            PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+            AtomicReference<String> attempted = new AtomicReference<>("no");
+            IllegalStateException failure = new IllegalStateException("synthetic deferred effect failure");
+            try {
+                gate.completeWithEffectsIfCurrent(0, () -> true, action -> action.run(), () -> true,
+                    () -> { rejectedActivation(gate); if (publicationFails) throw failure; },
+                    () -> { rejectedActivation(gate); attempted.set("yes"); if (!publicationFails) throw failure; });
+                fail("Failure must reach caller");
+            } catch (IllegalStateException expected) { assertSame(failure, expected); }
+            assertEquals("yes", attempted.get()); gate.requireActivationAllowed(); assertEquals(1, gate.generation());
+            assertFalse(gate.canStop(0));
+        }
+    }
+
 }
