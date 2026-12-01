@@ -72,3 +72,7 @@ COMNETS tetap restricted **walau metadata Rights mencantumkan CC BY4.0**. Akses 
 ## Klarifikasi 30 November 2026
 
 Pemeriksaan ulang [landing Amikom](https://hostjournals.com/bulletincsr/article/view/586) menunjukkan kalimat pada bagian generik OJS Downloads. Kalimat itu dapat merujuk statistik unduhan artikel; jangan memakai interpretasi historis tersebut sebagai bukti tunggal ketiadaan dataset penelitian. Status operasional tetap: dataset hostname berlisensi belum diperoleh/diverifikasi. Riwayat pemeriksaan dipertahankan, tanpa impor/kontak/training. COMNETS tetap restricted walau Rights CC BY4.0. [Riset lengkap](development/2026-11-30-research.md).
+
+## Pemeriksaan 1 Desember 2026
+
+[Safe Browsing](https://developers.google.com/safe-browsing/reference/rest/v4/ThreatType) memuat jenis ancaman keamanan, bukan kategori judol. No-hit bukan label benign/nonjudol; threat-hit juga tidak membuktikan judi. [Syarat penggunaan](https://developers.google.com/safe-browsing/reference/Appropriate.Usage) perlu dinilai terpisah sebelum integrasi. Tidak ada API/key/query target atau impor. Wikidata tetap metadata kandidat; Amikom dataset belum diperoleh, OJS Downloads bukan bukti ketiadaan dataset. COMNETS file restricted; retry Rights hari ini kena429 sehingga klaim CC BY4.0 merujuk pemeriksaan sebelumnya. V1 dan480kandidat tetap; label independen0. [Riset lengkap](development/2026-12-01-research.md).

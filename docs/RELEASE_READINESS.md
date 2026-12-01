@@ -1,5 +1,16 @@
 # Release Readiness
 
+## 1 Desember 2026 — penghentian grant unggah bersyarat
+
+Kandidat **0.3.16-alpha.1/code19** mengikat penghentian grant dari jalur unggah ke konteks consent/akun/epoch. Fence efek lokal menahan aktivasi selama upaya cleanup allowance, tanpa menahan lock akun/vault saat cleanup. Bukan perbaikan seluruh manual stop atau lifecycle. [Laporan](development/2026-12-01.md).
+
+| Acceptance P-FR-25 | Bukti kandidat | Batas |
+| --- | --- | --- |
+| Conditional endGrant pada unggah | Helper/latch JVM dan review lock order | Belum transport/service/vault Android nyata |
+| Proof/history/epoch grant | Fixture actual vault | Compile-only |
+| Fence upaya allowance | Owner/exception/interleaving host tests | Bukan jaminan cleanup sukses atau semua penulis allowance |
+| Manual stop/pairing/notifikasi | PENDING | Perlu review dan QA perangkat |
+
 ## 30 November 2026 — konfirmasi unggah terikat konteks
 
 Kandidat **0.3.15-alpha.1/code18** mengikat ACK lokal dan status penerimaan server ke konteks consent/akun/epoch yang masih cocok. Kesalahan simpan tidak menjadi status sukses. Lingkup ini tidak menyelesaikan seluruh manual stop, notifikasi atau lifecycle Android. [Laporan](development/2026-11-30.md).

@@ -270,4 +270,22 @@ public final class PrivateMonitorStoreTest {
         assertFalse(store.accepted(grant, new JSONArray().put(id)));
     }
 
+    @Test public void conditionalGrantEndPreservesHistoryAndProofRejectingOldEpochOrGrant() throws Exception {
+        enable(PAIR_A, 11); record(store, "fixture-risk.org"); JSONObject grant = store.sharing();
+        long epoch = store.epoch();
+        assertFalse(store.ifEpochCurrent(epoch - 1, () -> { fail("Old epoch cannot end grant"); return true; }));
+        JSONObject wrong = new JSONObject(grant.toString()).put("pairingId", PAIR_B);
+        assertFalse(store.ifEpochCurrent(epoch, () -> store.disableIfCurrent(wrong)));
+        assertTrue(store.sharing().getBoolean("enabled")); assertEquals(epoch, store.epoch());
+        assertTrue(store.ifEpochCurrent(epoch, () -> store.disableIfCurrent(grant)));
+        assertFalse(store.sharing().getBoolean("enabled")); assertEquals(1, store.events().length());
+        assertEquals(0, store.batch(grant).length()); JSONObject pending = store.pendingServerOff();
+        assertEquals(PAIR_A, pending.getString("pairingId")); assertEquals(DEVICE, pending.getString("deviceId"));
+        assertEquals(11, pending.getInt("automationVersion"));
+        assertEquals("https://private-fixture.org", pending.getString("endpoint"));
+        assertFalse(pending.getString("revocationId").isEmpty());
+        assertFalse(store.ifEpochCurrent(epoch, () -> { fail("Committed disable invalidates old epoch"); return true; }));
+        assertEquals(pending.toString(), store.pendingServerOff().toString());
+    }
+
 }

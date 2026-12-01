@@ -6,6 +6,7 @@ final class PrivateSessionCoordinator {
     final Object lock = new Object();
     private long generation;
     private Object stopOwner;
+    private Object effectOwner;
     private boolean effectsFinished, teardownFinished;
 
     interface CheckedAction { boolean run() throws Exception; }
@@ -33,17 +34,43 @@ final class PrivateSessionCoordinator {
         }
     }
 
+    /** Matching local mutation, followed by fenced cleanup outside all context locks. */
+    boolean completeWithEffectsIfCurrent(long expectedGeneration, java.util.function.BooleanSupplier serviceCurrent,
+            BoundContext context, CheckedAction mutation, Runnable published, Runnable effects) throws Exception {
+        if (serviceCurrent == null || context == null || mutation == null || published == null || effects == null) return false;
+        Object owner = new Object();
+        final boolean[] committed = {false};
+        try {
+            synchronized (lock) {
+                if (!canStop(expectedGeneration) || !serviceCurrent.getAsBoolean()) return false;
+                return context.run(() -> {
+                    if (!canStop(expectedGeneration) || !serviceCurrent.getAsBoolean() || !mutation.run()) return false;
+                    // Mutation returned only after its durable write. Install before status can throw.
+                    effectOwner = owner; generation++; committed[0] = true;
+                    published.run();
+                    return true;
+                });
+            }
+        } finally {
+            if (committed[0]) {
+                try { effects.run(); }
+                finally { synchronized (lock) { if (effectOwner == owner) effectOwner = null; } }
+            }
+        }
+    }
+
     long generation() { synchronized (lock) { return generation; } }
     void requireActivationAllowed() {
         synchronized (lock) {
             if (stopOwner != null) throw new IllegalStateException("Layanan privat sedang dihentikan. Coba aktifkan kembali setelah proses berhenti.");
+            if (effectOwner != null) throw new IllegalStateException("Izin berbagi sedang dihentikan. Coba lagi setelah pembersihan selesai.");
         }
     }
     void activationCommitted() {
         synchronized (lock) { requireActivationAllowed(); generation++; }
     }
     boolean canStop(long expectedGeneration) {
-        synchronized (lock) { return stopOwner == null && expectedGeneration >= 0 && generation == expectedGeneration; }
+        synchronized (lock) { return stopOwner == null && effectOwner == null && expectedGeneration >= 0 && generation == expectedGeneration; }
     }
     boolean beginStop(Object owner, long expectedGeneration) {
         synchronized (lock) {

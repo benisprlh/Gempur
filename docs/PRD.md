@@ -583,3 +583,5 @@ P-FR-22: Jalur401 privat harus melakukan conditional local mutation yang terseri
 P-FR-23: Completion polling untuk status error/backoff, reset retry luar dan retry inbox harus terikat generasi consent,8key akun, epoch vault dan layanan hidup saat commit lokal. Perubahan/tidak terbaca menolak callback tanpa fallback status tak terikat. Uji callback/latch host terpisah dari actual vault/HTTP/lifecycle QA; bukan jaminan seluruh efek sukses/manual stop race-free.
 
 P-FR-24: ACK unggah dan status server_received harus terikat konteks consent/akun/epoch saat mutasi lokal. Grant berbeda atau error penyimpanan tidak menerbitkan sukses. Bukti callback JVM dipisahkan dari actual vault/transport/lifecycle QA.
+
+P-FR-25: Penolakan/ketidakcocokan grant unggah hanya boleh mengakhiri grant pada konteks consent/akun/epoch yang cocok. Cleanup allowance berjalan di luar lock dengan fence pemilik selama upaya efek lokal; grant baru tidak diterima di tengah cleanup lama. Ini bukan proof server-off atau batas universal manual stop/lifecycle.

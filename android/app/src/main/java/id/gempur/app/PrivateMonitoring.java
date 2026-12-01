@@ -217,6 +217,21 @@ public final class PrivateMonitoring {
                         () -> new PrivateMonitorStore(context).ifEpochCurrent(epoch, action)), completion);
     }
 
+    /** Upload grant termination only; cleanup attempts finish before accepting another activation. */
+    static boolean endUploadGrantIfCurrent(Context context, JSONObject account, JSONObject grant, long epoch,
+            long generation, boolean watching, java.util.function.BooleanSupplier serviceCurrent,
+            String status, String message) throws Exception {
+        if (!BuildConfig.PRIVATE_BUILD || account == null || grant == null || serviceCurrent == null) return false;
+        PrivateMonitorStore store = new PrivateMonitorStore(context);
+        return PrivateSessionCoordinator.INSTANCE.completeWithEffectsIfCurrent(generation,
+                () -> serviceCurrent.getAsBoolean() && companionWatching(context) == watching,
+                action -> new LocalStore(context).ifRemoteContextCurrent(account,
+                        () -> store.ifEpochCurrent(epoch, action)),
+                () -> store.disableIfCurrent(grant),
+                () -> state(context, status, message),
+                () -> clearAllowances(context));
+    }
+
     /** Atomically binds only the local conditional mutation; remote revocation still needs proof. */
     static boolean stopForAuthenticationIfCurrent(Context context, JSONObject account, long epoch, long generation,
             Object owner, java.util.function.BooleanSupplier serviceCurrent, Runnable markStopping) {
