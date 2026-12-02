@@ -288,4 +288,27 @@ public final class PrivateMonitorStoreTest {
         assertEquals(pending.toString(), store.pendingServerOff().toString());
     }
 
+    @Test public void boundCompanionWatchPreferenceEndsWithoutRewritingParticipantHistoryOrProof() throws Exception {
+        enable(PAIR_A, 12); record(store, "fixture-risk.org"); store.disable();
+        JSONObject proof = store.pendingServerOff(); String history = store.events().toString(); long epoch = store.epoch();
+        android.content.SharedPreferences preferences = context.getSharedPreferences(PrivateMonitoring.PREFS, Context.MODE_PRIVATE);
+        boolean previous = preferences.getBoolean("companion_watching", false);
+        LocalStore account = new LocalStore(context); JSONObject dispatched = account.remoteContext();
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+        try {
+            assertTrue(preferences.edit().putBoolean("companion_watching", true).commit());
+            AtomicReference<String> status = new AtomicReference<>("watching"), effects = new AtomicReference<>("pending");
+            assertTrue(gate.completeWithEffectsIfCurrent(gate.generation(), () -> preferences.getBoolean("companion_watching", false),
+                action -> account.ifRemoteContextCurrent(dispatched, () -> store.ifEpochCurrent(epoch, action)),
+                () -> preferences.edit().putBoolean("companion_watching", false).commit(),
+                () -> status.set("pairing_ended"), () -> {
+                    assertFalse(Thread.holdsLock(gate.lock)); effects.set("attempted");
+                }));
+            assertFalse(preferences.getBoolean("companion_watching", true));
+            assertEquals("pairing_ended", status.get()); assertEquals("attempted", effects.get());
+            assertEquals(epoch, store.epoch()); assertEquals(history, store.events().toString());
+            assertEquals(proof.toString(), store.pendingServerOff().toString());
+        } finally { assertTrue(preferences.edit().putBoolean("companion_watching", previous).commit()); }
+    }
+
 }

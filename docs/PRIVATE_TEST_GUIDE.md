@@ -163,3 +163,7 @@ Pada lab sintetis, tahan respons unggah lalu ubah token/akun, pilih consent baru
 ## Uji grant unggah berakhir — kandidat0.3.16
 
 Pada lab sintetis, tahan respons unggah400/403/404/409 lalu ubah token/akun/consent atau epoch. Pastikan respons lama tidak mematikan grant baru atau menimpa statusnya. Pada konteks cocok, periksa pending server-off dan riwayat tetap ada; coba aktivasi selama cleanup allowance tertahan, lalu ulangi setelah upaya selesai. Uji writer/cleanup/status failure terpisah dan catat hasil sebenarnya; tidak ada klaim pencabutan server hanya dari HTTP error. Langkah ini belum dijalankan pada HP/emulator. Jangan uninstall/reset; fixture destructive hanya emulator disposable yang diopt-in.
+
+## Uji watch pendamping berakhir — kandidat0.3.17
+
+Pada lab sintetis, tahan respons /api/me lalu ganti token/akun, aktifkan ulang watch pada akun sama atau ubah epoch. Lepaskan respons role/device mismatch atau daftar pairing tanpa pasangan aktif; pastikan watch baru/status tidak dimatikan oleh respons lama. Pada konteks cocok, periksa watchOFF dan cancellation/allowance cleanup sesuai cabang, aktivasi ditolak selama upaya efek tertahan lalu dapat dicoba lagi. Uji commitprefsfalse, cancellationexception dan storagefailure terpisah. Belum dieksekusi pada HP/emulator; jangan uninstall/reset atau fixture destructive pada HP fisik.

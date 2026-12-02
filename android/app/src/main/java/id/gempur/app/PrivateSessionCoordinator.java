@@ -59,6 +59,12 @@ final class PrivateSessionCoordinator {
         }
     }
 
+    /** Called only as deferred effects: a failed first cleanup must not skip the second attempt. */
+    static void cleanupAttempts(Runnable first, Runnable second) {
+        try { first.run(); }
+        finally { second.run(); }
+    }
+
     long generation() { synchronized (lock) { return generation; } }
     void requireActivationAllowed() {
         synchronized (lock) {

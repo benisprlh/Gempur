@@ -237,4 +237,42 @@ public final class PrivateSessionCoordinatorTest {
         }
     }
 
+    @Test public void companionWatchEndRejectsLateSameAccountReoptInAndWatchOff() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+        java.util.concurrent.atomic.AtomicBoolean watching = new java.util.concurrent.atomic.AtomicBoolean(true);
+        long dispatched = gate.generation(); gate.activationCommitted(); // Accepted new watch choice on the same account.
+        Runnable forbidden = () -> fail("Old pairing response cannot publish or cancel newer watch alerts");
+        assertFalse(gate.completeWithEffectsIfCurrent(dispatched, watching::get, action -> action.run(),
+                () -> { watching.set(false); return true; }, forbidden, forbidden));
+        assertTrue(watching.get());
+        // A manual false choice can keep generation unchanged; recheck the watch predicate in the bound context.
+        assertFalse(gate.completeWithEffectsIfCurrent(gate.generation(), watching::get,
+                action -> { watching.set(false); return action.run(); },
+                () -> { fail("Already-off watch must not commit a response"); return true; }, forbidden, forbidden));
+    }
+    @Test public void companionWatchWriteFailureDoesNotPublishOrFenceAndCancelFailureStillAttemptsCleanup() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+        java.util.concurrent.atomic.AtomicBoolean watching = new java.util.concurrent.atomic.AtomicBoolean(true);
+        Runnable forbidden = () -> fail("Failed watch preference write must not publish/cancel alerts");
+        try {
+            gate.completeWithEffectsIfCurrent(0, watching::get, action -> action.run(), () -> {
+                watching.set(false); throw new IllegalStateException("synthetic preference commit failure");
+            }, forbidden, forbidden);
+            fail("Preference failure must propagate, without rollback claim");
+        } catch (IllegalStateException expected) { assertEquals("synthetic preference commit failure", expected.getMessage()); }
+        assertFalse(watching.get()); gate.requireActivationAllowed(); assertEquals(0, gate.generation());
+        watching.set(true); AtomicReference<String> attempted = new AtomicReference<>("none");
+        try {
+            gate.completeWithEffectsIfCurrent(0, watching::get, action -> action.run(),
+                () -> { watching.set(false); return true; }, () -> assertFalse(watching.get()), () -> {
+                    rejectedActivation(gate);
+                    PrivateSessionCoordinator.cleanupAttempts(
+                            () -> { attempted.set("cancel"); throw new IllegalStateException("synthetic cancel failure"); },
+                            () -> attempted.set("allowances"));
+                });
+            fail("Cancellation failure must propagate after the cleanup attempt");
+        } catch (IllegalStateException expected) { assertEquals("synthetic cancel failure", expected.getMessage()); }
+        assertEquals("allowances", attempted.get()); gate.requireActivationAllowed(); assertEquals(1, gate.generation());
+    }
+
 }

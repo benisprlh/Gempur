@@ -232,6 +232,21 @@ public final class PrivateMonitoring {
                 () -> clearAllowances(context));
     }
 
+    /** Companion polling termination only; no participant grant/history/proof is rewritten. */
+    static boolean endCompanionWatchIfCurrent(Context context, JSONObject account, long epoch, long generation,
+            java.util.function.BooleanSupplier serviceCurrent, boolean clearTemporaryAllowances,
+            String status, String message) throws Exception {
+        if (!BuildConfig.PRIVATE_BUILD || account == null || serviceCurrent == null) return false;
+        return PrivateSessionCoordinator.INSTANCE.completeWithEffectsIfCurrent(generation,
+                () -> serviceCurrent.getAsBoolean() && companionWatching(context),
+                action -> new LocalStore(context).ifRemoteContextCurrent(account,
+                        () -> new PrivateMonitorStore(context).ifEpochCurrent(epoch, action)),
+                () -> { setCompanionWatching(context, false); return true; },
+                () -> state(context, status, message),
+                () -> PrivateSessionCoordinator.cleanupAttempts(() -> cancelAlerts(context),
+                        () -> { if (clearTemporaryAllowances) clearAllowances(context); }));
+    }
+
     /** Atomically binds only the local conditional mutation; remote revocation still needs proof. */
     static boolean stopForAuthenticationIfCurrent(Context context, JSONObject account, long epoch, long generation,
             Object owner, java.util.function.BooleanSupplier serviceCurrent, Runnable markStopping) {

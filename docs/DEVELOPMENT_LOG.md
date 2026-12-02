@@ -1,5 +1,9 @@
 # Development Log
 
+## 2 Desember 2026 — penghentian notifikasi pendamping bersyarat
+
+Kandidat **0.3.17-alpha.1/code20** mengikat penghentian watch pendamping akibat respons pasangan/peran yang tidak sesuai ke konteks consent/akun/epoch. Fence efek menahan aktivasi selama upaya cancellation/cleanup di luar lock. Bukan perbaikan seluruh manual stop/lifecycle/notifikasi. [Laporan](development/2026-12-02.md).
+
 ## 1 Desember 2026 — penghentian grant unggah bersyarat
 
 Kandidat **0.3.16-alpha.1/code19** mengikat penghentian grant dari jalur unggah ke konteks consent/akun/epoch. Fence efek lokal menahan aktivasi selama upaya cleanup allowance, tanpa menahan lock akun/vault saat cleanup. Bukan perbaikan seluruh manual stop atau lifecycle. [Laporan](development/2026-12-01.md).
