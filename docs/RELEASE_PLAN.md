@@ -93,3 +93,5 @@ Per29November, kandidat0.3.14/code17 memperkuat commit status/retry polling terh
 30 November: kandidat0.3.15/code18 memperkuat ACK unggah. Pilot14hari tetap menunggu signer asli dan QA dua HP; tanggal Play belum dijadwalkan ulang. AAB unsigned bukan pengajuan.
 
 1 Desember: kandidat0.3.16/code19 memperkuat penghentian grant unggah. Pilot14hari tetap menunggu signer asli dan QA dua HP, termasuk heldresponse/cleanupfailure/aktivasi tertunda. Tanggal Play belum ditetapkan; AAB unsigned bukan pengajuan.
+
+2 Desember: kandidat0.3.17/code20 memperkuat penghentian watch pendamping. Pilot14hari tetap menunggu signer asli dan QA dua HP, termasuk held /me, reoptin dan notification/cleanup failure. Tanggal Play belum ditetapkan; tidak ada pengajuan.

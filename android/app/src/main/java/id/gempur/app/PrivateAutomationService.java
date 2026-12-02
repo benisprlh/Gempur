@@ -96,7 +96,7 @@ public final class PrivateAutomationService extends Service {
             if (sharing && "participant".equals(role)) upload(account, grant, dispatchedEpoch, dispatchedGeneration, watching);
             else if (sharing) endGrant(account, grant, dispatchedEpoch, dispatchedGeneration, watching, "grant_changed", "Peran akun berubah. Tinjau ulang berbagi otomatis.");
             if (watching && "companion".equals(role)) pollCompanion(account, dispatchedEpoch, dispatchedGeneration);
-            else if (watching) PrivateMonitoring.setCompanionWatching(this, false);
+            else if (watching) endCompanionWatch(account, dispatchedEpoch, dispatchedGeneration, false, "companion_role_changed", "Peran akun berubah. Tinjau sesi sebelum menyalakan notifikasi pendamping.");
             completeOutcome(account, dispatchedEpoch, dispatchedGeneration, watching, () -> { failures = 0; nextAttemptAt = 0; });
         } catch (CompanionClient.ApiException rejected) {
             if (rejected.status == 401) {
@@ -174,8 +174,7 @@ public final class PrivateAutomationService extends Service {
     private void pollCompanion(JSONObject account, long epoch, long generation) throws Exception {
         String pairId = account.optString("pairingId");
         if (!pairId.matches("pair_[a-f0-9]{32}")) {
-            PrivateMonitoring.setCompanionWatching(this, false);
-            PrivateMonitoring.state(this, "pairing_required", "Pilih pasangan aktif sebelum menyalakan notifikasi pendamping."); return;
+            endCompanionWatch(account, epoch, generation, false, "pairing_required", "Pilih pasangan aktif sebelum menyalakan notifikasi pendamping."); return;
         }
         CompanionClient api = new CompanionClient(new LocalStore(this));
         JSONObject me = api.requestPinned("GET", "/api/me", null, account);
@@ -183,15 +182,13 @@ public final class PrivateAutomationService extends Service {
         JSONObject device = me.getJSONObject("device");
         if (!"companion".equals(device.optString("role"))
                 || !account.getString("deviceId").equals(device.get("id"))) {
-            PrivateMonitoring.setCompanionWatching(this, false); PrivateMonitoring.cancelAlerts(this);
+            endCompanionWatch(account, epoch, generation, false, "companion_identity_changed", "Identitas pendamping berubah. Tinjau sesi sebelum menyalakan notifikasi kembali.");
             return;
         }
         JSONObject pairing = null; JSONArray pairings = me.getJSONArray("pairings");
         for (int i = 0; i < pairings.length(); i++) { JSONObject candidate = pairings.getJSONObject(i); if (pairId.equals(candidate.optString("id")) && "active".equals(candidate.optString("status"))) pairing = candidate; }
         if (pairing == null) {
-            PrivateMonitoring.setCompanionWatching(this, false); PrivateMonitoring.cancelAlerts(this);
-            PrivateMonitoring.clearAllowances(this);
-            PrivateMonitoring.state(this, "pairing_ended", "Akses pendamping tidak lagi aktif."); return;
+            endCompanionWatch(account, epoch, generation, true, "pairing_ended", "Akses pendamping tidak lagi aktif."); return;
         }
         JSONObject dashboard = api.requestPinned("GET", "/api/pairings/" + pairId + "/dashboard", null, account);
         if (!watchStillCurrent(account)) return;
@@ -287,6 +284,11 @@ public final class PrivateAutomationService extends Service {
             String status, String message) throws Exception {
         PrivateMonitoring.endUploadGrantIfCurrent(this, account, grant, epoch, generation, watching,
                 () -> instanceAlive.get() && RUNNING.get(), status, message);
+    }
+    private void endCompanionWatch(JSONObject account, long epoch, long generation, boolean clearTemporaryAllowances,
+            String status, String message) throws Exception {
+        PrivateMonitoring.endCompanionWatchIfCurrent(this, account, epoch, generation,
+                () -> instanceAlive.get() && RUNNING.get(), clearTemporaryAllowances, status, message);
     }
     private void permissionLost() {
         PrivateMonitoring.stop(this);

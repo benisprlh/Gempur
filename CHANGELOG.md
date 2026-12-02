@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.17-alpha.1 — 2 Desember 2026
+
+- Respons polling pendamping yang stale tidak boleh mematikan watch baru. Penghentian watch yang cocok memakai commit prefs diperiksa dan fence upaya cancellation/cleanup di luar lock; bukan jaminan seluruh lifecycle atau efek OS berhasil.
+
 ## 0.3.16-alpha.1 — 1 Desember 2026
 
 - Penghentian grant pada jalur unggah terikat konteks consent/akun/epoch; aktivasi menunggu upaya cleanup allowance selesai. Riwayat dan bukti server-off dipertahankan; bukan jaminan seluruh lifecycle atau cleanup OS.
