@@ -587,3 +587,6 @@ P-FR-24: ACK unggah dan status server_received harus terikat konteks consent/aku
 P-FR-25: Penolakan/ketidakcocokan grant unggah hanya boleh mengakhiri grant pada konteks consent/akun/epoch yang cocok. Cleanup allowance berjalan di luar lock dengan fence pemilik selama upaya efek lokal; grant baru tidak diterima di tengah cleanup lama. Ini bukan proof server-off atau batas universal manual stop/lifecycle.
 
 P-FR-26: Penghentian watch karena pasangan tidak valid, respons peran/device berbeda atau pairing tidak aktif harus terikat generasi consent/akun/epoch/watch/instance. Respons stale tidak memublikasikan penghentian atau cleanup; aktivasi menunggu upaya efek dari transisi yang diterima. Commit prefs gagal tidak dilaporkan sukses; bukan rollback/crash transaction.
+
+
+P-FR-27: Entry polling dan recheck dispatch/watch menolak worker yang instanceAlive=false meski RUNNING global aktif kembali. Periksa ulang setelah inspeksi izin; respons izin stale tidak memicu permissionLost pada jalur ini. Bukan atomic check-to-effect atau jaminan semua callback/manual stop/lifecycle selesai.

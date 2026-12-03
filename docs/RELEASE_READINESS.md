@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 3 Desember 2026 — guard worker instance lama
+
+Kandidat **0.3.18-alpha.1/code21** memeriksa instanceAlive dan RUNNING sebelum membaca izin notifikasi serta setelah pembacaan, pada entry tick dan recheck dispatch/watch. Worker yang sudah ditandai mati tidak memakai RUNNING dari layanan pengganti untuk meneruskan jalur ini. Bukan atomic stop/restart atau jaminan seluruh efek lama dibatalkan. [Laporan](development/2026-12-03.md).
+
+| Acceptance P-FR-27 | Bukti | Batas |
+| --- | --- | --- |
+| Worker obsolete/stopped menolak inspeksi izin | Helper produksi JVM | Belum lifecycle Android |
+| Teardown selama inspeksi izin | Fault callback visible true/false | Finalcheck→efek masih race |
+| Current worker izin hilang | Callback stop host | Bukan transport/OS stop proof |
+
+Fresh full PASS225, lint0/0, signature/isolation/V1integrity69parity PASS; check-evidence valid:true/mergeEligible:true. [Evidence](evidence/2026-12-03-worker-instance-build.json). Instrumentation compile-only, signer upgrade/QA2HP/gate ilmiah belum terpenuhi.
+
 ## 2 Desember 2026 — penghentian notifikasi pendamping bersyarat
 
 Kandidat **0.3.17-alpha.1/code20** mengikat penghentian watch pendamping akibat respons pasangan/peran yang tidak sesuai ke konteks consent/akun/epoch. Fence efek menahan aktivasi selama upaya cancellation/cleanup di luar lock. Bukan perbaikan seluruh manual stop/lifecycle/notifikasi. [Laporan](development/2026-12-02.md).

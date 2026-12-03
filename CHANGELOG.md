@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.18-alpha.1 — 3 Desember 2026
+
+- Guard worker instance lama sebelum polling/recheck dispatch/watch dan efek kehilangan izin; tes helper host terpisah dari QA lifecycle Android.
+
 ## 0.3.17-alpha.1 — 2 Desember 2026
 
 - Respons polling pendamping yang stale tidak boleh mematikan watch baru. Penghentian watch yang cocok memakai commit prefs diperiksa dan fence upaya cancellation/cleanup di luar lock; bukan jaminan seluruh lifecycle atau efek OS berhasil.

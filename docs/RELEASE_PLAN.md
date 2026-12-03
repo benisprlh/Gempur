@@ -95,3 +95,6 @@ Per29November, kandidat0.3.14/code17 memperkuat commit status/retry polling terh
 1 Desember: kandidat0.3.16/code19 memperkuat penghentian grant unggah. Pilot14hari tetap menunggu signer asli dan QA dua HP, termasuk heldresponse/cleanupfailure/aktivasi tertunda. Tanggal Play belum ditetapkan; AAB unsigned bukan pengajuan.
 
 2 Desember: kandidat0.3.17/code20 memperkuat penghentian watch pendamping. Pilot14hari tetap menunggu signer asli dan QA dua HP, termasuk held /me, reoptin dan notification/cleanup failure. Tanggal Play belum ditetapkan; tidak ada pengajuan.
+
+
+Per 3 Desember2026, kandidat0.3.18/code21 menambah guard worker instance lama. Pilot14hari tetap dihitung setelah signer asli/preflight upgrade dan QA dua HP lulus; target publik belum dijadwalkan. Guard host tidak menggantikan QA lifecycle/DoH/IPv6/VPN kedua/baterai/aksesibilitas.

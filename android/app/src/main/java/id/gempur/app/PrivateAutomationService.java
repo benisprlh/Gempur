@@ -65,8 +65,7 @@ public final class PrivateAutomationService extends Service {
     }
 
     private void tick() {
-        if (!RUNNING.get()) return;
-        if (!PrivateMonitoring.notificationsVisible(this)) { permissionLost(); return; }
+        if (!workerMayContinue()) return;
         if (SystemClock.elapsedRealtime() < nextAttemptAt) return;
         JSONObject dispatchedAccount = null;
         long dispatchedEpoch = -1;
@@ -155,8 +154,7 @@ public final class PrivateAutomationService extends Service {
     }
 
     private boolean dispatchStillCurrent(JSONObject previous, JSONObject grant) throws Exception {
-        if (!PrivateMonitoring.notificationsVisible(this)) { permissionLost(); return false; }
-        if (!RUNNING.get() || !PrivateMonitoring.localEnabled(this)) return false;
+        if (!workerMayContinue() || !PrivateMonitoring.localEnabled(this)) return false;
         JSONObject current = PrivateMonitoring.sharing(this);
         JSONObject account = new LocalStore(this).remoteContext();
         return PrivateMonitorStore.sameGrant(current, grant) && account.optString("token").equals(previous.optString("token"))
@@ -272,12 +270,15 @@ public final class PrivateAutomationService extends Service {
     }
 
     private boolean watchStillCurrent(JSONObject previous) throws Exception {
-        if (!PrivateMonitoring.notificationsVisible(this)) { permissionLost(); return false; }
-        if (!RUNNING.get() || !PrivateMonitoring.companionWatching(this)) return false;
+        if (!workerMayContinue() || !PrivateMonitoring.companionWatching(this)) return false;
         JSONObject account = new LocalStore(this).remoteContext();
         return "companion".equals(account.optString("role")) && account.optString("pairingId").equals(previous.optString("pairingId"))
                 && account.optString("token").equals(previous.optString("token")) && account.optString("endpoint").equals(previous.optString("endpoint"))
                 && account.optString("deviceId").equals(previous.optString("deviceId")) && account.optString("pendingRevocation").isEmpty();
+    }
+    private boolean workerMayContinue() {
+        return PrivateWorkerGuard.mayContinue(() -> activated && instanceAlive.get(), RUNNING::get,
+                () -> PrivateMonitoring.notificationsVisible(this), this::permissionLost);
     }
     private long backoff() { return Math.min(5 * 60_000L, 30_000L * (1L << Math.min(failures, 4))); }
     private void endGrant(JSONObject account, JSONObject grant, long epoch, long generation, boolean watching,
