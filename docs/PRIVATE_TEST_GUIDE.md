@@ -167,3 +167,6 @@ Pada lab sintetis, tahan respons unggah400/403/404/409 lalu ubah token/akun/cons
 ## Uji watch pendamping berakhir — kandidat0.3.17
 
 Pada lab sintetis, tahan respons /api/me lalu ganti token/akun, aktifkan ulang watch pada akun sama atau ubah epoch. Lepaskan respons role/device mismatch atau daftar pairing tanpa pasangan aktif; pastikan watch baru/status tidak dimatikan oleh respons lama. Pada konteks cocok, periksa watchOFF dan cancellation/allowance cleanup sesuai cabang, aktivasi ditolak selama upaya efek tertahan lalu dapat dicoba lagi. Uji commitprefsfalse, cancellationexception dan storagefailure terpisah. Belum dieksekusi pada HP/emulator; jangan uninstall/reset atau fixture destructive pada HP fisik.
+
+
+QA tambahan3Desember (PENDING): tahan request worker lama, hentikan service tanpa reset data, aktifkan service pengganti secara eksplisit, lalu lepas request lama dengan izin/kanal on maupun off. Pastikan worker lama tidak memulai tick/recheck baru atau memicu permissionLost setelah instance ditandai mati. Uji race setelah finalcheck secara terpisah: helper JVM bukan bukti lifecycle OS atau transport. Tidak menjalankan fixture destructive pada HP nyata.

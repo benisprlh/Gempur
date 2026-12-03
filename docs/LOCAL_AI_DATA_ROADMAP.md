@@ -80,3 +80,8 @@ Pemeriksaan ulang [landing Amikom](https://hostjournals.com/bulletincsr/article/
 ## Pemeriksaan 2 Desember 2026
 
 [Citizen Lab test-lists](https://github.com/citizenlab/test-lists/blob/d7a44556dedb3433a21ecc89b2a471eb25cc9cfd/README.md) menyediakan kandidat metadata negara/kategori, dengan lisensi data CC BY-NC-SA4.0 menurut README yang dipin. Ini bukan otomatis siap penggunaan/distribusi komersial. [OONI](https://ooni.org/get-involved/contribute-test-lists/) menjelaskan testlists bukan blocklists dan hasil Probe dipublikasikan otomatis; tidak menjalankan Probe, mengunjungi URL, mengimpor korpus atau menyalin target ke repo. Kategori URL bukan label hostname independen dan tidak membenarkan blok shared host. Keputusan lisensi, provenance, review bertanggal dan holdout source/time/family baru tetap wajib sebelum fit. V1/480kandidat tetap, label independen0. [Riset lengkap](development/2026-12-02-research.md).
+
+
+### Tinjauan 3 Desember 2026
+
+[Sampe dkk. DOI10.32520/stmsi.v15i8.6457](https://sistemasi.ftik.unisi.ac.id/index.php/stmsi/article/view/6457), PDF bagian3.1, menyebut satu anotator. Korpus halaman HTML/SEO spam pada domain akademik bukan label hostname benign/judol independen, dan injeksi halaman tidak membenarkan blok seluruh host institusi. Dataset bytes/lisensi belum diperoleh/diverifikasi; tidak mengimpor/menghubungi penulis atau memindahkan metrik ke model nama domain. [Riset3Des](development/2026-12-03-research.md). COMNETS berhasil dibaca ulang hari ini: files Restricted dan Rights CC BY4.0; akses bytes tetap belum tersedia. Label independen tetap0, V1 tidak diubah.
