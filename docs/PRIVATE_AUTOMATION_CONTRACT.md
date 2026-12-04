@@ -79,3 +79,6 @@ Transport response boundary (25 November): reject status<200 and300–399 before
 
 
 Per 3 Desember, worker melakukan guard instanceAlive+RUNNING sebelum dan sesudah inspeksi izin di entry tick/recheck dispatch/watch. Ini menolak worker yang sudah mati pada titik pemeriksaan; tidak membatalkan request in-flight atau menutup celah setelah finalcheck sebelum efek/network. Guard completion gen/account/epoch terdahulu tetap berlaku.
+
+
+4Desember: account_required terikat gen/account8/epoch/watch/alive. SuccessdisableAtEpoch diikuti effectfence/gen++ sebelum watch/status; cleanupoutsidealllocks. Known-bound writefailure menullocaltoken dan saveLocalOff(true) attempt/gen++finally lalu meneruskan exception asli; unknownaccount/epoch tidak memicu fallbackoff. Writefailure tidak mengklaim durablegrantoff/markerbaru/cleanup; exactallowance dapat tersisa sampaiTTL/cleanup berikutnya. History/proof terikat tetap, tidakada proofHTTPerror.

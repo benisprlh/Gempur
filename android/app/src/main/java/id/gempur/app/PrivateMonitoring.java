@@ -232,6 +232,27 @@ public final class PrivateMonitoring {
                 () -> clearAllowances(context));
     }
 
+    /** Ends only the matching unavailable-account snapshot; no unbound fallback on storage/context failure. */
+    static boolean endUnavailableAccountIfCurrent(Context context, JSONObject account, long epoch, long generation,
+            boolean watching, java.util.function.BooleanSupplier serviceCurrent) throws Exception {
+        if (!BuildConfig.PRIVATE_BUILD || account == null || serviceCurrent == null) return false;
+        if (!account.optString("token").isEmpty() && !account.optString("endpoint").isEmpty()
+                && account.optString("pendingRevocation").isEmpty() && account.optString("pendingAutomationOffPairing").isEmpty()) return false;
+        PrivateMonitorStore store = new PrivateMonitorStore(context);
+        return PrivateSessionCoordinator.INSTANCE.completeWithEffectsIfCurrent(generation,
+                () -> serviceCurrent.getAsBoolean() && companionWatching(context) == watching,
+                action -> new LocalStore(context).ifRemoteContextCurrent(account,
+                        () -> store.ifEpochCurrent(epoch, action)),
+                () -> PrivateSessionCoordinator.INSTANCE.writeOrInvalidateOnFailure(() -> store.disableAtEpoch(epoch), () -> {
+                    if (!saveLocalOff(context, true)) throw new IllegalStateException("Pilihan privat belum tersimpan setelah kegagalan penyimpanan.");
+                }),
+                () -> {
+                    setCompanionWatching(context, false);
+                    state(context, "account_required", "Sesi belum siap atau pencabutan belum selesai. Tidak ada data dikirim.");
+                },
+                () -> clearAllowances(context));
+    }
+
     /** Companion polling termination only; no participant grant/history/proof is rewritten. */
     static boolean endCompanionWatchIfCurrent(Context context, JSONObject account, long epoch, long generation,
             java.util.function.BooleanSupplier serviceCurrent, boolean clearTemporaryAllowances,

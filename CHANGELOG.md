@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.19-alpha.1 — 4 Desember 2026
+
+- Penghentian account_required terikat konteks consent/akun/epoch; batas storage failure dan QA lifecycle dicatat pada laporan harian.
+
 ## 0.3.18-alpha.1 — 3 Desember 2026
 
 - Guard worker instance lama sebelum polling/recheck dispatch/watch dan efek kehilangan izin; tes helper host terpisah dari QA lifecycle Android.

@@ -85,3 +85,8 @@ Pemeriksaan ulang [landing Amikom](https://hostjournals.com/bulletincsr/article/
 ### Tinjauan 3 Desember 2026
 
 [Sampe dkk. DOI10.32520/stmsi.v15i8.6457](https://sistemasi.ftik.unisi.ac.id/index.php/stmsi/article/view/6457), PDF bagian3.1, menyebut satu anotator. Korpus halaman HTML/SEO spam pada domain akademik bukan label hostname benign/judol independen, dan injeksi halaman tidak membenarkan blok seluruh host institusi. Dataset bytes/lisensi belum diperoleh/diverifikasi; tidak mengimpor/menghubungi penulis atau memindahkan metrik ke model nama domain. [Riset3Des](development/2026-12-03-research.md). COMNETS berhasil dibaca ulang hari ini: files Restricted dan Rights CC BY4.0; akses bytes tetap belum tersedia. Label independen tetap0, V1 tidak diubah.
+
+
+### Tinjauan 4 Desember 2026
+
+[CrUX methodology](https://developer.chrome.com/docs/crux/methodology) secara eksplisit menyatakan lisensi dataset CC BY4.0; [BigQuery](https://developer.chrome.com/docs/crux/bigquery) mendokumentasikan metadata bulanan origin/country/device. Ini kandidat sampling pool kontrol regional, bukan label benign/judol atau allowlist. Negara pengalaman pengguna bukan lokasi operator/.id; popularity/discoverability bukan keamanan. Tidak ada query/cloudaccount/project/API/key/impor/biaya. Perlu snapshot/hash/atribusi, normalisasi origin→hostname, review independen/uncertain/shared-host dan holdout source/time/family baru sebelumfit. V1 tetap, label independen0. [Riset4Des](development/2026-12-04-research.md).

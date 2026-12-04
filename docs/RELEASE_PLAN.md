@@ -98,3 +98,6 @@ Per29November, kandidat0.3.14/code17 memperkuat commit status/retry polling terh
 
 
 Per 3 Desember2026, kandidat0.3.18/code21 menambah guard worker instance lama. Pilot14hari tetap dihitung setelah signer asli/preflight upgrade dan QA dua HP lulus; target publik belum dijadwalkan. Guard host tidak menggantikan QA lifecycle/DoH/IPv6/VPN kedua/baterai/aksesibilitas.
+
+
+4Desember2026: kandidat0.3.19/code22 memperkuat account_required dan matchingwritefailure localoff. Pilot14hari tetap sesudah signer asli+QA2HP, termasuk storagefault/heldrequest/reoptin/allowanceTTL. Tidak ada tanggal Play/produksi baru; AABunsigned bukanpengajuan.

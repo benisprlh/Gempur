@@ -170,3 +170,6 @@ Pada lab sintetis, tahan respons /api/me lalu ganti token/akun, aktifkan ulang w
 
 
 QA tambahan3Desember (PENDING): tahan request worker lama, hentikan service tanpa reset data, aktifkan service pengganti secara eksplisit, lalu lepas request lama dengan izin/kanal on maupun off. Pastikan worker lama tidak memulai tick/recheck baru atau memicu permissionLost setelah instance ditandai mati. Uji race setelah finalcheck secara terpisah: helper JVM bukan bukti lifecycle OS atau transport. Tidak menjalankan fixture destructive pada HP nyata.
+
+
+QA4Desember PENDING: tahan tick account_required saat akun/pendingoff/reoptin/epoch/watch berubah; hasil lama tak mematikan sesi baru. Fault vaultwrite setelahcontextmatched harus menullocaltoken meski prefscommitfalse/throw, tanpa klaim durablegrantoff/status/cleanup. Bacaaccount/epochgagal harus tidak fallbackoff sesi lain. Uji allowanceTTL/cleanuptertunda pada failedwrite, publicationfailure setelahdurableoff, storage recovery+coldprocess, dan aktivasi saatcleanup. HelperJVM bukan actualvault/service/HP; fixture destructive hanya emulatordisposableoptin.

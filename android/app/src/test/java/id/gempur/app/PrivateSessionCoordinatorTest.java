@@ -275,4 +275,67 @@ public final class PrivateSessionCoordinatorTest {
         assertEquals("allowances", attempted.get()); gate.requireActivationAllowed(); assertEquals(1, gate.generation());
     }
 
+    @Test public void unavailableAccountReadFailureDoesNotDisableOrCleanNewSession() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+        java.io.IOException unreadable = new java.io.IOException("synthetic account read failure");
+        Runnable forbidden = () -> fail("Unknown account cannot publish or clean another session");
+        try {
+            gate.completeWithEffectsIfCurrent(0, () -> true, action -> { throw unreadable; },
+                    () -> { fail("Unreadable account must not reach durable disable"); return true; }, forbidden, forbidden);
+            fail("Context read failure must propagate, not become successful revocation");
+        } catch (java.io.IOException expected) { assertSame(unreadable, expected); }
+        assertEquals(0, gate.generation()); gate.requireActivationAllowed();
+        gate.activationCommitted();
+        assertFalse(gate.completeWithEffectsIfCurrent(0, () -> true, action -> action.run(),
+                () -> { fail("Same-account fresh activation invalidates unavailable-account result"); return true; }, forbidden, forbidden));
+    }
+
+    @Test public void unavailableAccountDurableOffSurvivesWatchPreferencePublicationFailure() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+        java.util.concurrent.atomic.AtomicBoolean grant = new java.util.concurrent.atomic.AtomicBoolean(true);
+        AtomicReference<String> status = new AtomicReference<>("old"), cleanup = new AtomicReference<>("pending");
+        IllegalStateException preferences = new IllegalStateException("synthetic watch preference commit failure");
+        try {
+            gate.completeWithEffectsIfCurrent(0, () -> true, action -> action.run(),
+                () -> { grant.set(false); return true; },
+                () -> { assertFalse(grant.get()); rejectedActivation(gate); throw preferences; },
+                () -> { assertFalse(Thread.holdsLock(gate.lock)); rejectedActivation(gate); cleanup.set("attempted"); });
+            fail("Preference failure after durable off must propagate");
+        } catch (IllegalStateException expected) { assertSame(preferences, expected); }
+        assertFalse(grant.get()); assertEquals("old", status.get()); assertEquals("attempted", cleanup.get());
+        assertEquals(1, gate.generation()); gate.requireActivationAllowed();
+        assertFalse(gate.canStop(0)); // No rollback or stale completion revival after effect-fence release.
+    }
+
+    @Test public void unavailableAccountWriteFailureClearsLocalConsentAndInvalidatesDespitePreferenceFailure() throws Exception {
+        for (boolean preferencesFail : new boolean[]{false, true}) {
+            PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+            java.util.concurrent.atomic.AtomicBoolean localConsent = new java.util.concurrent.atomic.AtomicBoolean(true);
+            java.io.IOException write = new java.io.IOException("synthetic vault write failure");
+            IllegalStateException preferences = new IllegalStateException("synthetic local-off preference failure");
+            Runnable forbidden = () -> fail("Failed disable must not publish success or claim allowance cleanup");
+            try {
+                gate.completeWithEffectsIfCurrent(0, () -> true, action -> action.run(),
+                    () -> gate.writeOrInvalidateOnFailure(() -> { throw write; }, () -> {
+                        localConsent.set(false); if (preferencesFail) throw preferences;
+                    }), forbidden, forbidden);
+                fail("Original vault failure must propagate");
+            } catch (java.io.IOException expected) {
+                assertSame(write, expected);
+                assertEquals(preferencesFail ? 1 : 0, expected.getSuppressed().length);
+                if (preferencesFail) assertSame(preferences, expected.getSuppressed()[0]);
+            }
+            assertFalse(localConsent.get()); assertEquals(1, gate.generation());
+            assertFalse(gate.canStop(0)); gate.requireActivationAllowed();
+        }
+    }
+
+    @Test public void successfulOrRejectedBoundWriteDoesNotRunFailureContinuation() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+        Runnable forbidden = () -> fail("Only a thrown durable-write failure may clear local consent");
+        assertTrue(gate.writeOrInvalidateOnFailure(() -> true, forbidden));
+        assertFalse(gate.writeOrInvalidateOnFailure(() -> false, forbidden));
+        assertEquals(0, gate.generation());
+    }
+
 }
