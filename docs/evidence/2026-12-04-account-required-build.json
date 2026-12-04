@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 3,
+  "runId": "20261204T025631851Z-628521",
+  "mode": "full",
+  "startedAt": "2026-12-04T02:56:31.851Z",
+  "finishedAt": "2026-12-04T02:59:31.518Z",
+  "status": "PASS",
+  "mergeEligible": true,
+  "tests": {
+    "node": {
+      "tests": 106,
+      "pass": 106,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "engine": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "androidClient": {
+      "tests": 51,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "privateAndroidClient": {
+      "tests": 51,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "lint": {
+    "issues": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "privateLint": {
+    "issues": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "distribution": {
+    "ordinaryMonitoringDisabled": true,
+    "privateMonitoringEnabled": true,
+    "ordinaryManifestIsolated": true,
+    "privateManifestDeclared": true,
+    "targetedAppVisibility": true,
+    "applicationIds": {
+      "release": "id.gempur.app",
+      "debug": "id.gempur.app.debug",
+      "private": "id.gempur.app.private.debug"
+    }
+  },
+  "ml": {
+    "valid": true,
+    "modelVersion": "domain-ml-2026-11-09-v1",
+    "modelSha256": "4ba29fe63c1111c7f60e50a24af72e9f9692950fe0b6b4c85f4acc45eb7dc53a",
+    "paritySha256": "098a0a815e3e827b5e463bdbc236133c12eefce02f0a1dea956400c243c3a7d4",
+    "manifestSha256": "132285962a233a5a51aad9461af985d3c286121e9ade1ab4f0af83ff942b7bc8",
+    "evaluationSha256": "0e0507c76550fcf9e0dd60d0599210491e341db9737a5afeadb7ee36376414eb",
+    "sourcesLockSha256": "9bb959c3a33633edf1c471fc11be5de181205e1b0f31dc9ada61d9b0fe1eadac",
+    "experimentSha256": "30b1e756c1f1977ae5787a839ae7c2083480e91ec3136c6dfb6b25a1e1317de1",
+    "splitManifestSha256": "a1e6f1f22d6ba8264ea37f1da5c81f7dfec075e77c593ff062669e70bb24899c",
+    "frozenSelectionSha256": "d37158e27f65470407a1ebaa359bc93b69f3185fe156435b7db6bfc6b2fda6ff",
+    "featureCount": 24000,
+    "reviewThreshold": 0.9948492012769712,
+    "mode": "advisory-only",
+    "autoQuarantineEligible": false,
+    "independentlyReviewedLabelCount": 0,
+    "parityRows": 69,
+    "asciiParityVerified": 66,
+    "metricSets": 12
+  },
+  "mlPackaging": {
+    "ordinaryAssetsAbsent": true,
+    "privateAssetsBound": true,
+    "files": {
+      "domain-model.tsv": "4ba29fe63c1111c7f60e50a24af72e9f9692950fe0b6b4c85f4acc45eb7dc53a",
+      "manifest.json": "132285962a233a5a51aad9461af985d3c286121e9ade1ab4f0af83ff942b7bc8",
+      "parity.tsv": "098a0a815e3e827b5e463bdbc236133c12eefce02f0a1dea956400c243c3a7d4",
+      "NOTICE.txt": "5e9a6720c9a48a20a35b7061b27d1294e6e7553bc1a9f040d6cd9c756ebaa47c",
+      "LICENSE-CC-BY-SA-4.0.txt": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  },
+  "reports": [
+    {
+      "path": "android/engine/build/test-results/test/TEST-id.gempur.engine.DetectionPolicyTest.xml",
+      "bytes": 1528,
+      "sha256": "dcd2b4388d41967bf957878e6e277271f1b9e3169e2cbc648d8f8c26a28d1bdd",
+      "modifiedAt": "2026-12-04T02:57:47.579Z"
+    },
+    {
+      "path": "android/engine/build/test-results/test/TEST-id.gempur.engine.EngineTest.xml",
+      "bytes": 1190,
+      "sha256": "f360bae3d97dd682a9cb0c5c85ef618447c1e3afc520fdfd332082bf0198bd60",
+      "modifiedAt": "2026-12-04T02:57:47.579Z"
+    },
+    {
+      "path": "android/engine/build/test-results/test/TEST-id.gempur.engine.LexicalDomainModelTest.xml",
+      "bytes": 1454,
+      "sha256": "d018b2ddbf654ff5f43a800deed52fab3aa2343835ddbd0534e2dfd6fd6c0c96",
+      "modifiedAt": "2026-12-04T02:57:47.579Z"
+    },
+    {
+      "path": "android/app/build/test-results/testDebugUnitTest/TEST-id.gempur.app.CompanionClientTest.xml",
+      "bytes": 1362,
+      "sha256": "ebe8505bd0639603bda7ead48c7363cde0dba3df525864c98f101e3492691da1",
+      "modifiedAt": "2026-12-04T02:58:07.717Z"
+    },
+    {
+      "path": "android/app/build/test-results/testDebugUnitTest/TEST-id.gempur.app.DetectionAlertCooldownTest.xml",
+      "bytes": 457,
+      "sha256": "2dd49c134a99bd2732454b9f9001c32993d99eb7989611a3af2703c3b7519edb",
+      "modifiedAt": "2026-12-04T02:58:07.717Z"
+    },
+    {
+      "path": "android/app/build/test-results/testDebugUnitTest/TEST-id.gempur.app.DetectionInboxRetryTest.xml",
+      "bytes": 864,
+      "sha256": "7b37bd4431a76985d8bcad214eb03a03cb3bbe49397196ed3c958ad721074109",
+      "modifiedAt": "2026-12-04T02:58:07.717Z"
+    },
+    {
+      "path": "android/app/build/test-results/testDebugUnitTest/TEST-id.gempur.app.DnsReportQueueTest.xml",
+      "bytes": 440,
+      "sha256": "3b488608934b5711bbbb1062226290fcb844abe75db9dc049953e50be371490f",
+      "modifiedAt": "2026-12-04T02:58:07.717Z"
+    },
+    {
+      "path": "android/app/build/test-results/testDebugUnitTest/TEST-id.gempur.app.HttpResponseBodyTest.xml",
+      "bytes": 1386,
+      "sha256": "9a19eb1f4ffc266dc65a40d0c979cb3176f037d27b5574140d48a3d33cfeaeac",
+      "modifiedAt": "2026-12-04T02:58:07.717Z"
+    },
+    {
+      "path": "android/app/build/test-results/testDebugUnitTest/TEST-id.gempur.app.PrivateEventPolicyTest.xml",
+      "bytes": 1042,
+      "sha256": "2238c1d3ac04c17f223f8e64821fe8c09fd79e4e1989e660184bd9e62429fe03",
+      "modifiedAt": "2026-12-04T02:58:07.717Z"
+    },
+    {
+      "path": "android/app/build/test-results/testDebugUnitTest/TEST-id.gempur.app.PrivateSessionCoordinatorTest.xml",
+      "bytes": 3349,
+      "sha256": "2617d1f84286a44ce6e8a2878ab1d6c1f12e587b7bd0a9f8c493ee0a96dd2bbe",
+      "modifiedAt": "2026-12-04T02:58:07.717Z"
+    },
+    {
+      "path": "android/app/build/test-results/testDebugUnitTest/TEST-id.gempur.app.PrivateWorkerGuardTest.xml",
+      "bytes": 762,
+      "sha256": "319c2f445a47c1df39f985ffd1c6b88f3b2dda1f1d45abefa0afd4930295b569",
+      "modifiedAt": "2026-12-04T02:58:07.717Z"
+    },
+    {
+      "path": "android/app/build/test-results/testPrivateDebugUnitTest/TEST-id.gempur.app.CompanionClientTest.xml",
+      "bytes": 1364,
+      "sha256": "b076dc1bc2b54a1b2ea5eebf32fb41a0db897324b3f4ffcf419a83fda422d1f1",
+      "modifiedAt": "2026-12-04T02:58:41.063Z"
+    },
+    {
+      "path": "android/app/build/test-results/testPrivateDebugUnitTest/TEST-id.gempur.app.DetectionAlertCooldownTest.xml",
+      "bytes": 457,
+      "sha256": "d4ed561c4114605066665d98d0acc168d71254ad5e3917b51f21d53b77b431c4",
+      "modifiedAt": "2026-12-04T02:58:41.063Z"
+    },
+    {
+      "path": "android/app/build/test-results/testPrivateDebugUnitTest/TEST-id.gempur.app.DetectionInboxRetryTest.xml",
+      "bytes": 862,
+      "sha256": "2c6a4e3232ffc746ce3ffcb04aecd8b1f3c32b21ab4188574289950a45483a7e",
+      "modifiedAt": "2026-12-04T02:58:41.063Z"
+    },
+    {
+      "path": "android/app/build/test-results/testPrivateDebugUnitTest/TEST-id.gempur.app.DnsReportQueueTest.xml",
+      "bytes": 440,
+      "sha256": "283bab30d91a12cfead87220fd525bb22dda45de88c104d5156eb7b71223ba00",
+      "modifiedAt": "2026-12-04T02:58:41.063Z"
+    },
+    {
+      "path": "android/app/build/test-results/testPrivateDebugUnitTest/TEST-id.gempur.app.HttpResponseBodyTest.xml",
+      "bytes": 1386,
+      "sha256": "8593fa21a57ef4c401e25dee84cf807d96fbde16427f603afdc6f9d5f19097d7",
+      "modifiedAt": "2026-12-04T02:58:41.063Z"
+    },
+    {
+      "path": "android/app/build/test-results/testPrivateDebugUnitTest/TEST-id.gempur.app.PrivateEventPolicyTest.xml",
+      "bytes": 1044,
+      "sha256": "1b302bae8c6e4ee970c214a8e561ce7576cc5907ffdc6a7a5ef2c374d7c3033a",
+      "modifiedAt": "2026-12-04T02:58:41.063Z"
+    },
+    {
+      "path": "android/app/build/test-results/testPrivateDebugUnitTest/TEST-id.gempur.app.PrivateSessionCoordinatorTest.xml",
+      "bytes": 3352,
+      "sha256": "ecb1334b67c4e787f72b0fc9de51e52e0ca20f71b1906c407cb65649d8990ed5",
+      "modifiedAt": "2026-12-04T02:58:41.063Z"
+    },
+    {
+      "path": "android/app/build/test-results/testPrivateDebugUnitTest/TEST-id.gempur.app.PrivateWorkerGuardTest.xml",
+      "bytes": 762,
+      "sha256": "dd6c4c509a8f58fb57ea47d6738d6456517a1528ea995173f6b59e17df064d0b",
+      "modifiedAt": "2026-12-04T02:58:41.063Z"
+    },
+    {
+      "path": "android/app/build/reports/lint-results-debug.xml",
+      "bytes": 87,
+      "sha256": "f6a199ee69eaae06333f965106926fb34b6f8aba15a12b6b3fc06796e18c76cc",
+      "modifiedAt": "2026-12-04T02:59:29.314Z"
+    },
+    {
+      "path": "android/app/build/reports/lint-results-privateDebug.xml",
+      "bytes": 87,
+      "sha256": "f6a199ee69eaae06333f965106926fb34b6f8aba15a12b6b3fc06796e18c76cc",
+      "modifiedAt": "2026-12-04T02:59:29.872Z"
+    },
+    {
+      "path": "android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml",
+      "bytes": 2268,
+      "sha256": "49c1d91c72e557a8532bb123531aa017d0d2ec34ec0cb607befe66727fbe839b",
+      "modifiedAt": "2026-12-04T02:59:13.247Z"
+    },
+    {
+      "path": "android/app/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml",
+      "bytes": 2313,
+      "sha256": "b8b3d07b9002adb0ec6cba4f8ae90c42d70c4d1907f914a68928c5adedf497d2",
+      "modifiedAt": "2026-12-04T02:57:48.785Z"
+    },
+    {
+      "path": "android/app/build/intermediates/merged_manifests/privateDebug/processPrivateDebugManifest/AndroidManifest.xml",
+      "bytes": 3675,
+      "sha256": "8b28db8fdf936ec291fc54d242b326fa94673ad0dd071d7fd02fa74683a93d76",
+      "modifiedAt": "2026-12-04T02:58:01.571Z"
+    },
+    {
+      "path": "android/app/build/generated/source/buildConfig/release/id/gempur/app/BuildConfig.java",
+      "bytes": 467,
+      "sha256": "7a7c43841d2681bb98605f060091a7d4329e4aeb4d897bfcadc369305905840e",
+      "modifiedAt": "2026-12-04T02:59:13.127Z"
+    },
+    {
+      "path": "android/app/build/generated/source/buildConfig/debug/id/gempur/app/BuildConfig.java",
+      "bytes": 500,
+      "sha256": "db3f6e5eb6befe5bf7648243129efe5ebe2b900ab809e4ca108530d67f50f56d",
+      "modifiedAt": "2026-12-04T02:57:47.650Z"
+    },
+    {
+      "path": "android/app/build/generated/source/buildConfig/privateDebug/id/gempur/app/BuildConfig.java",
+      "bytes": 531,
+      "sha256": "ada4e9c4475736a3d92d1bd15e9b5f13a5d17e164d5f30b1445607efafcc8843",
+      "modifiedAt": "2026-12-04T02:57:48.814Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "kind": "debug-apk",
+      "bytes": 269089,
+      "sha256": "a1d38a4a991598f339cf7fa2cf96a3d8af7c06cec6188fdabc21c46afb27d54c",
+      "signing": "development"
+    },
+    {
+      "path": "android/app/build/outputs/apk/privateDebug/app-privateDebug.apk",
+      "kind": "private-debug-apk",
+      "bytes": 622990,
+      "sha256": "36fa6af46e53d24b0cdf24be7a90d84b740c7fed910e9d18156204670733ff3c",
+      "signing": "development"
+    },
+    {
+      "path": "android/app/build/outputs/bundle/release/app-release.aab",
+      "kind": "release-aab",
+      "bytes": 60234,
+      "sha256": "e59d19aa1633113a8b4dc39ad85a704316a57062cdbeca0d1e2eb5d000abbbdb",
+      "signing": "unsigned"
+    },
+    {
+      "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "kind": "instrumentation-apk",
+      "bytes": 4691001,
+      "sha256": "2a3327dbfd41bb06c9d55945fa90b27b151d06cdfd38b8c8e30650710a98679b",
+      "signing": "development"
+    }
+  ],
+  "limits": {
+    "emulatorExecuted": false,
+    "physicalDeviceTested": false,
+    "playApproved": false,
+    "productionSigningAttempted": false
+  },
+  "source": {
+    "beforeSha256": "53028a34b32217eace187de26876bb9db25bcdc356f6beabec4f9030ccdb6586",
+    "afterSha256": "53028a34b32217eace187de26876bb9db25bcdc356f6beabec4f9030ccdb6586",
+    "unchanged": true
+  },
+  "baseCommit": "e0c686378130e1842863de1f8550ab53125811a5",
+  "review": "Independent source/tests/docs/evidence PASS; rehash127source/27reports/4artifacts/7logs,16summarysections+7commands match raw; fresh candidate0.3.19-alpha.1/code22, actualcheck-evidence valid:true mergeEligible:true.",
+  "checkEvidenceValid": true,
+  "commands": [
+    {
+      "id": "node-version",
+      "exitCode": 0,
+      "validationPassed": true,
+      "logSha256": "456bf1b62fa551af1196513ed783227686d75e603afc63c170a7c6081d176591"
+    },
+    {
+      "id": "node-tests",
+      "exitCode": 0,
+      "validationPassed": true,
+      "logSha256": "f7b8c87f27c47c4ab32f7268bc429732f1b985a307ed5748ab0daf084bbea2a9"
+    },
+    {
+      "id": "java-version",
+      "exitCode": 0,
+      "validationPassed": true,
+      "logSha256": "559dd7a4d0ba0b147ddd12adbb890be1c856cd8db32666b8f3ee9b368251d60d"
+    },
+    {
+      "id": "gradle-version",
+      "exitCode": 0,
+      "validationPassed": true,
+      "logSha256": "788c2a1d47f9689c935a6b46bc070e75462783c26d1f0f602b01244610e92695"
+    },
+    {
+      "id": "android-build",
+      "exitCode": 0,
+      "validationPassed": true,
+      "logSha256": "a7c97dfdfa1ea75c0dbf5540c2931856f5ac877ee63a9aab8421d61fcf167c07"
+    },
+    {
+      "id": "apk-signature",
+      "exitCode": 0,
+      "validationPassed": true,
+      "logSha256": "f7a0a2f2c29b6220320b882f3ad43c0d15901b9637914ac3b48df6b98b905393"
+    },
+    {
+      "id": "private-apk-signature",
+      "exitCode": 0,
+      "validationPassed": true,
+      "logSha256": "f7a0a2f2c29b6220320b882f3ad43c0d15901b9637914ac3b48df6b98b905393"
+    }
+  ],
+  "notice": "Fresh local standalone full verification. Instrumentation compile-only; no HP/emulator/liveHTTP/vaultfault/OSlifecycle/DNSlatency/battery/twoHPnotifications. Debug signer not verified for participant upgrade."
+}

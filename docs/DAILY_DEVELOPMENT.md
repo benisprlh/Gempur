@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 4 Desember 2026 — penghentian sesi akun belum siap bersyarat
+
+Kandidat **0.3.19-alpha.1/code22** mengikat jalur account_required ke konteks consent/akun/epoch/watch/instance. Respons snapshot lama tidak boleh mengakhiri sesi baru. Bukan penyelesaian seluruh manual stop/lifecycle atau transaksi crash-atomic. [Laporan](development/2026-12-04.md).
+
 ## 3 Desember 2026 — guard worker instance lama
 
 Kandidat **0.3.18-alpha.1/code21** memeriksa instanceAlive dan RUNNING sebelum membaca izin notifikasi serta setelah pembacaan, pada entry tick dan recheck dispatch/watch. Worker yang sudah ditandai mati tidak memakai RUNNING dari layanan pengganti untuk meneruskan jalur ini. Bukan atomic stop/restart atau jaminan seluruh efek lama dibatalkan. [Laporan](development/2026-12-03.md).

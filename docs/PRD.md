@@ -590,3 +590,6 @@ P-FR-26: Penghentian watch karena pasangan tidak valid, respons peran/device ber
 
 
 P-FR-27: Entry polling dan recheck dispatch/watch menolak worker yang instanceAlive=false meski RUNNING global aktif kembali. Periksa ulang setelah inspeksi izin; respons izin stale tidak memicu permissionLost pada jalur ini. Bukan atomic check-to-effect atau jaminan semua callback/manual stop/lifecycle selesai.
+
+
+P-FR-28: Jalur account_required hanya mengakhiri snapshot consent/akun/epoch/watch/instance yang cocok. Vaultwrite berhasil sebelum flag/status/cleanup; matchingwritefailure mematikan localtoken dan menginvalidasi completion lama walau prefs gagal, tanpa unbound fallback pada contextreadfailure. Bukan konfirmasi revokasi server atau transaksi lintas file.

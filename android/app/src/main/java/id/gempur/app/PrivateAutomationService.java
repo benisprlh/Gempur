@@ -86,9 +86,8 @@ public final class PrivateAutomationService extends Service {
             dispatchedAccount = account;
             if (account.optString("token").isEmpty() || account.optString("endpoint").isEmpty() || !account.optString("pendingRevocation").isEmpty()
                     || !account.optString("pendingAutomationOffPairing").isEmpty()) {
-                PrivateMonitoring.disableSharing(this);
-                PrivateMonitoring.setCompanionWatching(this, false);
-                PrivateMonitoring.state(this, "account_required", "Sesi belum siap atau pencabutan belum selesai. Tidak ada data dikirim.");
+                PrivateMonitoring.endUnavailableAccountIfCurrent(this, account, dispatchedEpoch, dispatchedGeneration, watching,
+                        () -> instanceAlive.get() && RUNNING.get());
                 return;
             }
             String role = account.optString("role"); if (role.isEmpty()) role = "participant";

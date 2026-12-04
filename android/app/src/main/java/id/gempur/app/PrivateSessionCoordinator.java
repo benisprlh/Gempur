@@ -59,6 +59,19 @@ final class PrivateSessionCoordinator {
         }
     }
 
+    /** Only inside an already-bound mutation: invalidate old work even when local-off preferences fail. */
+    boolean writeOrInvalidateOnFailure(CheckedAction write, Runnable localOff) throws Exception {
+        synchronized (lock) {
+            try { return write.run(); }
+            catch (Exception failure) {
+                try { localOff.run(); }
+                catch (RuntimeException preferenceFailure) { if (preferenceFailure != failure) failure.addSuppressed(preferenceFailure); }
+                finally { generation++; }
+                throw failure;
+            }
+        }
+    }
+
     /** Called only as deferred effects: a failed first cleanup must not skip the second attempt. */
     static void cleanupAttempts(Runnable first, Runnable second) {
         try { first.run(); }
