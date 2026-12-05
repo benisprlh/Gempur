@@ -1,5 +1,11 @@
 # Development Log
 
+## 5 Desember 2026 — cleanup allowance setelah write gagal
+
+Kandidat **0.3.20-alpha.1/code23** menambah upaya cleanup allowance pada kegagalan write yang sudah terikat konteks, dengan fence aktivasi selama efek berjalan di luar lock. Bukan jaminan cleanup OS/storage berhasil atau transaksi crash-atomic. [Laporan](development/2026-12-05.md).
+
+Backlog5Des: QA failedwrite cleanupheld/returnfalse/TTL dan account-allowancewriter interleaving; manualstop/restart/queuedSTART/dispatch/notif/dedup/finalcheck-toeffect masih PENDING. Signer+QA2HP dan label regional independen tetap gate.
+
 ## 4 Desember 2026 — penghentian sesi akun belum siap bersyarat
 
 Kandidat **0.3.19-alpha.1/code22** mengikat jalur account_required ke konteks consent/akun/epoch/watch/instance. Respons snapshot lama tidak boleh mengakhiri sesi baru. Bukan penyelesaian seluruh manual stop/lifecycle atau transaksi crash-atomic. [Laporan](development/2026-12-04.md).

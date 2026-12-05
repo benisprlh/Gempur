@@ -101,3 +101,6 @@ Per 3 Desember2026, kandidat0.3.18/code21 menambah guard worker instance lama. P
 
 
 4Desember2026: kandidat0.3.19/code22 memperkuat account_required dan matchingwritefailure localoff. Pilot14hari tetap sesudah signer asli+QA2HP, termasuk storagefault/heldrequest/reoptin/allowanceTTL. Tidak ada tanggal Play/produksi baru; AABunsigned bukanpengajuan.
+
+
+5Desember2026: kandidat0.3.20/code23 menambah fencedcleanupattempt setelah knownboundwritefailure. Pilot14hari tetap menunggu originalsigner+QA2HP/storagefault/cleanupheld+failure; tanggal Play/produksi belum ditetapkan. BuildPASS tidak menghapus gate ilmiah/perangkat/policy.

@@ -593,3 +593,6 @@ P-FR-27: Entry polling dan recheck dispatch/watch menolak worker yang instanceAl
 
 
 P-FR-28: Jalur account_required hanya mengakhiri snapshot consent/akun/epoch/watch/instance yang cocok. Vaultwrite berhasil sebelum flag/status/cleanup; matchingwritefailure mematikan localtoken dan menginvalidasi completion lama walau prefs gagal, tanpa unbound fallback pada contextreadfailure. Bukan konfirmasi revokasi server atau transaksi lintas file.
+
+
+P-FR-29: Pada account_required matchingwritefailure, localtokenoff/prefsattempt diikuti fence/geninvalidate dan upaya allowancecleanup di luar lock sebelum aktivasi baru diterima. Originalwriteexception tetap diteruskan, RuntimeException prefs/cleanup sebagai suppressed. Unknowncontextread/stale tidak memicu efek; attempts bukan bukti cleanup sukses.

@@ -59,15 +59,44 @@ final class PrivateSessionCoordinator {
         }
     }
 
-    /** Only inside an already-bound mutation: invalidate old work even when local-off preferences fail. */
-    boolean writeOrInvalidateOnFailure(CheckedAction write, Runnable localOff) throws Exception {
-        synchronized (lock) {
-            try { return write.run(); }
-            catch (Exception failure) {
-                try { localOff.run(); }
-                catch (RuntimeException preferenceFailure) { if (preferenceFailure != failure) failure.addSuppressed(preferenceFailure); }
-                finally { generation++; }
-                throw failure;
+    /** Account-required only: attempt fenced cleanup after a known-bound write failure as well as success. */
+    boolean completeWithWriteFailureEffectsIfCurrent(long expectedGeneration, java.util.function.BooleanSupplier serviceCurrent,
+            BoundContext context, CheckedAction write, Runnable published, Runnable failureLocalOff, Runnable effects) throws Exception {
+        if (serviceCurrent == null || context == null || write == null || published == null || failureLocalOff == null || effects == null) return false;
+        Object owner = new Object();
+        final boolean[] effectsPending = {false};
+        final Exception[] writeFailure = {null};
+        try {
+            synchronized (lock) {
+                if (!canStop(expectedGeneration) || !serviceCurrent.getAsBoolean()) return false;
+                return context.run(() -> {
+                    if (!canStop(expectedGeneration) || !serviceCurrent.getAsBoolean()) return false;
+                    final boolean written;
+                    try { written = write.run(); }
+                    catch (Exception failure) {
+                        writeFailure[0] = failure;
+                        try { failureLocalOff.run(); }
+                        catch (RuntimeException preferenceFailure) {
+                            if (preferenceFailure != failure) failure.addSuppressed(preferenceFailure);
+                        } finally {
+                            // Local token is cleared first. Preferences may fail: old completions still become obsolete.
+                            effectOwner = owner; generation++; effectsPending[0] = true;
+                        }
+                        throw failure;
+                    }
+                    if (!written) return false;
+                    effectOwner = owner; generation++; effectsPending[0] = true;
+                    published.run();
+                    return true;
+                });
+            }
+        } finally {
+            if (effectsPending[0]) {
+                try { effects.run(); }
+                catch (RuntimeException cleanupFailure) {
+                    if (writeFailure[0] == null) throw cleanupFailure;
+                    if (cleanupFailure != writeFailure[0]) writeFailure[0].addSuppressed(cleanupFailure);
+                } finally { synchronized (lock) { if (effectOwner == owner) effectOwner = null; } }
             }
         }
     }

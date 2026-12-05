@@ -173,3 +173,6 @@ QA tambahan3Desember (PENDING): tahan request worker lama, hentikan service tanp
 
 
 QA4Desember PENDING: tahan tick account_required saat akun/pendingoff/reoptin/epoch/watch berubah; hasil lama tak mematikan sesi baru. Fault vaultwrite setelahcontextmatched harus menullocaltoken meski prefscommitfalse/throw, tanpa klaim durablegrantoff/status/cleanup. Bacaaccount/epochgagal harus tidak fallbackoff sesi lain. Uji allowanceTTL/cleanuptertunda pada failedwrite, publicationfailure setelahdurableoff, storage recovery+coldprocess, dan aktivasi saatcleanup. HelperJVM bukan actualvault/service/HP; fixture destructive hanya emulatordisposableoptin.
+
+
+QA5Desember PENDING: tahan cleanup setelah matchingvaultwritefailure dengan prefscommitfalse/throw; reoptin/start/sharing/completion harus ditolak selama effectfence. Setelahattempt selesai, exceptionwriteasli dan geninvalid tetap; uji cleanupthrow/returnfalse/allowanceTTL/writerinterleaving/coldprocess tanpa menghapusdata. Unknownaccount/epochread/stale tidakrunoff/cleanup. HelperJVM bukan actualvault/service/framework; fixturedestructive hanyaemulatordisposableoptin.

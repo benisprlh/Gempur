@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.20-alpha.1 — 5 Desember 2026
+
+- Account-required matching-writefailure kini mencoba cleanup allowance di luar lock dengan fence aktivasi; original write error dan local consent-off dipertahankan.
+
 ## 0.3.19-alpha.1 — 4 Desember 2026
 
 - Penghentian account_required terikat konteks consent/akun/epoch; batas storage failure dan QA lifecycle dicatat pada laporan harian.

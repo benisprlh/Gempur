@@ -278,16 +278,16 @@ public final class PrivateSessionCoordinatorTest {
     @Test public void unavailableAccountReadFailureDoesNotDisableOrCleanNewSession() throws Exception {
         PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
         java.io.IOException unreadable = new java.io.IOException("synthetic account read failure");
-        Runnable forbidden = () -> fail("Unknown account cannot publish or clean another session");
+        Runnable forbidden = () -> fail("Unknown account cannot stop or clean another session");
         try {
-            gate.completeWithEffectsIfCurrent(0, () -> true, action -> { throw unreadable; },
-                    () -> { fail("Unreadable account must not reach durable disable"); return true; }, forbidden, forbidden);
-            fail("Context read failure must propagate, not become successful revocation");
+            gate.completeWithWriteFailureEffectsIfCurrent(0, () -> true, action -> { throw unreadable; },
+                    () -> { fail("Unreadable account must not reach write"); return true; }, forbidden, forbidden, forbidden);
+            fail("Context read failure must propagate");
         } catch (java.io.IOException expected) { assertSame(unreadable, expected); }
         assertEquals(0, gate.generation()); gate.requireActivationAllowed();
         gate.activationCommitted();
-        assertFalse(gate.completeWithEffectsIfCurrent(0, () -> true, action -> action.run(),
-                () -> { fail("Same-account fresh activation invalidates unavailable-account result"); return true; }, forbidden, forbidden));
+        assertFalse(gate.completeWithWriteFailureEffectsIfCurrent(0, () -> true, action -> action.run(),
+                () -> { fail("New activation invalidates old account result"); return true; }, forbidden, forbidden, forbidden));
     }
 
     @Test public void unavailableAccountDurableOffSurvivesWatchPreferencePublicationFailure() throws Exception {
@@ -296,46 +296,98 @@ public final class PrivateSessionCoordinatorTest {
         AtomicReference<String> status = new AtomicReference<>("old"), cleanup = new AtomicReference<>("pending");
         IllegalStateException preferences = new IllegalStateException("synthetic watch preference commit failure");
         try {
-            gate.completeWithEffectsIfCurrent(0, () -> true, action -> action.run(),
+            gate.completeWithWriteFailureEffectsIfCurrent(0, () -> true, action -> action.run(),
                 () -> { grant.set(false); return true; },
                 () -> { assertFalse(grant.get()); rejectedActivation(gate); throw preferences; },
+                () -> fail("Successful vault write must not run failed-write local-off"),
                 () -> { assertFalse(Thread.holdsLock(gate.lock)); rejectedActivation(gate); cleanup.set("attempted"); });
-            fail("Preference failure after durable off must propagate");
+            fail("Preference publication failure must propagate");
         } catch (IllegalStateException expected) { assertSame(preferences, expected); }
         assertFalse(grant.get()); assertEquals("old", status.get()); assertEquals("attempted", cleanup.get());
-        assertEquals(1, gate.generation()); gate.requireActivationAllowed();
-        assertFalse(gate.canStop(0)); // No rollback or stale completion revival after effect-fence release.
+        assertEquals(1, gate.generation()); gate.requireActivationAllowed(); assertFalse(gate.canStop(0));
     }
 
-    @Test public void unavailableAccountWriteFailureClearsLocalConsentAndInvalidatesDespitePreferenceFailure() throws Exception {
+    @Test public void unavailableAccountWriteFailureClearsConsentAndAttemptsCleanupDespitePreferenceFailure() throws Exception {
         for (boolean preferencesFail : new boolean[]{false, true}) {
             PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
             java.util.concurrent.atomic.AtomicBoolean localConsent = new java.util.concurrent.atomic.AtomicBoolean(true);
+            java.util.concurrent.atomic.AtomicInteger attempts = new java.util.concurrent.atomic.AtomicInteger();
             java.io.IOException write = new java.io.IOException("synthetic vault write failure");
             IllegalStateException preferences = new IllegalStateException("synthetic local-off preference failure");
-            Runnable forbidden = () -> fail("Failed disable must not publish success or claim allowance cleanup");
             try {
-                gate.completeWithEffectsIfCurrent(0, () -> true, action -> action.run(),
-                    () -> gate.writeOrInvalidateOnFailure(() -> { throw write; }, () -> {
-                        localConsent.set(false); if (preferencesFail) throw preferences;
-                    }), forbidden, forbidden);
-                fail("Original vault failure must propagate");
+                gate.completeWithWriteFailureEffectsIfCurrent(0, () -> true, action -> action.run(),
+                    () -> { throw write; }, () -> fail("Failed write cannot publish successful grant-off"),
+                    () -> { localConsent.set(false); if (preferencesFail) throw preferences; },
+                    () -> { assertFalse(localConsent.get()); rejectedActivation(gate); attempts.incrementAndGet(); });
+                fail("Original write failure must propagate after cleanup");
             } catch (java.io.IOException expected) {
-                assertSame(write, expected);
-                assertEquals(preferencesFail ? 1 : 0, expected.getSuppressed().length);
+                assertSame(write, expected); assertEquals(preferencesFail ? 1 : 0, expected.getSuppressed().length);
                 if (preferencesFail) assertSame(preferences, expected.getSuppressed()[0]);
             }
-            assertFalse(localConsent.get()); assertEquals(1, gate.generation());
+            assertFalse(localConsent.get()); assertEquals(1, attempts.get()); assertEquals(1, gate.generation());
             assertFalse(gate.canStop(0)); gate.requireActivationAllowed();
         }
     }
 
-    @Test public void successfulOrRejectedBoundWriteDoesNotRunFailureContinuation() throws Exception {
+    @Test public void successfulOrRejectedBoundWriteRunsOnlyItsApplicableCallbacks() throws Exception {
+        for (boolean written : new boolean[]{true, false}) {
+            PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
+            java.util.concurrent.atomic.AtomicInteger published = new java.util.concurrent.atomic.AtomicInteger(), cleaned = new java.util.concurrent.atomic.AtomicInteger();
+            assertEquals(written, gate.completeWithWriteFailureEffectsIfCurrent(0, () -> true, action -> action.run(),
+                    () -> written, published::incrementAndGet, () -> fail("Only thrown write failure may clear consent"), cleaned::incrementAndGet));
+            assertEquals(written ? 1 : 0, published.get()); assertEquals(written ? 1 : 0, cleaned.get());
+            assertEquals(written ? 1 : 0, gate.generation()); gate.requireActivationAllowed();
+        }
+    }
+
+    @Test public void failedWriteCleanupIsOutsideContextLocksAndFencesNewActivationUntilAttemptFinishes() throws Exception {
+        PrivateSessionCoordinator gate = new PrivateSessionCoordinator(); Object accountAndEpoch = new Object();
+        CountDownLatch cleaning = new CountDownLatch(1), release = new CountDownLatch(1);
+        AtomicReference<Throwable> result = new AtomicReference<>();
+        java.io.IOException write = new java.io.IOException("synthetic held-write failure");
+        IllegalStateException preferences = new IllegalStateException("synthetic preferences failure");
+        Thread end = new Thread(() -> {
+            try {
+                gate.completeWithWriteFailureEffectsIfCurrent(0, () -> true,
+                    action -> { synchronized (accountAndEpoch) { return action.run(); } },
+                    () -> { assertTrue(Thread.holdsLock(accountAndEpoch)); throw write; },
+                    () -> fail("Write failure must not publish success"),
+                    () -> { assertTrue(Thread.holdsLock(accountAndEpoch)); throw preferences; },
+                    () -> {
+                        assertFalse(Thread.holdsLock(gate.lock)); assertFalse(Thread.holdsLock(accountAndEpoch));
+                        cleaning.countDown();
+                        try { assertTrue(release.await(5, TimeUnit.SECONDS)); }
+                        catch (InterruptedException interrupted) { throw new AssertionError(interrupted); }
+                    });
+                result.set(new AssertionError("Original write failure must propagate"));
+            } catch (Throwable failure) { result.set(failure); }
+        });
+        end.start();
+        try {
+            assertTrue(cleaning.await(5, TimeUnit.SECONDS)); rejectedActivation(gate);
+            assertFalse(gate.canStop(gate.generation()));
+            assertFalse(gate.completeCheckedIfCurrent(gate.generation(), () -> true, action -> action.run(),
+                    () -> { fail("Another completion cannot run during failed-write cleanup"); return true; }));
+        } finally { release.countDown(); }
+        end.join(5000); assertFalse(end.isAlive()); assertSame(write, result.get());
+        assertEquals(1, write.getSuppressed().length); assertSame(preferences, write.getSuppressed()[0]);
+        assertEquals(1, gate.generation()); assertFalse(gate.canStop(0)); gate.requireActivationAllowed();
+    }
+
+    @Test public void failedWriteCleanupExceptionIsSuppressedAndCannotLeakFence() throws Exception {
         PrivateSessionCoordinator gate = new PrivateSessionCoordinator();
-        Runnable forbidden = () -> fail("Only a thrown durable-write failure may clear local consent");
-        assertTrue(gate.writeOrInvalidateOnFailure(() -> true, forbidden));
-        assertFalse(gate.writeOrInvalidateOnFailure(() -> false, forbidden));
-        assertEquals(0, gate.generation());
+        java.io.IOException write = new java.io.IOException("synthetic write failure");
+        IllegalStateException preferences = new IllegalStateException("synthetic preference failure");
+        IllegalStateException cleanup = new IllegalStateException("synthetic cleanup failure");
+        try {
+            gate.completeWithWriteFailureEffectsIfCurrent(0, () -> true, action -> action.run(), () -> { throw write; },
+                    () -> fail("Failed write must not publish success"), () -> { throw preferences; },
+                    () -> { rejectedActivation(gate); throw cleanup; });
+            fail("Original write error must survive cleanup failure");
+        } catch (java.io.IOException expected) {
+            assertSame(write, expected); assertArrayEquals(new Throwable[]{preferences, cleanup}, expected.getSuppressed());
+        }
+        gate.requireActivationAllowed(); assertEquals(1, gate.generation()); assertFalse(gate.canStop(0));
     }
 
 }
