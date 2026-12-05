@@ -90,3 +90,8 @@ Pemeriksaan ulang [landing Amikom](https://hostjournals.com/bulletincsr/article/
 ### Tinjauan 4 Desember 2026
 
 [CrUX methodology](https://developer.chrome.com/docs/crux/methodology) secara eksplisit menyatakan lisensi dataset CC BY4.0; [BigQuery](https://developer.chrome.com/docs/crux/bigquery) mendokumentasikan metadata bulanan origin/country/device. Ini kandidat sampling pool kontrol regional, bukan label benign/judol atau allowlist. Negara pengalaman pengguna bukan lokasi operator/.id; popularity/discoverability bukan keamanan. Tidak ada query/cloudaccount/project/API/key/impor/biaya. Perlu snapshot/hash/atribusi, normalisasi origin→hostname, review independen/uncertain/shared-host dan holdout source/time/family baru sebelumfit. V1 tetap, label independen0. [Riset4Des](development/2026-12-04-research.md).
+
+
+### Tinjauan 5 Desember 2026
+
+[Tranco](https://tranco-list.eu/) mengagregasi beberapa provider termasuk CrUX/Cloudflare; samplingTranco danholdoutCrUX tidak otomatis independen. Atribusi komponen memiliki ketentuan berbeda termasuk NC, dan atribusiCrUX padaTranco berbeda dari dokumentasi Google datasetCCBY4; jangan menyimpulkan agregat permissive dari satu komponen atau memilih lisensi dengan asumsi. Belum ada bytes/query/list/APIkey/impor/training. Popularitas bukan benign/judollabel; perlupin ID/time/hash/provider/license+review independen danholdoutsource/time/familybaru. NIST assessorindependen bukan duaIDhuman_asserted otomatis. [Riset5Des](development/2026-12-05-research.md). V1 tetap/labelindependen0.

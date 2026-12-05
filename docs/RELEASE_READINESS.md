@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 5 Desember 2026 — cleanup allowance setelah write gagal
+
+Kandidat **0.3.20-alpha.1/code23** menambah upaya cleanup allowance pada kegagalan write yang sudah terikat konteks, dengan fence aktivasi selama efek berjalan di luar lock. Bukan jaminan cleanup OS/storage berhasil atau transaksi crash-atomic. [Laporan](development/2026-12-05.md).
+
+| Acceptance P-FR-29 | Bukti | Batas |
+| --- | --- | --- |
+| Known-writefailure localoff + fencedcleanup | Helper produksi JVM + review | Bukan actualvault/OS |
+| Cleanup tertahan menolak aktivasi/completion | Latch JVM | Account/allowancewriters lain belum universal |
+| Exception write asli tetap | Fault prefs/cleanup RuntimeException tests | Returnfalse/Error/crash bukan allsuccess |
+
+Fresh full PASS237, lint0/0/signatures/isolation/V1integrity69parityPASS; check-evidence valid:true/mergeEligible:true. [Evidence](evidence/2026-12-05-failure-cleanup-build.json). Instrumentation compile-only; actualvault/HP/storagefault/cleanupfailure/QA2HP/signing dan gate ilmiah tetap pending.
+
 ## 4 Desember 2026 — penghentian sesi akun belum siap bersyarat
 
 Kandidat **0.3.19-alpha.1/code22** mengikat jalur account_required ke konteks consent/akun/epoch/watch/instance. Respons snapshot lama tidak boleh mengakhiri sesi baru. Bukan penyelesaian seluruh manual stop/lifecycle atau transaksi crash-atomic. [Laporan](development/2026-12-04.md).

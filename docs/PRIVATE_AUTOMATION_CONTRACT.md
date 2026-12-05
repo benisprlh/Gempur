@@ -82,3 +82,6 @@ Per 3 Desember, worker melakukan guard instanceAlive+RUNNING sebelum dan sesudah
 
 
 4Desember: account_required terikat gen/account8/epoch/watch/alive. SuccessdisableAtEpoch diikuti effectfence/gen++ sebelum watch/status; cleanupoutsidealllocks. Known-bound writefailure menullocaltoken dan saveLocalOff(true) attempt/gen++finally lalu meneruskan exception asli; unknownaccount/epoch tidak memicu fallbackoff. Writefailure tidak mengklaim durablegrantoff/markerbaru/cleanup; exactallowance dapat tersisa sampaiTTL/cleanup berikutnya. History/proof terikat tetap, tidakada proofHTTPerror.
+
+
+5Desember: helper khusus account_required mencoba cleanup allowance setelah matchingwritefailure, menggantikan skip-cleanup4Des. Failurelocaloff/nulltoken tetap sebelumprefsave, fence/gen++finally; cleanup di luar seluruh contextlocks sebelumownerrelease. Originalwriteexception dipertahankan dengan suppressed RuntimeException prefs/cleanup. Unknownread/stale/noop tidakrunfailureeffects. Storagefalse/frameworkfailure/account-allowancewriters/crash dapat membuat allowance tetaptersisa; tidak menjanjikan immediateallrevoke/proofserveroff.

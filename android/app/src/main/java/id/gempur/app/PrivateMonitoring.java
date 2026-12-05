@@ -239,16 +239,17 @@ public final class PrivateMonitoring {
         if (!account.optString("token").isEmpty() && !account.optString("endpoint").isEmpty()
                 && account.optString("pendingRevocation").isEmpty() && account.optString("pendingAutomationOffPairing").isEmpty()) return false;
         PrivateMonitorStore store = new PrivateMonitorStore(context);
-        return PrivateSessionCoordinator.INSTANCE.completeWithEffectsIfCurrent(generation,
+        return PrivateSessionCoordinator.INSTANCE.completeWithWriteFailureEffectsIfCurrent(generation,
                 () -> serviceCurrent.getAsBoolean() && companionWatching(context) == watching,
                 action -> new LocalStore(context).ifRemoteContextCurrent(account,
                         () -> store.ifEpochCurrent(epoch, action)),
-                () -> PrivateSessionCoordinator.INSTANCE.writeOrInvalidateOnFailure(() -> store.disableAtEpoch(epoch), () -> {
-                    if (!saveLocalOff(context, true)) throw new IllegalStateException("Pilihan privat belum tersimpan setelah kegagalan penyimpanan.");
-                }),
+                () -> store.disableAtEpoch(epoch),
                 () -> {
                     setCompanionWatching(context, false);
                     state(context, "account_required", "Sesi belum siap atau pencabutan belum selesai. Tidak ada data dikirim.");
+                },
+                () -> {
+                    if (!saveLocalOff(context, true)) throw new IllegalStateException("Pilihan privat belum tersimpan setelah kegagalan penyimpanan.");
                 },
                 () -> clearAllowances(context));
     }
