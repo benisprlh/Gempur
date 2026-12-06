@@ -95,3 +95,8 @@ Pemeriksaan ulang [landing Amikom](https://hostjournals.com/bulletincsr/article/
 ### Tinjauan 5 Desember 2026
 
 [Tranco](https://tranco-list.eu/) mengagregasi beberapa provider termasuk CrUX/Cloudflare; samplingTranco danholdoutCrUX tidak otomatis independen. Atribusi komponen memiliki ketentuan berbeda termasuk NC, dan atribusiCrUX padaTranco berbeda dari dokumentasi Google datasetCCBY4; jangan menyimpulkan agregat permissive dari satu komponen atau memilih lisensi dengan asumsi. Belum ada bytes/query/list/APIkey/impor/training. Popularitas bukan benign/judollabel; perlupin ID/time/hash/provider/license+review independen danholdoutsource/time/familybaru. NIST assessorindependen bukan duaIDhuman_asserted otomatis. [Riset5Des](development/2026-12-05-research.md). V1 tetap/labelindependen0.
+
+
+### Tinjauan 6 Desember 2026
+
+[Common Crawl Host Index](https://commoncrawl.org/blog/introducing-the-host-index) menyediakan kandidat metadata perhost/crawl (status/robots/nonEnglish), bukan label Indonesia/benign/judol. [Terms of Use](https://commoncrawl.org/terms-of-use) membedakan akses layanan dan hak konten pemilik; freeHTTPaccess bukan lisensi blanket konten/data turunan. Tidak ada rows/listbytes/query/SQL/API/impor/kunjungan target atau training. Sebelum penggunaan: verifikasi hak artefak metadata spesifik, snapshot/crawl/hash/provenance, grouping/sharedhost serta review independen/uncertain danholdoutsource/time/familybaru. V1 tetap, labelindependen0. [Riset6Des](development/2026-12-06-research.md).

@@ -78,12 +78,13 @@ public final class PrivateAutomationService extends Service {
             boolean watching = PrivateMonitoring.companionWatching(this);
             dispatchedWatching = watching;
             boolean sharing = grant.optBoolean("enabled");
-            if (!sharing && !watching) {
-                PrivateMonitoring.state(this, "local_only", "Deteksi lokal saja; tidak ada pengiriman otomatis ke pendamping.");
-                return;
-            }
             JSONObject account = new LocalStore(this).remoteContext(); // One atomic, read-only account snapshot.
             dispatchedAccount = account;
+            if (!sharing && !watching) {
+                completeOutcome(account, dispatchedEpoch, dispatchedGeneration, false,
+                        () -> PrivateMonitoring.state(this, "local_only", "Tidak ada pengiriman otomatis ke pendamping pada pilihan saat ini."));
+                return;
+            }
             if (account.optString("token").isEmpty() || account.optString("endpoint").isEmpty() || !account.optString("pendingRevocation").isEmpty()
                     || !account.optString("pendingAutomationOffPairing").isEmpty()) {
                 PrivateMonitoring.endUnavailableAccountIfCurrent(this, account, dispatchedEpoch, dispatchedGeneration, watching,
@@ -126,7 +127,14 @@ public final class PrivateAutomationService extends Service {
             endGrant(account, grant, epoch, generation, watching, "grant_changed", "Pasangan/izin berubah. Tinjau ulang berbagi otomatis."); return;
         }
         JSONArray events = store.batch(grant);
-        if (events.length() == 0) { PrivateMonitoring.state(this, "sharing_ready", "Berbagi otomatis aktif; belum ada antrean yang perlu dikirim."); return; }
+        if (events.length() == 0) {
+            PrivateMonitoring.completeUploadIfCurrent(this, account, epoch, generation, watching,
+                    () -> instanceAlive.get() && RUNNING.get(), () -> {
+                        PrivateMonitoring.state(this, "sharing_ready", "Belum ada antrean yang dapat dikirim pada pemeriksaan ini.");
+                        return true;
+                    });
+            return;
+        }
         if (!dispatchStillCurrent(account, grant)) return;
         JSONObject request = new JSONObject().put("pairingId", grant.getString("pairingId")).put("consentVersion", grant.getInt("consentVersion"))
                 .put("automationVersion", grant.getInt("automationVersion")).put("events", events);

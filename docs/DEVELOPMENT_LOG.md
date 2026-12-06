@@ -1,5 +1,11 @@
 # Development Log
 
+## 6 Desember 2026 — status lokal dan antrean terikat konteks
+
+Kandidat **0.3.21-alpha.1/code24** mengikat publikasi local_only dan sharing_ready ke konteks consent/akun/epoch/instance melalui helper yang sudah ada. Status antrean menggambarkan pemeriksaan terakhir, bukan jaminan keadaan langsung. [Laporan](development/2026-12-06.md).
+
+Backlog6Des: QA status snapshot/unknownaccount, manualstop/restart/queuedSTART/finalcheck-toeffect, account-allowancewriters/notif-dedup tetap PENDING. Signer+QA2HP dan dataset regional berlabel independen tetap gate.
+
 ## 5 Desember 2026 — cleanup allowance setelah write gagal
 
 Kandidat **0.3.20-alpha.1/code23** menambah upaya cleanup allowance pada kegagalan write yang sudah terikat konteks, dengan fence aktivasi selama efek berjalan di luar lock. Bukan jaminan cleanup OS/storage berhasil atau transaksi crash-atomic. [Laporan](development/2026-12-05.md).

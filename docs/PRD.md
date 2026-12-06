@@ -596,3 +596,6 @@ P-FR-28: Jalur account_required hanya mengakhiri snapshot consent/akun/epoch/wat
 
 
 P-FR-29: Pada account_required matchingwritefailure, localtokenoff/prefsattempt diikuti fence/geninvalidate dan upaya allowancecleanup di luar lock sebelum aktivasi baru diterima. Originalwriteexception tetap diteruskan, RuntimeException prefs/cleanup sebagai suppressed. Unknowncontextread/stale tidak memicu efek; attempts bukan bukti cleanup sukses.
+
+
+P-FR-30: Publikasi local_only dan sharing_ready(emptybatch) harus terikat konteks consent/akun/epoch/instance menggunakan guard completion. sharing_ready juga memerlukan localtoken+pref. Pesan menggambarkan pilihan/pemeriksaan terakhir, bukan deteksi aktif, antrean live, atau proof penerimaan/server-off.
