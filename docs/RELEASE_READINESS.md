@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 6 Desember 2026 — status lokal dan antrean terikat konteks
+
+Kandidat **0.3.21-alpha.1/code24** mengikat publikasi local_only dan sharing_ready ke konteks consent/akun/epoch/instance melalui helper yang sudah ada. Status antrean menggambarkan pemeriksaan terakhir, bukan jaminan keadaan langsung. [Laporan](development/2026-12-06.md).
+
+| Acceptance P-FR-30 | Bukti | Batas |
+| --- | --- | --- |
+| local_only current-context | Existing guard JVM + callsite review | Unknownaccount menahan status; belum UI/service |
+| sharing_ready emptybatch current-context | Existing checked guard JVM + review | Bukan livequeue/ACK/server-off |
+| Pesan pilihan/pemeriksaan | Review teks source | Belum usability/TalkBack/HP |
+
+Fresh full PASS237, lint0/0/signatures/isolation/V1integrity69parityPASS; check-evidence valid:true/mergeEligible:true. [Evidence](evidence/2026-12-06-status-context-build.json). Existing guard tests; instrumentation compile-only. QA UI/service/HP, originalsigner+dua HP dan gate ilmiah tetap pending.
+
 ## 5 Desember 2026 — cleanup allowance setelah write gagal
 
 Kandidat **0.3.20-alpha.1/code23** menambah upaya cleanup allowance pada kegagalan write yang sudah terikat konteks, dengan fence aktivasi selama efek berjalan di luar lock. Bukan jaminan cleanup OS/storage berhasil atau transaksi crash-atomic. [Laporan](development/2026-12-05.md).

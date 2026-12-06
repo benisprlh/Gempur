@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.21-alpha.1 — 6 Desember 2026
+
+- Publikasi local_only dan sharing_ready memakai guard completion yang ada; pesan tidak mengklaim deteksi aktif atau antrean live.
+
 ## 0.3.20-alpha.1 — 5 Desember 2026
 
 - Account-required matching-writefailure kini mencoba cleanup allowance di luar lock dengan fence aktivasi; original write error dan local consent-off dipertahankan.

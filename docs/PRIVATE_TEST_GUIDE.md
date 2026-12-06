@@ -176,3 +176,6 @@ QA4Desember PENDING: tahan tick account_required saat akun/pendingoff/reoptin/ep
 
 
 QA5Desember PENDING: tahan cleanup setelah matchingvaultwritefailure dengan prefscommitfalse/throw; reoptin/start/sharing/completion harus ditolak selama effectfence. Setelahattempt selesai, exceptionwriteasli dan geninvalid tetap; uji cleanupthrow/returnfalse/allowanceTTL/writerinterleaving/coldprocess tanpa menghapusdata. Unknownaccount/epochread/stale tidakrunoff/cleanup. HelperJVM bukan actualvault/service/framework; fixturedestructive hanyaemulatordisposableoptin.
+
+
+QA6Desember PENDING: tahan tick sebelum publikasi local_only atau sharing_ready(emptybatch), ubah akun/token/epoch/watch/localoptin/stop-restart, lalu lepas hasil lama. Status lama tidak boleh menimpa pilihan baru; unknownaccount harus menahan local_only. Tambahkan event saat epoch tetap untuk memastikan teks pemeriksaan tidak dibaca sebagai antrean live kosong. Host helper tests bukan actual service/prefs/transport/HP; tidak menjalankan fixture destructive di HP peserta.
