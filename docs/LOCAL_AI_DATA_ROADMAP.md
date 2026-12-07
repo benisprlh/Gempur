@@ -100,3 +100,8 @@ Pemeriksaan ulang [landing Amikom](https://hostjournals.com/bulletincsr/article/
 ### Tinjauan 6 Desember 2026
 
 [Common Crawl Host Index](https://commoncrawl.org/blog/introducing-the-host-index) menyediakan kandidat metadata perhost/crawl (status/robots/nonEnglish), bukan label Indonesia/benign/judol. [Terms of Use](https://commoncrawl.org/terms-of-use) membedakan akses layanan dan hak konten pemilik; freeHTTPaccess bukan lisensi blanket konten/data turunan. Tidak ada rows/listbytes/query/SQL/API/impor/kunjungan target atau training. Sebelum penggunaan: verifikasi hak artefak metadata spesifik, snapshot/crawl/hash/provenance, grouping/sharedhost serta review independen/uncertain danholdoutsource/time/familybaru. V1 tetap, labelindependen0. [Riset6Des](development/2026-12-06-research.md).
+
+
+### Tinjauan 7 Desember 2026
+
+[Open Data Bireuen — Jumlah Portal Situs Website](https://data.bireuenkab.go.id/dataset/jumlah-portal-situs-website) mendeskripsikan jumlah portal perangkat daerah2023, bukan roster hostname berlabel independen/snapshotkonten2026. Metadata diperbarui22Mei2024, lisensi label CreativeCommonsAttribution menautkan kategori generik tanpa versi spesifik terverifikasi. Tidak ada CSVbytes/schema/hash/hostname diambil; jangan mengklaim setiap fieldCSV tidakmemuatURL atau CC BY4 tertentu. Sebelum sampling: verifikasi unitbaris/tahun/cakupan/bytes/hash/licenseversion/provenance, lalu reviewindependen/uncertain/sharedhost/newsource-time-familyholdouts. Nama instansi/pemerintah bukan benignlabel/allowlist. [Riset7Des](development/2026-12-07-research.md). V1 tetap/labelindependen0.

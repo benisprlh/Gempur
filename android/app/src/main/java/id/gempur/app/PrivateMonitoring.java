@@ -381,7 +381,12 @@ public final class PrivateMonitoring {
     }
     static boolean clearAllowances(Context context) {
         if (!BuildConfig.PRIVATE_BUILD) return true;
-        try { RuleRepository.clearTemporaryAllowances(context); AppRiskRepository.clearTemporaryAllowances(context); return true; }
+        try {
+            // Independent stores: a failed domain cleanup must not skip the app cleanup attempt.
+            PrivateSessionCoordinator.cleanupAttempts(() -> RuleRepository.clearTemporaryAllowances(context),
+                    () -> AppRiskRepository.clearTemporaryAllowances(context));
+            return true;
+        }
         catch (Exception failure) {
             try { state(context, "allowance_storage_error", "Pencabutan koreksi lokal belum tersimpan. Periksa penyimpanan dan masa berlaku izin."); }
             catch (RuntimeException failed) { /* Preserve the cleanup failure even when its status cannot be saved. */ }

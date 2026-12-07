@@ -88,3 +88,6 @@ Per 3 Desember, worker melakukan guard instanceAlive+RUNNING sebelum dan sesudah
 
 
 6Desember: local_only memerlukan snapshot account read-only dan completeOutcome current gen/account8/epoch/watch=false/live; unknownaccount tidak memublikasikan fallback. sharing_ready(emptybatch) memakai checked completeUpload currentgen/account8/epoch/watch/localtoken+pref/live, callback status saja tanpaACK. Record dapat masuk pada epoch sama, status bukan antrean live/semua request selesai. Tidak mengubah mutasi/grant/history/proof atau seluruh lifecycle races.
+
+
+7Desember: clearAllowances memakai cleanupAttempts(domainclear,appclear) existing sehingga exception pada domain tidak melewatkan attempt aplikasi. Ordinary tetap earlytrue/no-op; Exception tetap allowance_storage_error/false. Kedua store memakai classlock terpisah berurutan tanpa nesting baru; callerlock/fence tidak dipindah. Boththrow dapat menutupi exception pertama oleh kedua sesuai finally; tidak mengklaim agregasi error/semua allowance terhapus atau seluruh writer terserial.

@@ -107,3 +107,6 @@ Per 3 Desember2026, kandidat0.3.18/code21 menambah guard worker instance lama. P
 
 
 6Desember2026: kandidat0.3.21/code24 memperkuat dua status snapshot lokal/antrean. Pilot14hari tetap setelah signer asli+QA2HP termasuk stale/unreadable status/heldresponses/lifecycle/storagefailure; tanggal Play/produksi belum ditetapkan. Ordinary unsigned AAB bukan pengajuan.
+
+
+7Desember2026: kandidat0.3.22/code25 memperkuat kedua attempt cleanup allowance. Pilot14hari tetap menunggu originalsigner+QA2HP, termasuk kegagalan store domain/app/keduanya dan cleanup/writerinterleaving. Tanggal Play/produksi belum ditetapkan; ordinary AABunsigned bukan pengajuan.
