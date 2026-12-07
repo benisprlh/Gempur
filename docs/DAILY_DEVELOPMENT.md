@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 7 Desember 2026 — kedua store allowance tetap dicoba
+
+Kandidat **0.3.22-alpha.1/code25** memakai helper cleanup produksi yang ada agar exception pada cleanup domain tidak melewatkan upaya cleanup aplikasi. Boolean gagal dan status error dipertahankan; ini bukan transaksi atomik atau jaminan semua cleanup sukses. [Laporan](development/2026-12-07.md).
+
 ## 6 Desember 2026 — status lokal dan antrean terikat konteks
 
 Kandidat **0.3.21-alpha.1/code24** mengikat publikasi local_only dan sharing_ready ke konteks consent/akun/epoch/instance melalui helper yang sudah ada. Status antrean menggambarkan pemeriksaan terakhir, bukan jaminan keadaan langsung. [Laporan](development/2026-12-06.md).

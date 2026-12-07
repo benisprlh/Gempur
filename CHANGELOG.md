@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.22-alpha.1 — 7 Desember 2026
+
+- Exception cleanup allowance domain tidak lagi melewatkan upaya cleanup allowance aplikasi; failure status/boolean dan isolasi biasa tetap.
+
 ## 0.3.21-alpha.1 — 6 Desember 2026
 
 - Publikasi local_only dan sharing_ready memakai guard completion yang ada; pesan tidak mengklaim deteksi aktif atau antrean live.

@@ -599,3 +599,6 @@ P-FR-29: Pada account_required matchingwritefailure, localtokenoff/prefsattempt 
 
 
 P-FR-30: Publikasi local_only dan sharing_ready(emptybatch) harus terikat konteks consent/akun/epoch/instance menggunakan guard completion. sharing_ready juga memerlukan localtoken+pref. Pesan menggambarkan pilihan/pemeriksaan terakhir, bukan deteksi aktif, antrean live, atau proof penerimaan/server-off.
+
+
+P-FR-31: clearAllowances privat harus mencoba cleanup domain dan aplikasi secara independen/berurutan: exception domain tidak melewatkan attempt aplikasi. true hanya bila kedua panggilan kembali normal; exception tetap status/boolean gagal, bukan atomic cleanup/all-success atau server-off proof.

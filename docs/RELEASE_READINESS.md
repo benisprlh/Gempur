@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 7 Desember 2026 — kedua store allowance tetap dicoba
+
+Kandidat **0.3.22-alpha.1/code25** memakai helper cleanup produksi yang ada agar exception pada cleanup domain tidak melewatkan upaya cleanup aplikasi. Boolean gagal dan status error dipertahankan; ini bukan transaksi atomik atau jaminan semua cleanup sukses. [Laporan](development/2026-12-07.md).
+
+| Acceptance P-FR-31 | Bukti | Batas |
+| --- | --- | --- |
+| Domain exception tetap app attempt | Existing productionhelper JVM + wiring review | Belum actual repository/prefs |
+| Exception tetap false/status gagal | Source review + full gate | Kedua exception bukan agregasi diagnostik |
+| Ordinary no-op/lock terpisah | Build isolation + source review | Bukan transaksi atomik/allwriter guard |
+
+Fresh full PASS237, lint0/0/signatures/isolation/V1integrity69parityPASS; check-evidence valid:true/mergeEligible:true. [Evidence](evidence/2026-12-07-allowance-cleanup-build.json). Existing productionhelper tests; instrumentation compile-only. Actualstore/HP fault injection, originalsigner+QA2HP dan gate ilmiah tetap pending.
+
 ## 6 Desember 2026 — status lokal dan antrean terikat konteks
 
 Kandidat **0.3.21-alpha.1/code24** mengikat publikasi local_only dan sharing_ready ke konteks consent/akun/epoch/instance melalui helper yang sudah ada. Status antrean menggambarkan pemeriksaan terakhir, bukan jaminan keadaan langsung. [Laporan](development/2026-12-06.md).

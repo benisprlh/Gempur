@@ -179,3 +179,6 @@ QA5Desember PENDING: tahan cleanup setelah matchingvaultwritefailure dengan pref
 
 
 QA6Desember PENDING: tahan tick sebelum publikasi local_only atau sharing_ready(emptybatch), ubah akun/token/epoch/watch/localoptin/stop-restart, lalu lepas hasil lama. Status lama tidak boleh menimpa pilihan baru; unknownaccount harus menahan local_only. Tambahkan event saat epoch tetap untuk memastikan teks pemeriksaan tidak dibaca sebagai antrean live kosong. Host helper tests bukan actual service/prefs/transport/HP; tidak menjalankan fixture destructive di HP peserta.
+
+
+QA7Desember PENDING: fault domainclear saja/appclear saja/keduanya pada stop/revoke/auth/conditionalcleanup; pastikan kedua attempt dilakukan dan true tidak dilaporkan saat exception. Uji prefsfalse/statuswritefail/cleanupheld/writerinterleaving/TTL/coldprocess pada perangkat yang disetujui tanpa resetdata. Existing helper JVM firstthrows-secondattempt bukan actualrepository/prefs/HP. Fixturedestructive hanya emulatordisposableoptin.
