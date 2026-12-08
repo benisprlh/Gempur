@@ -91,3 +91,7 @@ Per 3 Desember, worker melakukan guard instanceAlive+RUNNING sebelum dan sesudah
 
 
 7Desember: clearAllowances memakai cleanupAttempts(domainclear,appclear) existing sehingga exception pada domain tidak melewatkan attempt aplikasi. Ordinary tetap earlytrue/no-op; Exception tetap allowance_storage_error/false. Kedua store memakai classlock terpisah berurutan tanpa nesting baru; callerlock/fence tidak dipindah. Boththrow dapat menutupi exception pertama oleh kedua sesuai finally; tidak mengklaim agregasi error/semua allowance terhapus atau seluruh writer terserial.
+
+## Watch dispatch context — 8 December 2026
+
+Companion watch rechecks carry the tick's consent generation and vault epoch through polling and request/detection notification dispatch. A read-only no-op completion guard binds all eight remote-context keys, expected watch=true and live worker; stale/unreadable snapshots are rejected without notification at that guard. Accepted same-account/same-epoch opt-in changes generation and invalidates the old guard. Notification, markNotified and cooldown effects remain outside context locks and are not one atomic transaction with the final check; teardown/account changes after that check can still race. No new notification channel, payload, history rewrite or server-off proof.

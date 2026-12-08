@@ -1,5 +1,12 @@
 # Development Log
 
+## 8 Desember 2026 — guard konteks dispatch pendamping
+
+Kandidat **0.3.23-alpha.1/code26** membawa generasi consent dan epoch snapshot ke pemeriksaan watch sebelum polling/dispatch notifikasi pendamping. Guard memakai konteks akun lengkap dan menolak snapshot yang sudah usang, termasuk accepted re-opt-in dengan akun/epoch sama. Efek notifikasi tetap di luar context lock; interval setelah guard sampai efek masih dapat race. [Laporan](development/2026-12-08.md).
+
+Backlog8Des: finalcheck-to-notify/markNotified/cooldown, manualstop/restart/queuedSTART/account-allowancewriters dan actual service/heldresponses tetap PENDING. Signer+QA2HP dan label regional independen tetap gate.
+
+
 ## 7 Desember 2026 — kedua store allowance tetap dicoba
 
 Kandidat **0.3.22-alpha.1/code25** memakai helper cleanup produksi yang ada agar exception pada cleanup domain tidak melewatkan upaya cleanup aplikasi. Boolean gagal dan status error dipertahankan; ini bukan transaksi atomik atau jaminan semua cleanup sukses. [Laporan](development/2026-12-07.md).

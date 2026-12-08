@@ -182,3 +182,5 @@ QA6Desember PENDING: tahan tick sebelum publikasi local_only atau sharing_ready(
 
 
 QA7Desember PENDING: fault domainclear saja/appclear saja/keduanya pada stop/revoke/auth/conditionalcleanup; pastikan kedua attempt dilakukan dan true tidak dilaporkan saat exception. Uji prefsfalse/statuswritefail/cleanupheld/writerinterleaving/TTL/coldprocess pada perangkat yang disetujui tanpa resetdata. Existing helper JVM firstthrows-secondattempt bukan actualrepository/prefs/HP. Fixturedestructive hanya emulatordisposableoptin.
+
+QA8Desember PENDING: tahan /me/dashboard/inbox sebelum watch guard, lakukan same-account/same-epoch accepted re-opt-in serta perubahan consentVersion/pendingAutomationOffPairing/token/akun/epoch/watch/stop-restart, lalu lepas respons. Snapshot yang sudah usang saat guard tidak boleh dispatch. Uji storage read failure, izin notifikasi berubah, markNotified/cooldown/cleanup berselang dan teardown setelah finalguard secara terpisah; interval terakhir belum atomik. Host helper tests/source review bukan actual service/notification/HP. Jangan reset data HP peserta.

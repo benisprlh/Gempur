@@ -110,3 +110,5 @@ Per 3 Desember2026, kandidat0.3.18/code21 menambah guard worker instance lama. P
 
 
 7Desember2026: kandidat0.3.22/code25 memperkuat kedua attempt cleanup allowance. Pilot14hari tetap menunggu originalsigner+QA2HP, termasuk kegagalan store domain/app/keduanya dan cleanup/writerinterleaving. Tanggal Play/produksi belum ditetapkan; ordinary AABunsigned bukan pengajuan.
+
+Kandidat8Desember0.3.23/code26 mengikat recheck watch sebelum dispatch ke snapshot consent/akun/epoch; QA heldresponses dan race sesudah finalguard tetap belum terbukti pada perangkat. Pilot14hari tetap baru dimulai setelah signer asli+QA2HP, bukan target tanggal kalender yang dijanjikan. Jalur Play tetap menunggu akun/signing/URL/deklarasi/testing sesuai akun serta keputusan Google.
