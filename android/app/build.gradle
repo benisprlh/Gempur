@@ -11,8 +11,8 @@ android {
         applicationId 'id.gempur.app'
         minSdk 29
         targetSdk 36
-        versionCode 25
-        versionName '0.3.22-alpha.1'
+        versionCode 26
+        versionName '0.3.23-alpha.1'
         buildConfigField 'boolean', 'PRIVATE_BUILD', 'false'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }

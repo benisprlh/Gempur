@@ -183,7 +183,7 @@ public final class PrivateAutomationService extends Service {
         }
         CompanionClient api = new CompanionClient(new LocalStore(this));
         JSONObject me = api.requestPinned("GET", "/api/me", null, account);
-        if (!watchStillCurrent(account)) return;
+        if (!watchStillCurrent(account, epoch, generation)) return;
         JSONObject device = me.getJSONObject("device");
         if (!"companion".equals(device.optString("role"))
                 || !account.getString("deviceId").equals(device.get("id"))) {
@@ -196,14 +196,14 @@ public final class PrivateAutomationService extends Service {
             endCompanionWatch(account, epoch, generation, true, "pairing_ended", "Akses pendamping tidak lagi aktif."); return;
         }
         JSONObject dashboard = api.requestPinned("GET", "/api/pairings/" + pairId + "/dashboard", null, account);
-        if (!watchStillCurrent(account)) return;
+        if (!watchStillCurrent(account, epoch, generation)) return;
         PrivateMonitorStore store = new PrivateMonitorStore(this);
         Set<String> notified = store.notified(pairId);
-        postCompanionRequests(account, pairId, dashboard, store, notified);
+        postCompanionRequests(account, epoch, generation, pairId, dashboard, store, notified);
 
         JSONObject automation = pairing.optJSONObject("automation");
         if (automation != null && Boolean.TRUE.equals(automation.opt("enabled"))
-                && detectionAlerts.canPost(SystemClock.elapsedRealtime()) && watchStillCurrent(account)) {
+                && detectionAlerts.canPost(SystemClock.elapsedRealtime()) && watchStillCurrent(account, epoch, generation)) {
             JSONObject inbox = null;
             if (detectionInboxRetry.canAttempt(SystemClock.elapsedRealtime())) {
                 try {
@@ -218,18 +218,18 @@ public final class PrivateAutomationService extends Service {
                     if (!completeOutcome(account, epoch, generation, true, () -> detectionInboxRetry.failed(completedAt, 0))) return;
                 }
             }
-            if (!watchStillCurrent(account)) return;
+            if (!watchStillCurrent(account, epoch, generation)) return;
             if (inbox == null) {
                 completeOutcome(account, epoch, generation, true, () -> PrivateMonitoring.state(this, "companion_inbox_deferred", "Bantuan/koreksi diperiksa. Inbox temuan belum tersedia; retry inbox terpisah dari bantuan. Notifikasi tetap dapat tertunda."));
                 return;
             }
             // Storage/notification errors stay outside the fetch catch, so they are never treated as received.
-            postDetectionSummary(account, pairId, inbox, store, notified);
+            postDetectionSummary(account, epoch, generation, pairId, inbox, store, notified);
         }
         completeOutcome(account, epoch, generation, true, () -> PrivateMonitoring.state(this, "companion_polling", "Pendamping diperiksa berkala sekitar 30 detik saat layanan terlihat. Notifikasi dapat tertunda."));
     }
 
-    private void postCompanionRequests(JSONObject account, String pairId, JSONObject dashboard,
+    private void postCompanionRequests(JSONObject account, long epoch, long generation, String pairId, JSONObject dashboard,
                                        PrivateMonitorStore store, Set<String> notified) throws Exception {
         JSONArray requestIds = new JSONArray();
         JSONArray exceptions = dashboard.optJSONArray("exceptions");
@@ -245,7 +245,7 @@ public final class PrivateAutomationService extends Service {
                     && notified.add(id)) requestIds.put(id);
         }
         synchronized (PrivateMonitoring.NOTIFICATION_LOCK) {
-            if (requestIds.length() > 0 && watchStillCurrent(account)) {
+            if (requestIds.length() > 0 && watchStillCurrent(account, epoch, generation)) {
                 getSystemService(NotificationManager.class).notify(PrivateMonitoring.COMPANION_REQUEST_NOTIFICATION,
                         PrivateMonitoring.alert(this, "Ada permintaan peserta", "Buka Gempur untuk meninjau permintaan.").build());
                 store.markNotified(pairId, requestIds);
@@ -253,9 +253,9 @@ public final class PrivateAutomationService extends Service {
         }
     }
 
-    private void postDetectionSummary(JSONObject account, String pairId, JSONObject inbox,
+    private void postDetectionSummary(JSONObject account, long epoch, long generation, String pairId, JSONObject inbox,
                                       PrivateMonitorStore store, Set<String> notified) throws Exception {
-        if (!watchStillCurrent(account)) return;
+        if (!watchStillCurrent(account, epoch, generation)) return;
         JSONArray detectionIds = new JSONArray();
         JSONArray detections = inbox.optJSONArray("detections");
         long cutoff = System.currentTimeMillis() - PrivateEventPolicy.TTL_MS;
@@ -266,7 +266,7 @@ public final class PrivateAutomationService extends Service {
                     && occurred <= System.currentTimeMillis() + 60_000 && notified.add(id)) detectionIds.put(id);
         }
         synchronized (PrivateMonitoring.NOTIFICATION_LOCK) {
-            if (detectionIds.length() > 0 && watchStillCurrent(account)) {
+            if (detectionIds.length() > 0 && watchStillCurrent(account, epoch, generation)) {
                 getSystemService(NotificationManager.class).notify(PrivateMonitoring.COMPANION_NOTIFICATION,
                         PrivateMonitoring.alert(this, "Ada temuan untuk ditinjau", "Buka Gempur untuk melihat temuan.")
                                 .setOnlyAlertOnce(true).build());
@@ -276,12 +276,11 @@ public final class PrivateAutomationService extends Service {
         }
     }
 
-    private boolean watchStillCurrent(JSONObject previous) throws Exception {
-        if (!workerMayContinue() || !PrivateMonitoring.companionWatching(this)) return false;
-        JSONObject account = new LocalStore(this).remoteContext();
-        return "companion".equals(account.optString("role")) && account.optString("pairingId").equals(previous.optString("pairingId"))
-                && account.optString("token").equals(previous.optString("token")) && account.optString("endpoint").equals(previous.optString("endpoint"))
-                && account.optString("deviceId").equals(previous.optString("deviceId")) && account.optString("pendingRevocation").isEmpty();
+    private boolean watchStillCurrent(JSONObject previous, long epoch, long generation) {
+        if (!workerMayContinue() || !"companion".equals(previous.optString("role"))) return false;
+        // Read-only gate for the captured poll. The notification request stays outside these context locks.
+        // An accepted same-account re-opt-in invalidates this snapshot even if its epoch did not change.
+        return completeOutcome(previous, epoch, generation, true, () -> {});
     }
     private boolean workerMayContinue() {
         return PrivateWorkerGuard.mayContinue(() -> activated && instanceAlive.get(), RUNNING::get,

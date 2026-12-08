@@ -1,5 +1,18 @@
 # Release Readiness
 
+## 8 Desember 2026 — guard konteks dispatch pendamping
+
+Kandidat **0.3.23-alpha.1/code26** membawa generasi consent dan epoch snapshot ke pemeriksaan watch sebelum polling/dispatch notifikasi pendamping. Guard memakai konteks akun lengkap dan menolak snapshot yang sudah usang, termasuk accepted re-opt-in dengan akun/epoch sama. Efek notifikasi tetap di luar context lock; interval setelah guard sampai efek masih dapat race. [Laporan](development/2026-12-08.md).
+
+
+| Acceptance P-FR-32 | Bukti | Batas |
+| --- | --- | --- |
+| Stale generation/account8/epoch/watch ditolak saat guard | Existing completion helper JVM + review tujuh callsite | Belum held HTTP/service/HP |
+| Same-account/same-epoch re-opt-in menginvalidasi guard | Existing generation/latch tests + source review | Finalguard-to-notify tetap race |
+| Notify/dedup/cooldown di luar context locks | Callsite dan lock-order review | Tambahan epochread dalam notificationlock belum diukur; bukan transaksi efek |
+
+Fresh full PASS237, lint0/0/signatures/isolation/V1integrity69parityPASS; check-evidence valid:true/mergeEligible:true. [Evidence](evidence/2026-12-08-watch-dispatch-build.json). Instrumentation compile-only; actual notification/store/HP, signer asli+QA2HP dan gate ilmiah tetap PENDING.
+
 ## 7 Desember 2026 — kedua store allowance tetap dicoba
 
 Kandidat **0.3.22-alpha.1/code25** memakai helper cleanup produksi yang ada agar exception pada cleanup domain tidak melewatkan upaya cleanup aplikasi. Boolean gagal dan status error dipertahankan; ini bukan transaksi atomik atau jaminan semua cleanup sukses. [Laporan](development/2026-12-07.md).

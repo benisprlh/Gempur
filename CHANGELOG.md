@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.23-alpha.1 — 8 Desember 2026
+
+- Pemeriksaan watch sebelum polling/dispatch notifikasi pendamping kini terikat generasi consent, delapan field akun dan epoch. Respons lama yang sudah usang saat guard ditolak; bukan pembatalan in-flight atau atomic finalcheck-to-notify.
+
 ## 0.3.22-alpha.1 — 7 Desember 2026
 
 - Exception cleanup allowance domain tidak lagi melewatkan upaya cleanup allowance aplikasi; failure status/boolean dan isolasi biasa tetap.
