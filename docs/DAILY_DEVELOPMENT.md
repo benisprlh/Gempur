@@ -1,5 +1,10 @@
 # Pengembangan dan riset harian
 
+## 9 Desember 2026 — guard konteks dispatch unggah
+
+Kandidat **0.3.24-alpha.1/code27** membawa generasi consent, epoch dan expected watch snapshot tick ke dua pemeriksaan dispatch unggah. Guard grant/worker/local yang ada dipertahankan, lalu helper checked completion mengikat konteks consent dan delapan field akun. Snapshot yang sudah usang saat guard ditolak sebelum POST atau parsing ACK; interval finalcheck-to-POST tetap dapat race dan request in-flight tidak dibatalkan. [Laporan](development/2026-12-09.md).
+
+
 ## 8 Desember 2026 — guard konteks dispatch pendamping
 
 Kandidat **0.3.23-alpha.1/code26** membawa generasi consent dan epoch snapshot ke pemeriksaan watch sebelum polling/dispatch notifikasi pendamping. Guard memakai konteks akun lengkap dan menolak snapshot yang sudah usang, termasuk accepted re-opt-in dengan akun/epoch sama. Efek notifikasi tetap di luar context lock; interval setelah guard sampai efek masih dapat race. [Laporan](development/2026-12-08.md).

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.24-alpha.1 — 9 Desember 2026
+
+- Pemeriksaan dispatch unggah sebelum POST dan sebelum parsing ACK kini terikat snapshot generasi consent/akun/epoch/watch lewat helper checked yang ada; bukan atomic network dispatch atau pembatalan in-flight.
+
 ## 0.3.23-alpha.1 — 8 Desember 2026
 
 - Pemeriksaan watch sebelum polling/dispatch notifikasi pendamping kini terikat generasi consent, delapan field akun dan epoch. Respons lama yang sudah usang saat guard ditolak; bukan pembatalan in-flight atau atomic finalcheck-to-notify.
