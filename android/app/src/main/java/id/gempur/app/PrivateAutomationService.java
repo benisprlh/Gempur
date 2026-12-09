@@ -135,12 +135,12 @@ public final class PrivateAutomationService extends Service {
                     });
             return;
         }
-        if (!dispatchStillCurrent(account, grant)) return;
+        if (!dispatchStillCurrent(account, grant, epoch, generation, watching)) return;
         JSONObject request = new JSONObject().put("pairingId", grant.getString("pairingId")).put("consentVersion", grant.getInt("consentVersion"))
                 .put("automationVersion", grant.getInt("automationVersion")).put("events", events);
         try {
             JSONObject result = new CompanionClient(new LocalStore(this)).requestPinned("POST", "/api/detections", request, account);
-            if (!dispatchStillCurrent(account, grant)) return;
+            if (!dispatchStillCurrent(account, grant, epoch, generation, watching)) return;
             JSONArray accepted = result.getJSONArray("acceptedEventIds");
             // Only acknowledge IDs from this exact immutable batch; unexpected server IDs cannot mutate other events.
             Set<String> sent = new java.util.HashSet<>(); for (int i = 0; i < events.length(); i++) sent.add(events.getJSONObject(i).getString("eventId"));
@@ -160,15 +160,20 @@ public final class PrivateAutomationService extends Service {
         }
     }
 
-    private boolean dispatchStillCurrent(JSONObject previous, JSONObject grant) throws Exception {
+    private boolean dispatchStillCurrent(JSONObject previous, JSONObject grant, long epoch, long generation, boolean watching) throws Exception {
         if (!workerMayContinue() || !PrivateMonitoring.localEnabled(this)) return false;
         JSONObject current = PrivateMonitoring.sharing(this);
         JSONObject account = new LocalStore(this).remoteContext();
-        return PrivateMonitorStore.sameGrant(current, grant) && account.optString("token").equals(previous.optString("token"))
+        boolean grantMatches = PrivateMonitorStore.sameGrant(current, grant) && account.optString("token").equals(previous.optString("token"))
                 && account.optString("endpoint").equals(previous.optString("endpoint")) && account.optString("pairingId").equals(grant.optString("pairingId"))
                 && account.optString("endpoint").equals(grant.optString("endpoint")) && account.optString("deviceId").equals(grant.optString("accountId"))
                 && account.optString("consentVersion").equals(Integer.toString(grant.optInt("consentVersion")))
                 && account.optString("pendingRevocation").isEmpty() && account.optString("pendingAutomationOffPairing").isEmpty();
+        if (!grantMatches) return false;
+        // Bind the captured batch to consent as well as its grant. Network dispatch stays outside these locks.
+        // A later accepted choice invalidates this snapshot even when account and grant epoch are unchanged.
+        return PrivateMonitoring.completeUploadIfCurrent(this, previous, epoch, generation, watching,
+                () -> instanceAlive.get() && RUNNING.get(), () -> true);
     }
 
     private boolean completeOutcome(JSONObject account, long epoch, long generation, boolean watching, Runnable completion) {
