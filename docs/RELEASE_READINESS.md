@@ -1,5 +1,18 @@
 # Release Readiness
 
+## 10 Desember 2026 — upaya stop tetap berjalan setelah exception
+
+Kandidat **0.3.25-alpha.1/code28** memperkuat facade stop privat: empat fase local-off, disable sharing, stopService dan cancelAlerts tetap dicoba dalam urutan semula ketika salah satunya melempar RuntimeException. Kegagalan pertama diteruskan setelah upaya tersisa, tanpa mengklaim seluruh cleanup/OS sukses atau durable server-off. [Laporan](development/2026-12-10.md).
+
+
+| Acceptance P-FR-34 | Bukti yang disiapkan | Batas |
+| --- | --- | --- |
+| RuntimeException satu fase tidak melewatkan fase stop sesudahnya | Helper produksi JVM failure matrix + source review | Belum actual prefs/vault/framework/HP |
+| Kegagalan pertama tetap diteruskan setelah seluruh attempt | Helper ordered/exception/suppression tests | Tidak menangkap Error/fatal VM/process kill |
+| Boolean false bukan sukses durable seluruh sesi | Callsite/status review | stopService false dan cleanup false belum berarti OS/storage selesai |
+
+Fresh full PASS243, lint0/0/signatures/isolation/V1integrity69parityPASS; actualcheck-evidence valid:true/mergeEligible:true. [Evidence](evidence/2026-12-10-stop-attempts-build.json). Tidak ada runFAIL hari ini. Instrumentation hanya dikompilasi; signer asli+dua HP dan gate ilmiah belum selesai.
+
 ## 9 Desember 2026 — guard konteks dispatch unggah
 
 Kandidat **0.3.24-alpha.1/code27** membawa generasi consent, epoch dan expected watch snapshot tick ke dua pemeriksaan dispatch unggah. Guard grant/worker/local yang ada dipertahankan, lalu helper checked completion mengikat konteks consent dan delapan field akun. Snapshot yang sudah usang saat guard ditolak sebelum POST atau parsing ACK; interval finalcheck-to-POST tetap dapat race dan request in-flight tidak dibatalkan. [Laporan](development/2026-12-09.md).

@@ -114,3 +114,5 @@ Per 3 Desember2026, kandidat0.3.18/code21 menambah guard worker instance lama. P
 Kandidat8Desember0.3.23/code26 mengikat recheck watch sebelum dispatch ke snapshot consent/akun/epoch; QA heldresponses dan race sesudah finalguard tetap belum terbukti pada perangkat. Pilot14hari tetap baru dimulai setelah signer asli+QA2HP, bukan target tanggal kalender yang dijanjikan. Jalur Play tetap menunggu akun/signing/URL/deklarasi/testing sesuai akun serta keputusan Google.
 
 9Desember2026: kandidat0.3.24/code27 memperkuat dua guard dispatch unggah memakai snapshot consent/akun/epoch/watch. Pilot14hari tetap baru dimulai setelah signer asli+QA2HP termasuk heldPOST/heldresponse, perubahan pilihan dan storagefailure; tanggal Play/produksi belum ditetapkan. Ordinary AABunsigned bukan pengajuan dan tidak ada deploy publik.
+
+10Desember2026: kandidat0.3.25/code28 memperkuat upaya stop setelah RuntimeException tanpa menyatakan seluruh efek cleanup/OS berhasil. Pilot14hari tetap baru dimulai setelah signer asli+QA2HP termasuk fase stop gagal/false/held dan restart/queued START. Tanggal Play/produksi belum ditetapkan; AAB biasa unsigned bukan pengajuan/deploy.

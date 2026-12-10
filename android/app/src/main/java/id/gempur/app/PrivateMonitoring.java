@@ -92,14 +92,16 @@ public final class PrivateMonitoring {
             PrivateSessionCoordinator.INSTANCE.activationCommitted();
         }
     }
-    /** Stops local private automation immediately. UI separately synchronizes remote grant revocation. */
+    /** Invalidates local observation consent and attempts shutdown; UI separately synchronizes remote grant revocation. */
     public static void stop(Context context) {
         if (!BuildConfig.PRIVATE_BUILD) return;
-        boolean flagsSaved = saveLocalOff(context, true);
-        disableSharing(context);
-        context.stopService(new Intent(context, PrivateAutomationService.class));
-        cancelAlerts(context);
-        state(context, flagsSaved ? "stopped" : "storage_error", flagsSaved ? "Layanan privat dihentikan di HP ini." : "Layanan dihentikan, tetapi pilihan belum tersimpan. Periksa penyimpanan HP.");
+        final boolean[] flagsSaved = {false};
+        PrivateStopAttempts.run(
+                () -> flagsSaved[0] = saveLocalOff(context, true),
+                () -> disableSharing(context),
+                () -> context.stopService(new Intent(context, PrivateAutomationService.class)),
+                () -> cancelAlerts(context));
+        state(context, flagsSaved[0] ? "stopped" : "storage_error", flagsSaved[0] ? "Penghentian layanan privat diminta di HP ini." : "Penghentian layanan diminta, tetapi pilihan belum tersimpan. Periksa penyimpanan HP.");
     }
     public static boolean isRunning() { return BuildConfig.PRIVATE_BUILD && PrivateAutomationService.isRunning(); }
     public static boolean localEnabled(Context context) {
