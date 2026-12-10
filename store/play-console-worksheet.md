@@ -77,3 +77,18 @@ Untuk akun personal yang tercakup kebijakan akun baru, minimum tester/masa opt-i
 - [Signing](https://developer.android.com/studio/publish/app-signing)
 - [AGP compatibility](https://developer.android.com/build/releases/agp-8-10-0-release-notes)
 
+
+## Naskah demo FGS sintetis — persiapan 10 Desember 2026
+
+[Petunjuk deklarasi FGS](https://support.google.com/googleplay/android-developer/answer/13392821?hl=en) meminta fungsi, dampak penundaan/interupsi dan video langkah pengguna memulai fitur untuk tiap tipe yang dideklarasikan. Bagian ini naskah/checklist persiapan saja: **belum ada rekaman perangkat, pengiriman deklarasi, atau approval Google**. Naskah privat bukan materi yang otomatis layak diajukan untuk distribusi Play; pilih artefak biasa yang benar-benar akan diajukan dan cocokkan manifest/type/permission aktual sebelum merekam.
+
+| Langkah demonstrasi | Isi yang dipersiapkan | Gate/batas |
+| --- | --- | --- |
+| Identitas artefak | Catat hash/APK atau AAB, versionCode, application ID, tipe FGS/permission yang benar-benar ada | Jangan menampilkan privateDebug sebagai release biasa |
+| Tindakan pengguna | Buka app, tampilkan disclosure sesuai jalur, mulai fungsi dari UI, konfirmasi izin yang diperlukan | Consent lokal/berbagi/AI terpisah hanya jika benar-benar relevan pada artefak; default mati |
+| Fungsi terlihat | Tampilkan status dan notifikasi foreground; jalankan fixture sintetis/benign milik operator | Tidak mengunjungi situs judi; jangan tampilkan data peserta, token, inventaris, chat atau key |
+| Dampak interupsi | Jelaskan tugas yang tertunda/gagal dan batas DNS/polling sesuai implementasi | Bukan klaim fulltunnel, semua browser, push instan, 24/7 atau klinis |
+| Penghentian | Peserta memilih stop/revoke, lihat permintaan penghentian dan sinkronisasi pending server-off yang relevan | UI/status/HTTP error bukan bukti semua efek OS atau revokasi server selesai; pertahankan history |
+| Pemulihan dan aksesibilitas | Tampilkan pembukaan kembali/consent baru sesuai kontrak, TalkBack/fontbesar bila diuji | Perangkat+signer dan bukti nyata tetap pending; jangan reset data HP peserta |
+
+Bila nantinya operator merekam demo di lingkungan pemilik perangkat, gunakan akun dan fixture sintetis, periksa setiap frame sebelum dibagikan, serta simpan bukti per tipe/varian yang sesuai. Ini tidak menambah fitur screen capture/OCR atau merekam peserta dari dalam Gempur. Rekaman demo tidak menggantikan QA dua HP, bukti retensi/penghapusan, Data Safety, URL/kontak publik, signing asli atau keputusan Google.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.25-alpha.1 — 10 Desember 2026
+
+- Stop privat tetap mencoba penghentian berbagi, stopService dan cancellation notifikasi ketika fase sebelumnya melempar RuntimeException; kegagalan pertama dipertahankan. Bukan jaminan seluruh efek OS/storage berhasil atau penyelesaian race restart.
+
 ## 0.3.24-alpha.1 — 9 Desember 2026
 
 - Pemeriksaan dispatch unggah sebelum POST dan sebelum parsing ACK kini terikat snapshot generasi consent/akun/epoch/watch lewat helper checked yang ada; bukan atomic network dispatch atau pembatalan in-flight.
