@@ -5,8 +5,13 @@ final class PrivateStopAttempts {
     private PrivateStopAttempts() {}
 
     static void run(Runnable localOff, Runnable sharingOff, Runnable requestStop, Runnable cancelAlerts) {
+        runAll(localOff, sharingOff, requestStop, cancelAlerts);
+    }
+
+    /** Attempts an ordered group, retaining its first runtime failure until the remaining attempts finish. */
+    static void runAll(Runnable... attempts) {
         RuntimeException firstFailure = null;
-        for (Runnable attempt : new Runnable[]{localOff, sharingOff, requestStop, cancelAlerts}) {
+        for (Runnable attempt : attempts) {
             try { attempt.run(); }
             catch (RuntimeException failure) {
                 if (firstFailure == null) firstFailure = failure;

@@ -52,4 +52,45 @@ public final class PrivateStopAttemptsTest {
         }
         assertEquals(Arrays.asList(0, 1, 2, 3), called);
     }
+
+    @Test public void threeAlertAttemptsKeepOrderForEveryRuntimeFailureCombination() {
+        for (int mask = 0; mask < 8; mask++) {
+            List<Integer> called = new ArrayList<>();
+            RuntimeException[] failures = new RuntimeException[]{new IllegalStateException("local alert"),
+                    new IllegalStateException("companion alert"), new IllegalStateException("request alert")};
+            final int failing = mask;
+            Runnable[] cancellations = new Runnable[3];
+            for (int i = 0; i < cancellations.length; i++) {
+                final int alert = i;
+                cancellations[i] = () -> { called.add(alert); if ((failing & (1 << alert)) != 0) throw failures[alert]; };
+            }
+            RuntimeException caught = null;
+            try { PrivateStopAttempts.runAll(cancellations); }
+            catch (RuntimeException failure) { caught = failure; }
+            assertEquals(Arrays.asList(0, 1, 2), called);
+            if (mask == 0) assertNull(caught);
+            else {
+                int first = Integer.numberOfTrailingZeros(mask);
+                assertSame(failures[first], caught);
+                List<Throwable> later = new ArrayList<>();
+                for (int i = first + 1; i < 3; i++) if ((mask & (1 << i)) != 0) later.add(failures[i]);
+                assertArrayEquals(later.toArray(new Throwable[0]), caught.getSuppressed());
+            }
+        }
+    }
+
+    @Test public void repeatedPrimaryFailureStillAttemptsAllThreeAlertCancellations() {
+        List<Integer> called = new ArrayList<>();
+        RuntimeException sameFailure = new IllegalStateException("shared cancellation failure");
+        try {
+            PrivateStopAttempts.runAll(() -> { called.add(0); throw sameFailure; },
+                    () -> { called.add(1); throw sameFailure; },
+                    () -> { called.add(2); throw sameFailure; });
+            fail("Failure must remain visible");
+        } catch (RuntimeException actual) {
+            assertSame(sameFailure, actual);
+            assertEquals(0, actual.getSuppressed().length);
+        }
+        assertEquals(Arrays.asList(0, 1, 2), called);
+    }
 }
