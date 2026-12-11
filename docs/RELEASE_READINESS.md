@@ -1,5 +1,18 @@
 # Release Readiness
 
+## 11 Desember 2026 — upaya cancellation per ID notifikasi
+
+Kandidat **0.3.26-alpha.1/code29** memperkuat cancelAlerts privat: ketika NotificationManager tersedia, ketiga ID notifikasi tetap dicoba dalam urutan semula meski salah satu cancel melempar RuntimeException. Helper agregasi yang sama dipakai oleh empat fase stop existing; exception pertama tetap diteruskan setelah upaya tersisa. Ini bukan bukti notifikasi OS terhapus atau penyelesaian seluruh race lifecycle. [Laporan](development/2026-12-11.md).
+
+| Acceptance P-FR-35 | Bukti yang disiapkan | Batas |
+| --- | --- | --- |
+| Satu cancel RuntimeException tidak melewatkan ID sesudahnya | Helper produksi JVM tiga-attempt matrix + callsite review | Belum actual NotificationManager/HP |
+| Urutan ID dan exception pertama dipertahankan | Ordered/exception/suppression helper tests | Bukan daftar exception datar lintas inner/outer group atau global dedup |
+| Lock/callers dan null-manager no-op tetap | Source/lock review | Lookup manager gagal sebelum group belum memberi attempt per ID; bukan OS success |
+
+Fresh full PASS247, lint0/0/signatures/isolation/V1integrity69parityPASS; actualcheck-evidence valid:true/mergeEligible:true. [Evidence](evidence/2026-12-11-alert-cancellation-build.json). Tidak ada runFAIL hari ini. Instrumentation hanya dikompilasi; signer asli+dua HP dan gate ilmiah belum selesai.
+
+
 ## 10 Desember 2026 — upaya stop tetap berjalan setelah exception
 
 Kandidat **0.3.25-alpha.1/code28** memperkuat facade stop privat: empat fase local-off, disable sharing, stopService dan cancelAlerts tetap dicoba dalam urutan semula ketika salah satunya melempar RuntimeException. Kegagalan pertama diteruskan setelah upaya tersisa, tanpa mengklaim seluruh cleanup/OS sukses atau durable server-off. [Laporan](development/2026-12-10.md).

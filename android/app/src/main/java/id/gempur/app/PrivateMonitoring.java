@@ -368,9 +368,10 @@ public final class PrivateMonitoring {
         synchronized (NOTIFICATION_LOCK) {
             NotificationManager manager = context.getSystemService(NotificationManager.class);
             if (manager != null) {
-                manager.cancel(LOCAL_NOTIFICATION);
-                manager.cancel(COMPANION_NOTIFICATION);
-                manager.cancel(COMPANION_REQUEST_NOTIFICATION);
+                PrivateStopAttempts.runAll(
+                        () -> manager.cancel(LOCAL_NOTIFICATION),
+                        () -> manager.cancel(COMPANION_NOTIFICATION),
+                        () -> manager.cancel(COMPANION_REQUEST_NOTIFICATION));
             }
         }
     }

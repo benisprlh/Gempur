@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.26-alpha.1 — 11 Desember 2026
+
+- Cancellation tiga ID notifikasi privat tetap dicoba ketika salah satu cancel melempar RuntimeException; exception pertama dipertahankan. Empat fase stop memakai agregator yang sama tanpa perubahan urutan. Bukan jaminan seluruh notifikasi OS terhapus atau penyelesaian race restart.
+
 ## 0.3.25-alpha.1 — 10 Desember 2026
 
 - Stop privat tetap mencoba penghentian berbagi, stopService dan cancellation notifikasi ketika fase sebelumnya melempar RuntimeException; kegagalan pertama dipertahankan. Bukan jaminan seluruh efek OS/storage berhasil atau penyelesaian race restart.

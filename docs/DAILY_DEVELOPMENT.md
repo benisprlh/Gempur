@@ -1,5 +1,10 @@
 # Pengembangan dan riset harian
 
+## 11 Desember 2026 — upaya cancellation per ID notifikasi
+
+Kandidat **0.3.26-alpha.1/code29** memperkuat cancelAlerts privat: ketika NotificationManager tersedia, ketiga ID notifikasi tetap dicoba dalam urutan semula meski salah satu cancel melempar RuntimeException. Helper agregasi yang sama dipakai oleh empat fase stop existing; exception pertama tetap diteruskan setelah upaya tersisa. Ini bukan bukti notifikasi OS terhapus atau penyelesaian seluruh race lifecycle. [Laporan](development/2026-12-11.md).
+
+
 ## 10 Desember 2026 — upaya stop tetap berjalan setelah exception
 
 Kandidat **0.3.25-alpha.1/code28** memperkuat facade stop privat: empat fase local-off, disable sharing, stopService dan cancelAlerts tetap dicoba dalam urutan semula ketika salah satunya melempar RuntimeException. Kegagalan pertama diteruskan setelah upaya tersisa, tanpa mengklaim seluruh cleanup/OS sukses atau durable server-off. [Laporan](development/2026-12-10.md).

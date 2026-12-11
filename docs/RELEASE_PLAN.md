@@ -116,3 +116,5 @@ Kandidat8Desember0.3.23/code26 mengikat recheck watch sebelum dispatch ke snapsh
 9Desember2026: kandidat0.3.24/code27 memperkuat dua guard dispatch unggah memakai snapshot consent/akun/epoch/watch. Pilot14hari tetap baru dimulai setelah signer asli+QA2HP termasuk heldPOST/heldresponse, perubahan pilihan dan storagefailure; tanggal Play/produksi belum ditetapkan. Ordinary AABunsigned bukan pengajuan dan tidak ada deploy publik.
 
 10Desember2026: kandidat0.3.25/code28 memperkuat upaya stop setelah RuntimeException tanpa menyatakan seluruh efek cleanup/OS berhasil. Pilot14hari tetap baru dimulai setelah signer asli+QA2HP termasuk fase stop gagal/false/held dan restart/queued START. Tanggal Play/produksi belum ditetapkan; AAB biasa unsigned bukan pengajuan/deploy.
+
+11Desember2026: kandidat0.3.26/code29 memperkuat upaya cancellation tiap ID notifikasi saat RuntimeException. Pilot14hari tetap sesudah signer asli+QA2HP termasuk actual manager/null/lookup/cancel failures, held cleanup+reoptin dan queued START. Tanggal Play/produksi belum ditetapkan; naskah demo FGS tetap persiapan tanpa rekaman/pengajuan, dan AAB biasa unsigned bukan deployment.
