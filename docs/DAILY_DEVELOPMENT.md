@@ -1,5 +1,10 @@
 # Pengembangan dan riset harian
 
+## 12 Desember 2026 — hasil penyimpanan stop tidak ditimpa sukses
+
+Kandidat **0.3.27-alpha.1/code30** mempertahankan hasil local-off, penghentian grant dan cleanup allowance pada facade stop. False hasil lokal tidak lagi ditimpa status stopped hanya karena disableSharing kembali normal; stopService dan cancellation alert tetap dicoba tanpa short-circuit. Ini hasil operasi lokal, bukan proof OS selesai atau pencabutan server. [Laporan](development/2026-12-12.md).
+
+
 ## 11 Desember 2026 — upaya cancellation per ID notifikasi
 
 Kandidat **0.3.26-alpha.1/code29** memperkuat cancelAlerts privat: ketika NotificationManager tersedia, ketiga ID notifikasi tetap dicoba dalam urutan semula meski salah satu cancel melempar RuntimeException. Helper agregasi yang sama dipakai oleh empat fase stop existing; exception pertama tetap diteruskan setelah upaya tersisa. Ini bukan bukti notifikasi OS terhapus atau penyelesaian seluruh race lifecycle. [Laporan](development/2026-12-11.md).
