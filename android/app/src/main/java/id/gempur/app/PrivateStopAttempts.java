@@ -8,6 +8,15 @@ final class PrivateStopAttempts {
         runAll(localOff, sharingOff, requestStop, cancelAlerts);
     }
 
+    /** False local results must not short-circuit the remaining shutdown attempts. */
+    static boolean runWithResults(java.util.function.BooleanSupplier localOff,
+            java.util.function.BooleanSupplier sharingOff, Runnable requestStop, Runnable cancelAlerts) {
+        final boolean[] saved = {false, false};
+        run(() -> saved[0] = localOff.getAsBoolean(), () -> saved[1] = sharingOff.getAsBoolean(),
+                requestStop, cancelAlerts);
+        return saved[0] && saved[1];
+    }
+
     /** Attempts an ordered group, retaining its first runtime failure until the remaining attempts finish. */
     static void runAll(Runnable... attempts) {
         RuntimeException firstFailure = null;

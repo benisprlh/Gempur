@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.27-alpha.1 — 12 Desember 2026
+
+- Stop privat kini mempertahankan hasil penyimpanan local-off, penghentian grant dan cleanup allowance sehingga hasil false tidak ditimpa status stopped. Fase stop/cancel tetap dicoba; bukan proof seluruh cleanup/OS/server berhasil.
+
 ## 0.3.26-alpha.1 — 11 Desember 2026
 
 - Cancellation tiga ID notifikasi privat tetap dicoba ketika salah satu cancel melempar RuntimeException; exception pertama dipertahankan. Empat fase stop memakai agregator yang sama tanpa perubahan urutan. Bukan jaminan seluruh notifikasi OS terhapus atau penyelesaian race restart.

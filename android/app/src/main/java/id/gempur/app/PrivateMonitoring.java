@@ -95,13 +95,14 @@ public final class PrivateMonitoring {
     /** Invalidates local observation consent and attempts shutdown; UI separately synchronizes remote grant revocation. */
     public static void stop(Context context) {
         if (!BuildConfig.PRIVATE_BUILD) return;
-        final boolean[] flagsSaved = {false};
-        PrivateStopAttempts.run(
-                () -> flagsSaved[0] = saveLocalOff(context, true),
-                () -> disableSharing(context),
+        boolean localResultsConfirmed = PrivateStopAttempts.runWithResults(
+                () -> saveLocalOff(context, true),
+                () -> disableSharingWithResult(context),
                 () -> context.stopService(new Intent(context, PrivateAutomationService.class)),
                 () -> cancelAlerts(context));
-        state(context, flagsSaved[0] ? "stopped" : "storage_error", flagsSaved[0] ? "Penghentian layanan privat diminta di HP ini." : "Penghentian layanan diminta, tetapi pilihan belum tersimpan. Periksa penyimpanan HP.");
+        state(context, localResultsConfirmed ? "stopped" : "storage_error", localResultsConfirmed
+                ? "Penghentian layanan privat diminta di HP ini."
+                : "Penghentian layanan diminta, tetapi hasil penyimpanan pilihan, penghentian berbagi atau pencabutan koreksi lokal belum dapat dikonfirmasi. Periksa penyimpanan HP.");
     }
     public static boolean isRunning() { return BuildConfig.PRIVATE_BUILD && PrivateAutomationService.isRunning(); }
     public static boolean localEnabled(Context context) {
@@ -186,14 +187,20 @@ public final class PrivateMonitoring {
     }
 
     public static void disableSharing(Context context) {
-        if (!BuildConfig.PRIVATE_BUILD) return;
-        try { new PrivateMonitorStore(context).disable(); }
+        disableSharingWithResult(context);
+    }
+    /** Reports local operation results only, not OS completion or server revocation proof. */
+    private static boolean disableSharingWithResult(Context context) {
+        if (!BuildConfig.PRIVATE_BUILD) return true;
+        boolean grantDisabled = false;
+        try { new PrivateMonitorStore(context).disable(); grantDisabled = true; }
         catch (Exception failure) {
             // Fail closed even if a corrupt vault prevents queue mutation.
             boolean flagsSaved = saveLocalOff(context, true);
             state(context, "storage_error", flagsSaved ? "Penyimpanan privat perlu diperiksa; pengiriman dihentikan." : "Penyimpanan dan pilihan privat gagal ditulis. Hentikan layanan dan periksa penyimpanan HP.");
         }
-        clearAllowances(context);
+        boolean allowancesCleared = clearAllowances(context);
+        return grantDisabled && allowancesCleared;
     }
     static long authenticationGeneration() { return PrivateSessionCoordinator.INSTANCE.generation(); }
     /** Binds retry/status only. Unreadable or obsolete contexts publish no unbound fallback status. */

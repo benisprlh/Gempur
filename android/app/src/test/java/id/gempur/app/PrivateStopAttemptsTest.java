@@ -93,4 +93,46 @@ public final class PrivateStopAttemptsTest {
         }
         assertEquals(Arrays.asList(0, 1, 2), called);
     }
+
+    @Test public void falseLocalResultsDoNotSkipSharingFrameworkOrAlertAttempts() {
+        for (int mask = 0; mask < 4; mask++) {
+            List<Integer> called = new ArrayList<>();
+            final int successful = mask;
+            boolean result = PrivateStopAttempts.runWithResults(
+                    () -> { called.add(0); return (successful & 1) != 0; },
+                    () -> { called.add(1); return (successful & 2) != 0; },
+                    () -> called.add(2), () -> called.add(3));
+            assertEquals(Arrays.asList(0, 1, 2, 3), called);
+            assertEquals(mask == 3, result);
+        }
+    }
+
+    @Test public void runtimeFailuresRemainVisibleAfterAllAttemptsEvenWithFalseLocalResults() {
+        for (int successful = 0; successful < 4; successful++) for (int mask = 1; mask < 16; mask++) {
+            List<Integer> called = new ArrayList<>();
+            RuntimeException[] failures = new RuntimeException[]{new IllegalStateException("prefs"),
+                    new IllegalStateException("sharing"), new IllegalStateException("stop"),
+                    new IllegalStateException("notification")};
+            final int failing = mask, localResults = successful;
+            java.util.function.BooleanSupplier[] local = new java.util.function.BooleanSupplier[2];
+            Runnable[] effects = new Runnable[2];
+            for (int i = 0; i < 2; i++) {
+                final int phase = i;
+                local[i] = () -> { called.add(phase); if ((failing & (1 << phase)) != 0) throw failures[phase];
+                    return (localResults & (1 << phase)) != 0; };
+                final int effect = i + 2;
+                effects[i] = () -> { called.add(effect); if ((failing & (1 << effect)) != 0) throw failures[effect]; };
+            }
+            try { PrivateStopAttempts.runWithResults(local[0], local[1], effects[0], effects[1]);
+                fail("A runtime failure must not become a false result"); }
+            catch (RuntimeException actual) {
+                int first = Integer.numberOfTrailingZeros(mask);
+                assertSame(failures[first], actual);
+                List<Throwable> later = new ArrayList<>();
+                for (int i = first + 1; i < 4; i++) if ((mask & (1 << i)) != 0) later.add(failures[i]);
+                assertArrayEquals(later.toArray(new Throwable[0]), actual.getSuppressed());
+            }
+            assertEquals(Arrays.asList(0, 1, 2, 3), called);
+        }
+    }
 }
