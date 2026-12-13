@@ -1,5 +1,11 @@
 # Development Log
 
+## 13 Desember 2026 — cleanup tetap dicoba setelah fallback gagal
+
+Kandidat **0.3.28-alpha.1/code31** memastikan RuntimeException pada fallback local-off/status setelah vault.disable gagal tidak melewatkan upaya cleanup allowance, setelah helper disableSharing dimasuki. Urutan operasi dan cleanup tetap; exception pertama diteruskan sesudah upaya cleanup. Ini bukan jaminan semua caller mencapai helper, seluruh allowance terhapus, atau durable/server-off proof. [Laporan](development/2026-12-13.md).
+
+Backlog13Des: actual prefs/status/vault/allowance failure dan caller gagal sebelum helper dimasuki, cleanup held/re-opt-in, status setelah pilihan baru, ownership/restart/queuedSTART/account-allowancewriters/notif-dedup/finalcheckeffects tetap PENDING. Signer asli+QA2HP dan review hostname regional independen masih gate.
+
 ## 12 Desember 2026 — hasil penyimpanan stop tidak ditimpa sukses
 
 Kandidat **0.3.27-alpha.1/code30** mempertahankan hasil local-off, penghentian grant dan cleanup allowance pada facade stop. False hasil lokal tidak lagi ditimpa status stopped hanya karena disableSharing kembali normal; stopService dan cancellation alert tetap dicoba tanpa short-circuit. Ini hasil operasi lokal, bukan proof OS selesai atau pencabutan server. [Laporan](development/2026-12-12.md).

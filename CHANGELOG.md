@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.28-alpha.1 — 13 Desember 2026
+
+- Privat: upaya cleanup allowance tetap dijalankan setelah RuntimeException fallback local-off/status di disableSharing. Hasil false dan exception pertama dipertahankan; tidak ada perubahan history/proof/format/lock/fence atau klaim cleanup OS selesai. Full gate kandidat mengikuti [laporan13Des](docs/development/2026-12-13.md).
+
 ## 0.3.27-alpha.1 — 12 Desember 2026
 
 - Stop privat kini mempertahankan hasil penyimpanan local-off, penghentian grant dan cleanup allowance sehingga hasil false tidak ditimpa status stopped. Fase stop/cancel tetap dicoba; bukan proof seluruh cleanup/OS/server berhasil.

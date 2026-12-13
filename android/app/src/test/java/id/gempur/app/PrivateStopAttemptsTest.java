@@ -135,4 +135,45 @@ public final class PrivateStopAttemptsTest {
             assertEquals(Arrays.asList(0, 1, 2, 3), called);
         }
     }
+
+    @Test public void cleanupAttemptRetainsBooleanResultsAndFailuresForEveryCombination() {
+        for (int successful = 0; successful < 4; successful++) for (int mask = 0; mask < 4; mask++) {
+            List<Integer> called = new ArrayList<>();
+            RuntimeException operationFailure = new IllegalStateException("operation or error reporting");
+            RuntimeException cleanupFailure = new IllegalStateException("cleanup");
+            final int localResults = successful, failing = mask;
+            RuntimeException caught = null;
+            boolean result = false;
+            try {
+                result = PrivateStopAttempts.runWithCleanup(
+                        () -> { called.add(0); if ((failing & 1) != 0) throw operationFailure;
+                            return (localResults & 1) != 0; },
+                        () -> { called.add(1); if ((failing & 2) != 0) throw cleanupFailure;
+                            return (localResults & 2) != 0; });
+            } catch (RuntimeException failure) { caught = failure; }
+            assertEquals(Arrays.asList(0, 1), called);
+            if (mask == 0) {
+                assertNull(caught);
+                assertEquals(successful == 3, result);
+            } else {
+                assertSame((mask & 1) != 0 ? operationFailure : cleanupFailure, caught);
+                assertArrayEquals(mask == 3 ? new Throwable[]{cleanupFailure} : new Throwable[0],
+                        caught.getSuppressed());
+            }
+        }
+    }
+
+    @Test public void cleanupReusingTheOperationFailureDoesNotCauseSelfSuppression() {
+        List<Integer> called = new ArrayList<>();
+        RuntimeException sameFailure = new IllegalStateException("shared failure");
+        try {
+            PrivateStopAttempts.runWithCleanup(() -> { called.add(0); throw sameFailure; },
+                    () -> { called.add(1); throw sameFailure; });
+            fail("Failure must remain visible");
+        } catch (RuntimeException actual) {
+            assertSame(sameFailure, actual);
+            assertEquals(0, actual.getSuppressed().length);
+        }
+        assertEquals(Arrays.asList(0, 1), called);
+    }
 }
