@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 13 Desember 2026 — cleanup tetap dicoba setelah fallback gagal
+
+Kandidat **0.3.28-alpha.1/code31** memastikan RuntimeException pada fallback local-off/status setelah vault.disable gagal tidak melewatkan upaya cleanup allowance, setelah helper disableSharing dimasuki. Urutan operasi dan cleanup tetap; exception pertama diteruskan sesudah upaya cleanup. Ini bukan jaminan semua caller mencapai helper, seluruh allowance terhapus, atau durable/server-off proof. [Laporan](development/2026-12-13.md).
+
+| Acceptance P-FR-37 | Bukti yang disiapkan | Batas |
+| --- | --- | --- |
+| RuntimeException fallback tidak melewatkan cleanup setelah helper dimasuki | Production two-callback Boolean/failure matrix + callsite review | Belum actual prefs/vault/status/allowance/HP fault injection |
+| False tidak short-circuit; exception pertama/suppressed identity tetap | Helper matrix dan reused-primary/self-suppression tests | RuntimeException saja; bukan Error/hang/process kill atau seluruh cleanup sukses |
+| Urutan/caller/lock dan public void API tetap | Source/lock review | Caller gagal sebelum entry dan hasil void caller lain tetap di luar klaim |
+
+Fresh full PASS255 (106Node25engine62ordinary62private), lint0/0/signatures/isolation/V1integrity69parityPASS; actualcheck-evidence valid:true/mergeEligible:true dan review independen source/tests/docs/evidence PASS. [Evidence](evidence/2026-12-13-inner-cleanup-build.json). Tidak ada runFAIL hari ini. Instrumentation compile-only/ADBempty; signer asli+dua HP, kinerja dan gate ilmiah tetap belum selesai.
+
 ## 12 Desember 2026 — hasil penyimpanan stop tidak ditimpa sukses
 
 Kandidat **0.3.27-alpha.1/code30** mempertahankan hasil local-off, penghentian grant dan cleanup allowance pada facade stop. False hasil lokal tidak lagi ditimpa status stopped hanya karena disableSharing kembali normal; stopService dan cancellation alert tetap dicoba tanpa short-circuit. Ini hasil operasi lokal, bukan proof OS selesai atau pencabutan server. [Laporan](development/2026-12-12.md).

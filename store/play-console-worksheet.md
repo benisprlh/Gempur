@@ -92,3 +92,16 @@ Untuk akun personal yang tercakup kebijakan akun baru, minimum tester/masa opt-i
 | Pemulihan dan aksesibilitas | Tampilkan pembukaan kembali/consent baru sesuai kontrak, TalkBack/fontbesar bila diuji | Perangkat+signer dan bukti nyata tetap pending; jangan reset data HP peserta |
 
 Bila nantinya operator merekam demo di lingkungan pemilik perangkat, gunakan akun dan fixture sintetis, periksa setiap frame sebelum dibagikan, serta simpan bukti per tipe/varian yang sesuai. Ini tidak menambah fitur screen capture/OCR atau merekam peserta dari dalam Gempur. Rekaman demo tidak menggantikan QA dua HP, bukti retensi/penghapusan, Data Safety, URL/kontak publik, signing asli atau keputusan Google.
+
+## Naskah demo VPN sintetis — persiapan 13 Desember 2026
+
+[Panduan VpnService](https://support.google.com/googleplay/android-developer/answer/12564964?hl=en) meminta video maksimal90detik tentang penggunaan VPN dan prominent disclosure, termasuk persetujuan serta penolakan dan pemunculan kembali disclosure. Naskah FGS10Des bukan otomatis bukti VPN. Bagian ini **rencana rekaman saja: belum video, upload, deklarasi atau approval**. Pilih artefak ordinary yang benar-benar akan diajukan, catat applicationID/versionCode/hash serta perilaku/manifest aktual, dan pakai akun/fixture sintetis pada perangkat terotorisasi.
+
+| Bagian demo ≤90detik | Yang harus terlihat | Batas |
+| --- | --- | --- |
+| Identitas dan disclosure | Buka artefak biasa; tampilkan seluruh penjelasan DNS lokal, data, tujuan dan batas cakupan | System dialog bukan pengganti prominent disclosure; jangan tunjukkan data/key peserta |
+| Penolakan | Peserta menolak; tampilkan hasil lalu picu fitur kembali dan perlihatkan disclosure lagi | Penolakan tidak boleh diperlakukan sebagai consent; catat perilaku nyata bila berbeda |
+| Persetujuan | Peserta membaca lalu menyetujui, konfirmasi izin sistem dan tampilkan status/notifikasi VPN | Tidak menjanjikan full-tunnel, semua resolver/browser, 24/7 atau Play menerima privateDebug |
+| Fixture dan penghentian | Jalankan target sintetis milik operator, lalu peserta memilih off dan lihat hasil aktual | Status/normal API return bukan proof seluruh efek OS/server selesai; jangan reset data |
+
+Sebelum merekam, ukur durasi agar semua disclosure dan kedua pilihan terlihat tanpa dipotong. Cocokkan Data Safety, listing, deklarasi VPN/FGS dan fungsi artefak nyata; perubahan penggunaan API perlu deklarasi yang diperbarui. Rekaman terpisah dari QAduaHP/signing/persistensi/aksesibilitas, dan tidak memberi izin mengirim ke Play atau mempublikasikan app.

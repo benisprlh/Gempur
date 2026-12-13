@@ -17,6 +17,14 @@ final class PrivateStopAttempts {
         return saved[0] && saved[1];
     }
 
+    /** A failed operation or its error reporting must not skip the cleanup attempt. */
+    static boolean runWithCleanup(java.util.function.BooleanSupplier operation,
+            java.util.function.BooleanSupplier cleanup) {
+        final boolean[] confirmed = {false, false};
+        runAll(() -> confirmed[0] = operation.getAsBoolean(), () -> confirmed[1] = cleanup.getAsBoolean());
+        return confirmed[0] && confirmed[1];
+    }
+
     /** Attempts an ordered group, retaining its first runtime failure until the remaining attempts finish. */
     static void runAll(Runnable... attempts) {
         RuntimeException firstFailure = null;
