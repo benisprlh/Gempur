@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 14 Desember 2026 — upaya cleanup pada caller local-off
+
+Kandidat **0.3.29-alpha.1/code32** memakai helper produksi existing agar RuntimeException local-off pada setLocalEnabled(false) dan serviceStopped tidak melewatkan upaya disableSharing; serviceStopped juga tetap mencoba cancelAlerts setelah RuntimeException sharing. Urutan dan lock caller tetap, tanpa fence/ownership baru. Ini upaya setelah entry, bukan bukti seluruh cleanup OS atau revokasi server selesai. [Laporan](development/2026-12-14.md).
+
+| Acceptance P-FR-38 | Bukti yang disiapkan | Batas |
+| --- | --- | --- |
+| Local-off RuntimeException tidak melewatkan sharing pada dua caller | Existing helper + nested composition JVM matrix/callsite review | Belum actual prefs/vault/service/HP |
+| Sharing RuntimeException tidak melewatkan alert pada serviceStopped | Ordered nested callbacks dan suppression identity tests | Bukan flattened failure list, Error/hang/processkill atau seluruh teardown |
+| Boolean local-off false tetap error/status setelah jalur normal | Source review + helper false cases | Public void sharing result tetap diabaikan kedua caller; bukan storage/OS/server proof |
+
+Fresh full66dff7 PASS257 (106Node25engine63ordinary63private), lint0/0/signatures/isolation/V1integrity69parityPASS; actualcheck-evidence valid:true/mergeEligible:true. Review independen source/tests/docs/evidence PASS; rehash129source/29reports/4artifacts/7logs dan16summarysections/7commands cocok. [Evidence](evidence/2026-12-14-teardown-attempts-build.json). Run awal6f82c3 SDKXML environment FAIL tidak dipakai; full baru setelah perbaikan environment membangun ulang163tasks. Warning licenseXML nonfatal pada PASS bukan lint/perangkat/runtime proof. Instrumentation compile-only/ADBempty; signer asli+dua HP, kinerja dan gate ilmiah tetap belum selesai.
+
 ## 13 Desember 2026 — cleanup tetap dicoba setelah fallback gagal
 
 Kandidat **0.3.28-alpha.1/code31** memastikan RuntimeException pada fallback local-off/status setelah vault.disable gagal tidak melewatkan upaya cleanup allowance, setelah helper disableSharing dimasuki. Urutan operasi dan cleanup tetap; exception pertama diteruskan sesudah upaya cleanup. Ini bukan jaminan semua caller mencapai helper, seluruh allowance terhapus, atau durable/server-off proof. [Laporan](development/2026-12-13.md).

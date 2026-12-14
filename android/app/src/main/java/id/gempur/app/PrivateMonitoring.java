@@ -112,8 +112,8 @@ public final class PrivateMonitoring {
     public static void setLocalEnabled(Context context, boolean enabled) {
         requirePrivate();
         if (!enabled) {
-            boolean flagsSaved = saveLocalOff(context, false);
-            disableSharing(context);
+            boolean flagsSaved = PrivateStopAttempts.runWithCleanup(() -> saveLocalOff(context, false),
+                    () -> { disableSharing(context); return true; });
             if (!flagsSaved) throw new IllegalStateException("Pilihan deteksi belum tersimpan.");
             return;
         }
@@ -384,9 +384,10 @@ public final class PrivateMonitoring {
     }
     static void serviceStopped(Context context) {
         if (!BuildConfig.PRIVATE_BUILD) return;
-        boolean flagsSaved = saveLocalOff(context, true);
-        disableSharing(context);
-        cancelAlerts(context);
+        boolean flagsSaved = PrivateStopAttempts.runWithCleanup(() -> saveLocalOff(context, true), () -> {
+            PrivateStopAttempts.runAll(() -> disableSharing(context), () -> cancelAlerts(context));
+            return true;
+        });
         if (!flagsSaved) state(context, "storage_error", "Layanan berhenti, tetapi pilihan belum tersimpan. Periksa penyimpanan HP.");
     }
     static boolean clearAllowances(Context context) {
