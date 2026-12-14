@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.29-alpha.1 — 14 Desember 2026
+
+- Privat: local-off RuntimeException pada dua caller tidak melewatkan sharing cleanup; serviceStopped tetap mencoba cancellation alert setelah sharing RuntimeException. Helper/urutan existing dipakai tanpa lock/fence/ownership baru; belum proof seluruh teardown atau OS sukses. [Laporan](docs/development/2026-12-14.md).
+
 ## 0.3.28-alpha.1 — 13 Desember 2026
 
 - Privat: upaya cleanup allowance tetap dijalankan setelah RuntimeException fallback local-off/status di disableSharing. Hasil false dan exception pertama dipertahankan; tidak ada perubahan history/proof/format/lock/fence atau klaim cleanup OS selesai. Full gate kandidat mengikuti [laporan13Des](docs/development/2026-12-13.md).

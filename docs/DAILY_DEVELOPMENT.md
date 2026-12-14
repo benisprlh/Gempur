@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 14 Desember 2026 — upaya cleanup pada caller local-off
+
+Kandidat **0.3.29-alpha.1/code32** memakai helper produksi existing agar RuntimeException local-off pada setLocalEnabled(false) dan serviceStopped tidak melewatkan upaya disableSharing; serviceStopped juga tetap mencoba cancelAlerts setelah RuntimeException sharing. Urutan dan lock caller tetap, tanpa fence/ownership baru. Ini upaya setelah entry, bukan bukti seluruh cleanup OS atau revokasi server selesai. [Laporan](development/2026-12-14.md).
+
 ## 13 Desember 2026 — cleanup tetap dicoba setelah fallback gagal
 
 Kandidat **0.3.28-alpha.1/code31** memastikan RuntimeException pada fallback local-off/status setelah vault.disable gagal tidak melewatkan upaya cleanup allowance, setelah helper disableSharing dimasuki. Urutan operasi dan cleanup tetap; exception pertama diteruskan sesudah upaya cleanup. Ini bukan jaminan semua caller mencapai helper, seluruh allowance terhapus, atau durable/server-off proof. [Laporan](development/2026-12-13.md).
