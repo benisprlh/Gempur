@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 15 Desember 2026 — upaya teardown layanan setelah exception
+
+Kandidat **0.3.30-alpha.1/code33** memakai agregator produksi existing agar RuntimeException pada shutdown worker atau cleanup pemilik tidak melewatkan upaya teardown berikutnya di onDestroy. Urutan shutdown worker→serviceStopped pemilik→stopForeground pemilik tetap; snapshot ownership serta finally coordinator/super tidak diubah. Ini upaya callback, bukan bukti seluruh cleanup OS selesai atau revokasi server. [Laporan](development/2026-12-15.md).
+
+| Acceptance P-FR-39 | Bukti yang disiapkan | Batas |
+| --- | --- | --- |
+| RuntimeException shutdown worker tidak melewatkan cleanup pemilik yang eligible | Existing runAll tiga-callback failure matrix + callsite review | Belum actual executor/service/framework/HP fault injection |
+| RuntimeException serviceStopped tidak melewatkan stopForeground pemilik | Existing primary/suppressed/self-guard dan nested-group regressions | Attempt bukan UI/OS success, daftar exception datar atau global dedup |
+| Nonowner tidak membersihkan consent/foreground global | Ownership predicate dan finally source review | Bukan seluruh stop/restart/queuedSTART atau process-death guarantee |
+
+Fresh full253c33 PASS257 (106Node25engine63ordinary63private), lint0/0/signatures/isolation/V1integrity69parityPASS; actualcheck-evidence valid:true/mergeEligible:true. Review independen source/tests/docs/evidence PASS; rehash129source/29reports/4artifacts/7logs dan16summarysections/7commands cocok. [Evidence](evidence/2026-12-15-destroy-attempts-build.json). Tidak ada runfullFAIL atau SDK metadata warning pada build ini; clone trust CA awal diperbaiki dengan TLS tetap diverifikasi, bukan hasil build FAIL. Instrumentation compile-only/ADBempty; signer asli+dua HP, kinerja dan gate ilmiah tetap belum selesai.
+
 ## 14 Desember 2026 — upaya cleanup pada caller local-off
 
 Kandidat **0.3.29-alpha.1/code32** memakai helper produksi existing agar RuntimeException local-off pada setLocalEnabled(false) dan serviceStopped tidak melewatkan upaya disableSharing; serviceStopped juga tetap mencoba cancelAlerts setelah RuntimeException sharing. Urutan dan lock caller tetap, tanpa fence/ownership baru. Ini upaya setelah entry, bukan bukti seluruh cleanup OS atau revokasi server selesai. [Laporan](development/2026-12-14.md).

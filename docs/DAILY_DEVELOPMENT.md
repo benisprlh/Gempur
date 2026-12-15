@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 15 Desember 2026 — upaya teardown layanan setelah exception
+
+Kandidat **0.3.30-alpha.1/code33** memakai agregator produksi existing agar RuntimeException pada shutdown worker atau cleanup pemilik tidak melewatkan upaya teardown berikutnya di onDestroy. Urutan shutdown worker→serviceStopped pemilik→stopForeground pemilik tetap; snapshot ownership serta finally coordinator/super tidak diubah. Ini upaya callback, bukan bukti seluruh cleanup OS selesai atau revokasi server. [Laporan](development/2026-12-15.md).
+
 ## 14 Desember 2026 — upaya cleanup pada caller local-off
 
 Kandidat **0.3.29-alpha.1/code32** memakai helper produksi existing agar RuntimeException local-off pada setLocalEnabled(false) dan serviceStopped tidak melewatkan upaya disableSharing; serviceStopped juga tetap mencoba cancelAlerts setelah RuntimeException sharing. Urutan dan lock caller tetap, tanpa fence/ownership baru. Ini upaya setelah entry, bukan bukti seluruh cleanup OS atau revokasi server selesai. [Laporan](development/2026-12-14.md).

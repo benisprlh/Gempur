@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.30-alpha.1 — 15 Desember 2026
+
+- Privat: onDestroy tetap mencoba shutdown worker dan cleanup/stopForeground milik instance yang eligible setelah RuntimeException pada fase sebelumnya, memakai helper existing. Ownership/finally/history/proof tetap; attempt bukan cleanup OS atau server-off proof. Full gate mengikuti [laporan15Des](docs/development/2026-12-15.md).
+
 ## 0.3.29-alpha.1 — 14 Desember 2026
 
 - Privat: local-off RuntimeException pada dua caller tidak melewatkan sharing cleanup; serviceStopped tetap mencoba cancellation alert setelah sharing RuntimeException. Helper/urutan existing dipakai tanpa lock/fence/ownership baru; belum proof seluruh teardown atau OS sukses. [Laporan](docs/development/2026-12-14.md).
