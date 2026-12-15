@@ -315,11 +315,10 @@ public final class PrivateAutomationService extends Service {
             if (ownsCleanup) RUNNING.set(false);
         }
         try {
-            if (worker != null) worker.shutdownNow();
-            if (ownsCleanup) {
-                PrivateMonitoring.serviceStopped(this);
-                stopForeground(STOP_FOREGROUND_REMOVE);
-            }
+            PrivateStopAttempts.runAll(
+                    () -> { if (worker != null) worker.shutdownNow(); },
+                    () -> { if (ownsCleanup) PrivateMonitoring.serviceStopped(this); },
+                    () -> { if (ownsCleanup) stopForeground(STOP_FOREGROUND_REMOVE); });
         } finally {
             PrivateSessionCoordinator.INSTANCE.teardownFinished(authenticationStopOwner);
             super.onDestroy();
