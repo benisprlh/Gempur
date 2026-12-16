@@ -303,9 +303,10 @@ public final class PrivateAutomationService extends Service {
                 () -> instanceAlive.get() && RUNNING.get(), clearTemporaryAllowances, status, message);
     }
     private void permissionLost() {
-        PrivateMonitoring.stop(this);
-        PrivateMonitoring.state(this, "notification_permission_required", "Izin/kanal notifikasi dinonaktifkan; pengiriman privat dan antrean dihentikan.");
-        stopSelf();
+        PrivateStopAttempts.runAll(() -> {
+            PrivateMonitoring.stop(this);
+            PrivateMonitoring.state(this, "notification_permission_required", "Izin/kanal notifikasi dinonaktifkan; penghentian layanan privat diminta. Periksa status penyimpanan dan sinkronisasi.");
+        }, () -> stopSelf());
     }
     @Override public void onDestroy() {
         final boolean ownsCleanup;

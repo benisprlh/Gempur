@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.31-alpha.1 — 16 Desember 2026
+
+- Privat: permissionLost tetap mencoba stopSelf setelah RuntimeException pada stop/status melalui agregator existing. Copy status menyatakan permintaan penghentian, tanpa klaim antrean/grant/OS selesai. Urutan, guard dan proof/history tetap; [laporan16Des](docs/development/2026-12-16.md) memuat gate dan batas aktual.
+
+
 ## 0.3.30-alpha.1 — 15 Desember 2026
 
 - Privat: onDestroy tetap mencoba shutdown worker dan cleanup/stopForeground milik instance yang eligible setelah RuntimeException pada fase sebelumnya, memakai helper existing. Ownership/finally/history/proof tetap; attempt bukan cleanup OS atau server-off proof. Full gate mengikuti [laporan15Des](docs/development/2026-12-15.md).
