@@ -1,5 +1,10 @@
 # Pengembangan dan riset harian
 
+## 16 Desember 2026 — upaya stopSelf saat izin notifikasi hilang
+
+Kandidat **0.3.31-alpha.1/code34** memastikan RuntimeException pada stop atau penulisan status di permissionLost tidak melewatkan upaya stopSelf. Blok stop→status tetap berurutan, sehingga stop yang melempar tetap melewatkan status; callback stopSelf terpisah tetap dicoba melalui agregator existing. Copy status menyebut penghentian diminta dan pemeriksaan penyimpanan/sinkronisasi. Ini bukan proof queue/grant/OS selesai. [Laporan](development/2026-12-16.md).
+
+
 ## 15 Desember 2026 — upaya teardown layanan setelah exception
 
 Kandidat **0.3.30-alpha.1/code33** memakai agregator produksi existing agar RuntimeException pada shutdown worker atau cleanup pemilik tidak melewatkan upaya teardown berikutnya di onDestroy. Urutan shutdown worker→serviceStopped pemilik→stopForeground pemilik tetap; snapshot ownership serta finally coordinator/super tidak diubah. Ini upaya callback, bukan bukti seluruh cleanup OS selesai atau revokasi server. [Laporan](development/2026-12-15.md).
