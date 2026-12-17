@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 17 Desember 2026 — upaya stopSelf pada perintah selain START
+
+Kandidat **0.3.32-alpha.1/code35** memakai agregator existing agar RuntimeException pada PrivateMonitoring.stop di cabang pertama onStartCommand tidak melewatkan upaya stopSelf. Cabang tetap mencakup build nonprivat, intent null dan setiap action selain ACTION_START, termasuk ACTION_STOP sah dari tombol/dismiss notifikasi. Dua callback stop→stopSelf mempertahankan urutan dan stopSelf() tanpa startId; START_NOT_STICKY hanya dikembalikan setelah keduanya kembali normal. Bukan perbaikan ownership/queuedSTART atau proof OS/server-off. [Laporan](development/2026-12-17.md).
+
+| Acceptance P-FR-41 | Bukti yang disiapkan | Batas |
+| --- | --- | --- |
+| Setelah cabang non-START dimasuki, stop RuntimeException tidak melewatkan upaya stopSelf | Existing runAll dua-callback regression + callsite review | Belum actual service/prefs/vault/framework/HP fault injection |
+| Predicate mencakup ACTION_STOP sah, null/unknown action dan intent null; urutan stop→stopSelf tetap | Review dispatch dan notification action/deleteIntent | stopSelf tetap tanpa startId; bukan binding generasi atau queuedSTART fix |
+| RuntimeException pertama diteruskan sesudah attempt kedua; START_NOT_STICKY hanya sesudah jalur normal | Existing primary/suppressed/self-guard regressions + source review | Suppression dapat disabled; Error/hang/processkill dan OS completion di luar guarantee |
+
+Fresh full5a344f **PASS257** (106Node25engine63ordinary63private), lint0/0/signatures/isolation/V1integrity69parityPASS;163tasks forced/executed. Actual --check-evidence valid:true/mergeEligible:true, sourcebefore/after/current `4160865df00d246109fe235b714cd007014e5bcf3d66c32bff927adb34cc9608` cocok,129source/29reports/4artifacts/7logs; actual aapt keduaAPK+3BuildConfig code35 terverifikasi. [Evidence](evidence/2026-12-17-command-stop-build.json). Tidak ada SDK metadata warning, hanya deprecationnotes. Instrumentation compile-only/ADBempty; signer asli+QAduaHP/kinerja/gate ilmiah tetap belum selesai. Review independen source/tests/docs/evidence/package **PASS** (16summarysections/7commands,rehash129source/29reports/4artifacts/7logs). Paket0.3.32-alpha.1 SUCCESS tersimpan dan ZIP/checksum/raw/tiga binary terverifikasi; hasil16Des tidak dipakai untuk merge source baru.
+
 ## 16 Desember 2026 — upaya stopSelf saat izin notifikasi hilang
 
 Kandidat **0.3.31-alpha.1/code34** memastikan RuntimeException pada stop atau penulisan status di permissionLost tidak melewatkan upaya stopSelf. Blok stop→status tetap berurutan, sehingga stop yang melempar tetap melewatkan status; callback stopSelf terpisah tetap dicoba melalui agregator existing. Copy status menyebut penghentian diminta dan pemeriksaan penyimpanan/sinkronisasi. Ini bukan proof queue/grant/OS selesai. [Laporan](development/2026-12-16.md).

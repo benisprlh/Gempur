@@ -35,7 +35,8 @@ public final class PrivateAutomationService extends Service {
     @Override public IBinder onBind(Intent intent) { return null; }
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         if (!BuildConfig.PRIVATE_BUILD || intent == null || !ACTION_START.equals(intent.getAction())) {
-            PrivateMonitoring.stop(this); stopSelf(); return START_NOT_STICKY;
+            PrivateStopAttempts.runAll(() -> PrivateMonitoring.stop(this), () -> stopSelf());
+            return START_NOT_STICKY;
         }
         if (!PrivateMonitoring.notificationsVisible(this)) {
             permissionLost(); return START_NOT_STICKY;

@@ -1,5 +1,11 @@
 # Development Log
 
+## 17 Desember 2026 — upaya stopSelf pada perintah selain START
+
+Kandidat **0.3.32-alpha.1/code35** memakai agregator existing agar RuntimeException pada PrivateMonitoring.stop di cabang pertama onStartCommand tidak melewatkan upaya stopSelf. Cabang tetap mencakup build nonprivat, intent null dan setiap action selain ACTION_START, termasuk ACTION_STOP sah dari tombol/dismiss notifikasi. Dua callback stop→stopSelf mempertahankan urutan dan stopSelf() tanpa startId; START_NOT_STICKY hanya dikembalikan setelah keduanya kembali normal. Bukan perbaikan ownership/queuedSTART atau proof OS/server-off. [Laporan](development/2026-12-17.md).
+
+Backlog17Des: gap stop-RuntimeException melewatkan stopSelf pada cabang non-START kini dipersempit, bukan seluruh lifecycle/ownership. Actual ACTION_STOP/action null-unknown/intent null, stop/stopSelf failure dan handled false, status setelah pilihan baru, cleanupheld/reoptin/repost/TTL, manualstop-restartownership/queuedSTART/account-allowancewriters/notif-dedup/finaleffects masih PENDING. Signer asli+QA2HP dan label regional independen tetap gate.
+
 ## 16 Desember 2026 — upaya stopSelf saat izin notifikasi hilang
 
 Kandidat **0.3.31-alpha.1/code34** memastikan RuntimeException pada stop atau penulisan status di permissionLost tidak melewatkan upaya stopSelf. Blok stop→status tetap berurutan, sehingga stop yang melempar tetap melewatkan status; callback stopSelf terpisah tetap dicoba melalui agregator existing. Copy status menyebut penghentian diminta dan pemeriksaan penyimpanan/sinkronisasi. Ini bukan proof queue/grant/OS selesai. [Laporan](development/2026-12-16.md).
