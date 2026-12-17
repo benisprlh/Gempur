@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.32-alpha.1 — 17 Desember 2026
+
+- Privat: cabang onStartCommand selain ACTION_START tetap mencoba stopSelf setelah RuntimeException pada stop, termasuk ACTION_STOP dari notifikasi. Predicate, urutan, identity exception, history/proof dan ownership tetap; return START_NOT_STICKY hanya pada jalur normal. [Laporan17Des](docs/development/2026-12-17.md) mencatat gate dan batas aktual.
+
 ## 0.3.31-alpha.1 — 16 Desember 2026
 
 - Privat: permissionLost tetap mencoba stopSelf setelah RuntimeException pada stop/status melalui agregator existing. Copy status menyatakan permintaan penghentian, tanpa klaim antrean/grant/OS selesai. Urutan, guard dan proof/history tetap; [laporan16Des](docs/development/2026-12-16.md) memuat gate dan batas aktual.
