@@ -1,5 +1,16 @@
 # Release Readiness
 
+## 18 Desember 2026 — hasil cleanup berbagi pada serviceStopped
+
+Kandidat **0.3.33-alpha.1/code36** mempertahankan hasil Boolean penghentian berbagi pada serviceStopped. Caller ini kini memakai disableSharingWithResult existing dan tetap mencoba cancelAlerts sesudah false atau RuntimeException melalui komposisi helper existing. Urutan local-off→sharing→cancel, lock/fence dan API publik void tetap. False bukan rollback atau proof OS/server-off; ownership/queuedSTART/status setelah pilihan baru masih terbuka. [Laporan](development/2026-12-18.md).
+
+| Acceptance P-FR-42 | Bukti yang disiapkan | Batas |
+| --- | --- | --- |
+| serviceStopped mempertahankan hasil sharing dan tetap mencoba cancelAlerts sesudah false/RuntimeException | Nested production-helper matrix dan callsite review | Normal cancel bukan UI/OS proof; handled false dan exception bukan daftar lengkap kegagalan |
+| Hasil local-off/sharing digabung hanya setelah attempt yang relevan; urutan/primary/suppressed tetap | 4Boolean×8RuntimeExceptionmask×2identitymode=64kasus dalam satu testmethod baru per varian | Bukan actual prefs/vault/service/NotificationManager/OS fault injection |
+
+Fresh full7a84ab **PASS259** (106Node25engine64ordinary64private), lint0/0/signatures/isolation/V1integrity69parityPASS;163tasks forced/executed. Actual --check-evidence valid:true/mergeEligible:true, sourcebefore/after/current `736bf8e52ca4f41be155076a0d1ffb0ce254422368c7f4049ba74a8733abbf7b` cocok,129source/29reports/4artifacts/7logs; actual aapt keduaAPK+3BuildConfig code36 terverifikasi. [Evidence](evidence/2026-12-18-sharing-outcome-build.json). Tidak ada fullFAIL/SDK metadata warning, hanya deprecationnotes. Instrumentation compile-only/ADBempty; signer asli+QAduaHP/kinerja/gate ilmiah tetap belum selesai. Review independen source/tests/docs/evidence/package **PASS** (rehash129source/29reports/4artifacts/7logs,16sections/7commands). Paket0.3.33-alpha.1 SUCCESS tersimpan/ZIP-checksum-raw-tiga binary cocok; hasil17Des tidak dipakai untuk merge source baru.
+
 ## 17 Desember 2026 — upaya stopSelf pada perintah selain START
 
 Kandidat **0.3.32-alpha.1/code35** memakai agregator existing agar RuntimeException pada PrivateMonitoring.stop di cabang pertama onStartCommand tidak melewatkan upaya stopSelf. Cabang tetap mencakup build nonprivat, intent null dan setiap action selain ACTION_START, termasuk ACTION_STOP sah dari tombol/dismiss notifikasi. Dua callback stop→stopSelf mempertahankan urutan dan stopSelf() tanpa startId; START_NOT_STICKY hanya dikembalikan setelah keduanya kembali normal. Bukan perbaikan ownership/queuedSTART atau proof OS/server-off. [Laporan](development/2026-12-17.md).

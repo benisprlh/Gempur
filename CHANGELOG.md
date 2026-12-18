@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.33-alpha.1 — 18 Desember 2026
+
+- Privat: serviceStopped kini memperhitungkan hasil penghentian berbagi/cleanup allowance yang false; cancellation alert tetap dicoba. Error copy mencakup hasil pilihan/sharing/allowance yang belum terkonfirmasi. Urutan/lock/fence/API publik/proof/history tetap; [laporan18Des](docs/development/2026-12-18.md) memisahkan hasil lokal dari bukti OS/server.
+
 ## 0.3.32-alpha.1 — 17 Desember 2026
 
 - Privat: cabang onStartCommand selain ACTION_START tetap mencoba stopSelf setelah RuntimeException pada stop, termasuk ACTION_STOP dari notifikasi. Predicate, urutan, identity exception, history/proof dan ownership tetap; return START_NOT_STICKY hanya pada jalur normal. [Laporan17Des](docs/development/2026-12-17.md) mencatat gate dan batas aktual.
