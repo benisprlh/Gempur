@@ -384,11 +384,10 @@ public final class PrivateMonitoring {
     }
     static void serviceStopped(Context context) {
         if (!BuildConfig.PRIVATE_BUILD) return;
-        boolean flagsSaved = PrivateStopAttempts.runWithCleanup(() -> saveLocalOff(context, true), () -> {
-            PrivateStopAttempts.runAll(() -> disableSharing(context), () -> cancelAlerts(context));
-            return true;
-        });
-        if (!flagsSaved) state(context, "storage_error", "Layanan berhenti, tetapi pilihan belum tersimpan. Periksa penyimpanan HP.");
+        boolean resultsConfirmed = PrivateStopAttempts.runWithCleanup(() -> saveLocalOff(context, true),
+                () -> PrivateStopAttempts.runWithCleanup(() -> disableSharingWithResult(context),
+                        () -> { cancelAlerts(context); return true; }));
+        if (!resultsConfirmed) state(context, "storage_error", "Penghentian layanan diminta, tetapi hasil penyimpanan pilihan, penghentian berbagi atau pencabutan koreksi lokal belum dapat dikonfirmasi. Periksa penyimpanan HP.");
     }
     static boolean clearAllowances(Context context) {
         if (!BuildConfig.PRIVATE_BUILD) return true;

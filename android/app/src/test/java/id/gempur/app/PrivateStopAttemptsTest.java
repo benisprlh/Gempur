@@ -212,4 +212,42 @@ public final class PrivateStopAttemptsTest {
                 }
             }
     }
+
+    @Test public void nestedCleanupRetainsBothBooleanResultsAndFailureGroups() {
+        for (int successful = 0; successful < 4; successful++)
+            for (boolean reuseFailure : new boolean[]{false, true}) for (int mask = 0; mask < 8; mask++) {
+                List<Integer> called = new ArrayList<>();
+                RuntimeException localFailure = new IllegalStateException("local");
+                RuntimeException sharingFailure = reuseFailure ? localFailure : new IllegalStateException("sharing");
+                RuntimeException alertFailure = reuseFailure ? localFailure : new IllegalStateException("alerts");
+                final int failing = mask, results = successful;
+                boolean result = false;
+                RuntimeException caught = null;
+                try {
+                    result = PrivateStopAttempts.runWithCleanup(() -> {
+                        called.add(0); if ((failing & 1) != 0) throw localFailure;
+                        return (results & 1) != 0;
+                    }, () -> PrivateStopAttempts.runWithCleanup(() -> {
+                        called.add(1); if ((failing & 2) != 0) throw sharingFailure;
+                        return (results & 2) != 0;
+                    }, () -> {
+                        called.add(2); if ((failing & 4) != 0) throw alertFailure;
+                        return true;
+                    }));
+                } catch (RuntimeException failure) { caught = failure; }
+                assertEquals(Arrays.asList(0, 1, 2), called);
+                if (mask == 0) { assertNull(caught); assertEquals(successful == 3, result); }
+                else if (reuseFailure) { assertSame(localFailure, caught); assertEquals(0, caught.getSuppressed().length); }
+                else {
+                    RuntimeException cleanupFailure = (mask & 2) != 0 ? sharingFailure : alertFailure;
+                    assertSame((mask & 1) != 0 ? localFailure : cleanupFailure, caught);
+                    assertArrayEquals((mask & 1) != 0 && (mask & 6) != 0
+                            ? new Throwable[]{cleanupFailure} : new Throwable[0], localFailure.getSuppressed());
+                    assertArrayEquals((mask & 6) == 6 ? new Throwable[]{alertFailure} : new Throwable[0],
+                            sharingFailure.getSuppressed());
+                    assertEquals(0, alertFailure.getSuppressed().length);
+                }
+            }
+    }
+
 }

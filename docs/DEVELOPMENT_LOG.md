@@ -1,5 +1,11 @@
 # Development Log
 
+## 18 Desember 2026 — hasil cleanup berbagi pada serviceStopped
+
+Kandidat **0.3.33-alpha.1/code36** mempertahankan hasil Boolean penghentian berbagi pada serviceStopped. Caller ini kini memakai disableSharingWithResult existing dan tetap mencoba cancelAlerts sesudah false atau RuntimeException melalui komposisi helper existing. Urutan local-off→sharing→cancel, lock/fence dan API publik void tetap. False bukan rollback atau proof OS/server-off; ownership/queuedSTART/status setelah pilihan baru masih terbuka. [Laporan](development/2026-12-18.md).
+
+Backlog18Des: hasil handled false serviceStopped kini diperhitungkan; setLocalEnabled(false)/caller public void lain masih mengabaikan handled sharing false dan memerlukan review UI sequencing terpadu; actual prefs/vault/allowance/status/cancel failure, held cleanup/reoptin/repost/TTL, finalstatusafterchoice/manualstop-restartownership/queuedSTART/account-allowancewriters/notif-dedup/finaleffects masih PENDING. Signer asli+QA2HP dan label regional independen tetap gate.
+
 ## 17 Desember 2026 — upaya stopSelf pada perintah selain START
 
 Kandidat **0.3.32-alpha.1/code35** memakai agregator existing agar RuntimeException pada PrivateMonitoring.stop di cabang pertama onStartCommand tidak melewatkan upaya stopSelf. Cabang tetap mencakup build nonprivat, intent null dan setiap action selain ACTION_START, termasuk ACTION_STOP sah dari tombol/dismiss notifikasi. Dua callback stop→stopSelf mempertahankan urutan dan stopSelf() tanpa startId; START_NOT_STICKY hanya dikembalikan setelah keduanya kembali normal. Bukan perbaikan ownership/queuedSTART atau proof OS/server-off. [Laporan](development/2026-12-17.md).
