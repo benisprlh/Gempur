@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.34-alpha.1 — 19 Desember 2026
+
+- Privat: lima fase penghentian lokal dari UI tetap dicoba sesudah RuntimeException pada fase awal, melalui agregator existing. Urutan/localToo/primary-suppressed tetap; tail pending/render/sync tidak diteruskan saat throw. Tidak menyatakan handled false atau OS/server-off selesai. [Laporan19Des](docs/development/2026-12-19.md).
+
 ## 0.3.33-alpha.1 — 18 Desember 2026
 
 - Privat: serviceStopped kini memperhitungkan hasil penghentian berbagi/cleanup allowance yang false; cancellation alert tetap dicoba. Error copy mencakup hasil pilihan/sharing/allowance yang belum terkonfirmasi. Urutan/lock/fence/API publik/proof/history tetap; [laporan18Des](docs/development/2026-12-18.md) memisahkan hasil lokal dari bukti OS/server.
