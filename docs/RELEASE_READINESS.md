@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 19 Desember 2026 — upaya penghentian privat dari UI
+
+Kandidat **0.3.34-alpha.1/code37** memakai runAll existing pada disableAutomaticSharing agar RuntimeException satu fase lokal tidak melewatkan attempt lokal berikutnya. Lima callback tetap berurutan: disableSharing, app allowance clear, domain allowance clear, setLocalEnabled(false) bila localToo, lalu stop bila localToo. Tidak mengubah Boolean false menjadi exception atau menambah binding ownership; pending-pair/render/sync sesudah group tetap dilewatkan saat exception diteruskan. [Laporan](development/2026-12-19.md).
+
+| Acceptance P-FR-43 | Bukti yang disiapkan | Batas |
+| --- | --- | --- |
+| RuntimeException satu callback lokal tidak melewatkan callback lokal berikutnya | Existing runAll/five-callsite review dan regression helper kedua varian | Bukan actual Activity/prefs/vault/repository/OS fault injection |
+| Urutan lima callback/localToo predicate dan primary/suppressed grouping tetap | Source review + existing exception/selfguard regressions | localToo=false membuat dua callback terakhir no-op; handled false tetap ignored |
+| Tail pending-pair/render/sync dan history-clear caller tidak diteruskan ketika group throw | Review callsite/control flow | Pair lookup dapat gagal sebelum helper; UI error recovery/status ownership belum selesai |
+
+Fresh full4bffe0 **PASS259** (106Node25engine64ordinary64private), lint0/0/signatures/isolation/V1integrity69parityPASS;163tasks forced/executed. Actual --check-evidence valid:true/mergeEligible:true, sourcebefore/after/current `9def43e70fb68329c6bd14a635523ee973674508b49a97294b0b11f2a0cf69f8` cocok,129source/29freshreports/4artifacts/7logs; actual aapt keduaAPK+3BuildConfig code37 terverifikasi. [Evidence](evidence/2026-12-19-ui-stop-attempts-build.json). Tidak ada fullFAIL/SDK metadata warning, hanya deprecationnotes. Instrumentation compile-only/ADBempty; signer asli+QAduaHP/kinerja/gate ilmiah tetap belum selesai. Review independen source/tests/docs/evidence/package **PASS** (rehash129source/29reports/4artifacts/7logs,16sections/7commands); paket0.3.34-alpha.1 SUCCESS tersimpan/ZIP-checksum-raw-tiga binary cocok. Hasil18Des tidak dipakai untuk merge source baru.
+
 ## 18 Desember 2026 — hasil cleanup berbagi pada serviceStopped
 
 Kandidat **0.3.33-alpha.1/code36** mempertahankan hasil Boolean penghentian berbagi pada serviceStopped. Caller ini kini memakai disableSharingWithResult existing dan tetap mencoba cancelAlerts sesudah false atau RuntimeException melalui komposisi helper existing. Urutan local-off→sharing→cancel, lock/fence dan API publik void tetap. False bukan rollback atau proof OS/server-off; ownership/queuedSTART/status setelah pilihan baru masih terbuka. [Laporan](development/2026-12-18.md).

@@ -537,8 +537,12 @@ public final class MainActivity extends Activity {
     }
     private void disableAutomaticSharing(boolean localToo){
         String pairing=store.get("pairingId");try{pairing=PrivateMonitoring.sharing(this).optString("pairingId",pairing);}catch(Exception unreadable){/* Stop remains available when the private vault cannot be read. */}
-        PrivateMonitoring.disableSharing(this);AppRiskRepository.clearTemporaryAllowances(this);RuleRepository.clearTemporaryAllowances(this);
-        if(localToo){PrivateMonitoring.setLocalEnabled(this,false);PrivateMonitoring.stop(this);}
+        PrivateStopAttempts.runAll(
+                () -> PrivateMonitoring.disableSharing(this),
+                () -> AppRiskRepository.clearTemporaryAllowances(this),
+                () -> RuleRepository.clearTemporaryAllowances(this),
+                () -> { if(localToo)PrivateMonitoring.setLocalEnabled(this,false); },
+                () -> { if(localToo)PrivateMonitoring.stop(this); });
         try{if(!pairing.isEmpty())store.put("pendingAutomationOffPairing",pairing);}catch(Exception e){info("Perlu sinkronisasi","Pengiriman lokal berhenti; catat pasangan server yang perlu dinonaktifkan.");}
         privateRemoteDetections=new JSONArray();render();if(!pairing.isEmpty())syncAutomationOff();
     }
