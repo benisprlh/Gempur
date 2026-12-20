@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 20 Desember 2026 — feedback kegagalan tombol penghentian privat
+
+Kandidat **0.3.35-alpha.1/code38** menangani RuntimeException sinkron yang mencapai dua tombol langsung penghentian privat (localToo=true/false) dengan upaya menampilkan pesan tetap yang konservatif. Shared disableAutomaticSharing, lima local attempts, history-clear abort dan tail yang masih dilewatkan saat throw tetap. Ini bukan jaminan dialog terlihat, OS/server-off selesai atau seluruh crash tertangani. [Laporan](development/2026-12-20.md).
+
 ## 19 Desember 2026 — upaya penghentian privat dari UI
 
 Kandidat **0.3.34-alpha.1/code37** memakai runAll existing pada disableAutomaticSharing agar RuntimeException satu fase lokal tidak melewatkan attempt lokal berikutnya. Lima callback tetap berurutan: disableSharing, app allowance clear, domain allowance clear, setLocalEnabled(false) bila localToo, lalu stop bila localToo. Tidak mengubah Boolean false menjadi exception atau menambah binding ownership; pending-pair/render/sync sesudah group tetap dilewatkan saat exception diteruskan. [Laporan](development/2026-12-19.md).

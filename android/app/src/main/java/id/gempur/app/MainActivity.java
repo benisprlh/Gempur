@@ -429,7 +429,7 @@ public final class MainActivity extends Activity {
         label(local,enabled?"Deteksi lokal tambahan aktif":"Deteksi tambahan belum aktif",21,INK,true);
         if(!ProtectionService.isRunning())label(local,"Filter DNS belum aktif. Aktifkan proteksi pada Beranda agar permintaan domain pada jalur yang didukung dapat diperiksa.",13,ORANGE,true);
         label(local,"Aturan domain dikenal tetap otomatis diblokir lewat filter DNS. Opsi ini menambahkan pencatatan lokal atas dugaan nama untuk ditinjau, tanpa memutus koneksi atau menutup aplikasi. Dugaan dapat salah; situs baru tanpa pola tetap belum diketahui.",14,MUTED,false);
-        if(enabled)button(local,"Hentikan deteksi dan berbagi privat",()->disableAutomaticSharing(true),false);
+        if(enabled)button(local,"Hentikan deteksi dan berbagi privat",()->{try{disableAutomaticSharing(true);}catch(RuntimeException failure){info("Penghentian belum terkonfirmasi","Penghentian privat belum dapat dikonfirmasi. Periksa penyimpanan dan izin perangkat, lalu coba kembali serta sinkronkan pencabutan izin server.");}},false);
         else button(local,"Pilih deteksi tambahan lokal",()->{
             if(!privateNotificationsReady())return;
             confirm("Aktifkan deteksi lokal tambahan?","Nama domain dan nama/paket aplikasi dianalisis di HP ini. Dugaan nama hanya ditandai untuk ditinjau; koneksi dan aplikasi tidak dibatasi oleh dugaan tersebut. Bukan pemeriksaan isi website atau aplikasi. Aplikasi sistem, Gempur, launcher, telepon, SMS, pengaturan, dan pemasang paket dikecualikan. Aplikasi penting lain masih perlu diuji. Tidak ada pengiriman ke pendamping sebelum persetujuan berbagi terpisah. Kamu bisa menghentikannya kapan saja.",()->{
@@ -458,7 +458,7 @@ public final class MainActivity extends Activity {
             button(sharing,"Saya pendamping: buat profil",()->ensureAccountFor("companion",()->{render();info("Profil pendamping dibuat","Terima undangan dari tab Pendamping.");}),false);
         }else{
             button(sharing,"Perbarui pasangan dan izin server",this::refreshPairings,false);
-            if(grant.optBoolean("enabled"))button(sharing,"Hentikan berbagi otomatis",()->disableAutomaticSharing(false),false);
+            if(grant.optBoolean("enabled"))button(sharing,"Hentikan berbagi otomatis",()->{try{disableAutomaticSharing(false);}catch(RuntimeException failure){info("Penghentian belum terkonfirmasi","Penghentian privat belum dapat dikonfirmasi. Periksa penyimpanan dan izin perangkat, lalu coba kembali serta sinkronkan pencabutan izin server.");}},false);
             else button(sharing,"Pilih cakupan berbagi otomatis",this::automaticSharingConsent,true);
         }
         if(!store.get("pendingAutomationOffPairing").isEmpty()||!PrivateMonitoring.pendingServerOff(this).optString("pairingId").isEmpty()){label(sharing,"Pengiriman lokal dihentikan. Izin otomatis dan temuan lama di server masih perlu sinkronisasi; penghentian lokal belum membuktikan pencabutan server.",13,ORANGE,true);button(sharing,"Sinkronkan penghentian",this::syncAutomationOff,false);}

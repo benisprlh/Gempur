@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 20 Desember 2026 — feedback kegagalan tombol penghentian privat
+
+Kandidat **0.3.35-alpha.1/code38** menangani RuntimeException sinkron yang mencapai dua tombol langsung penghentian privat (localToo=true/false) dengan upaya menampilkan pesan tetap yang konservatif. Shared disableAutomaticSharing, lima local attempts, history-clear abort dan tail yang masih dilewatkan saat throw tetap. Ini bukan jaminan dialog terlihat, OS/server-off selesai atau seluruh crash tertangani. [Laporan](development/2026-12-20.md).
+
+| Acceptance P-FR-44 | Bukti yang disiapkan | Batas |
+| --- | --- | --- |
+| Dua tombol langsung menangani RuntimeException sinkron dengan feedback tetap konservatif | Review kedua listener dan existing info guard | Bukan actual Activity fault injection atau all-crash/visible-dialog proof |
+| Shared lima attempt/history-clear abort/tail sequential tetap | Source/callsite review dan existing helper regressions kedua varian | Tail masih dapat dilewatkan; handled false dan async failure tidak dipropagasikan baru |
+| Copy tidak mengklaim data tidak berubah atau OS/server-off | Review judul/copy tetap tanpa exception interpolation | info dapat no-op atau throw; lifecycle/accessibility perlu HP |
+
+Fresh fullaa46b5 **PASS259** (106Node25engine64ordinary64private), lint0/0/signatures/isolation/V1integrity69parityPASS;163tasks forced/executed. Actual --check-evidence valid:true/mergeEligible:true, sourcebefore/after/current `9ecd6973ad9197ffa10358996aad5a290f4dab61041ee5dbccb3b1613c3bcc5a` cocok,129source/29freshreports/4artifacts/7logs; actual aapt keduaAPK+3BuildConfig code38 terverifikasi. [Evidence](evidence/2026-12-20-ui-stop-feedback-build.json). Tidak ada fullFAIL/SDK metadata warning, hanya deprecationnotes. Instrumentation compile-only/ADBempty; signer asli+QAduaHP/kinerja/gate ilmiah tetap belum selesai. Review independen source/tests/docs/evidence/package **PASS** (rehash129source/29reports/4artifacts/7logs,16sections/7commands); paket0.3.35-alpha.1 SUCCESS tersimpan/ZIP-checksum-raw-tiga binary cocok. Hasil19Des tidak dipakai untuk merge source baru.
+
 ## 19 Desember 2026 — upaya penghentian privat dari UI
 
 Kandidat **0.3.34-alpha.1/code37** memakai runAll existing pada disableAutomaticSharing agar RuntimeException satu fase lokal tidak melewatkan attempt lokal berikutnya. Lima callback tetap berurutan: disableSharing, app allowance clear, domain allowance clear, setLocalEnabled(false) bila localToo, lalu stop bila localToo. Tidak mengubah Boolean false menjadi exception atau menambah binding ownership; pending-pair/render/sync sesudah group tetap dilewatkan saat exception diteruskan. [Laporan](development/2026-12-19.md).

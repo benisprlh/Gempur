@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.35-alpha.1 — 20 Desember 2026
+
+- Privat: dua tombol penghentian langsung kini mencoba menampilkan pesan konservatif ketika RuntimeException sinkron mencapai listener. Tidak memaksa render/sync atau mengubah shared shutdown/history-clear flow; dialog bukan bukti OS/server-off. [Laporan20Des](docs/development/2026-12-20.md) mencatat gate dan batas aktual.
+
 ## 0.3.34-alpha.1 — 19 Desember 2026
 
 - Privat: lima fase penghentian lokal dari UI tetap dicoba sesudah RuntimeException pada fase awal, melalui agregator existing. Urutan/localToo/primary-suppressed tetap; tail pending/render/sync tidak diteruskan saat throw. Tidak menyatakan handled false atau OS/server-off selesai. [Laporan19Des](docs/development/2026-12-19.md).
