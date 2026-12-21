@@ -124,7 +124,7 @@ public final class PrivateMonitoring {
             localObservationConsent = null;
             if (restoringConsent) {
                 try { endUnresumedSharing(context); }
-                catch (Exception failure) { throw unavailable(failure); }
+                catch (Exception failure) { throw new IllegalStateException("Persetujuan deteksi belum diaktifkan. Periksa penyimpanan dan pencabutan koreksi lokal.", failure); }
             }
             if (!prefs(context).edit().putBoolean("local_enabled", true).commit()) throw new IllegalStateException("Pilihan deteksi belum tersimpan.");
             localObservationConsent = new Object();
@@ -134,7 +134,7 @@ public final class PrivateMonitoring {
     // Process death may skip Service.onDestroy. A local-only opt-in must not revive its durable grant.
     static void endUnresumedSharing(Context context) throws Exception {
         new PrivateMonitorStore(context).disable(); // Must persist successfully before publishing local consent.
-        clearAllowances(context);
+        if (!clearAllowances(context)) throw new IllegalStateException("Pencabutan koreksi lokal belum dapat dikonfirmasi.");
     }
     private static boolean saveLocalOff(Context context, boolean stopCompanion) {
         synchronized (LOCAL_CONSENT_LOCK) {

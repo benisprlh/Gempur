@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 21 Desember 2026 — reopt-in menunggu konfirmasi cleanup lokal
+
+Kandidat **0.3.36-alpha.1/code39** menahan pemulihan consent proses ketika cleanup allowance existing mengembalikan false. endUnresumedSharing tetap menjalankan vault.disable lebih dahulu, lalu memerlukan clearAllowances=true sebelum caller menerbitkan local_enabled=true/token baru/activationCommitted. Copy catch pada cabang restoringConsent kini menyatakan persetujuan belum diaktifkan tanpa klaim data tidak dihapus. Ini bukan rollback, proof server-off atau perbaikan seluruh lifecycle/UI. [Laporan](development/2026-12-21.md).
+
+| Acceptance P-FR-45 | Bukti yang disiapkan | Batas |
+| --- | --- | --- |
+| restoringConsent tidak menerbitkan token/aktivasi baru sesudah known cleanup false | Review endUnresumedSharing dan satu caller produksi | Prefs lama true dapat tersisa; bukan rollback/allworkerstop/proof server-off |
+| Vault disable tetap mendahului cleanup; callback false menahan langkah setelah helper | Existing Boolean helper regressions dan source guard review | Bukan actual vault/repository/prefs/Activity fault injection |
+| Catch cabang memakai copy tetap tanpa janji data tidak dihapus | Review catch restoringConsent saja | Startup cleanup dapat throw/mask feedback; global unavailable dan caller lain tetap |
+
+Fresh full85012e **PASS259** (106Node25engine64ordinary64private), lint0/0/signatures/isolation/V1integrity69parityPASS;163tasks forced/executed. Actual --check-evidence valid:true/mergeEligible:true, sourcebefore/after/current `aa72082b881d3b69e3a90ec83cc330113f2573e33f16d79746b5059db448dfd1` cocok,129source/29freshreports/4artifacts/7logs; actual aapt keduaAPK+3BuildConfig code39 terverifikasi. [Evidence](evidence/2026-12-21-reoptin-cleanup-build.json). Tidak ada fullFAIL/SDK metadata warning, hanya deprecationnotes. Instrumentation compile-only/ADBempty; signer asli+QAduaHP/kinerja/gate ilmiah tetap belum selesai. Review independen source/tests/docs/evidence/package **PASS** (rehash129source/29reports/4artifacts/7logs,16sections/7commands); paket0.3.36-alpha.1 SUCCESS tersimpan/ZIP-checksum-raw-tiga binary cocok. Hasil20Des tidak dipakai untuk merge source baru.
+
 ## 20 Desember 2026 — feedback kegagalan tombol penghentian privat
 
 Kandidat **0.3.35-alpha.1/code38** menangani RuntimeException sinkron yang mencapai dua tombol langsung penghentian privat (localToo=true/false) dengan upaya menampilkan pesan tetap yang konservatif. Shared disableAutomaticSharing, lima local attempts, history-clear abort dan tail yang masih dilewatkan saat throw tetap. Ini bukan jaminan dialog terlihat, OS/server-off selesai atau seluruh crash tertangani. [Laporan](development/2026-12-20.md).
