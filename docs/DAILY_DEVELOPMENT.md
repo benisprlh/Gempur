@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 21 Desember 2026 — reopt-in menunggu konfirmasi cleanup lokal
+
+Kandidat **0.3.36-alpha.1/code39** menahan pemulihan consent proses ketika cleanup allowance existing mengembalikan false. endUnresumedSharing tetap menjalankan vault.disable lebih dahulu, lalu memerlukan clearAllowances=true sebelum caller menerbitkan local_enabled=true/token baru/activationCommitted. Copy catch pada cabang restoringConsent kini menyatakan persetujuan belum diaktifkan tanpa klaim data tidak dihapus. Ini bukan rollback, proof server-off atau perbaikan seluruh lifecycle/UI. [Laporan](development/2026-12-21.md).
+
 ## 20 Desember 2026 — feedback kegagalan tombol penghentian privat
 
 Kandidat **0.3.35-alpha.1/code38** menangani RuntimeException sinkron yang mencapai dua tombol langsung penghentian privat (localToo=true/false) dengan upaya menampilkan pesan tetap yang konservatif. Shared disableAutomaticSharing, lima local attempts, history-clear abort dan tail yang masih dilewatkan saat throw tetap. Ini bukan jaminan dialog terlihat, OS/server-off selesai atau seluruh crash tertangani. [Laporan](development/2026-12-20.md).

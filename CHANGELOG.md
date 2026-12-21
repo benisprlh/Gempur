@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.36-alpha.1 — 21 Desember 2026
+
+- Privat: pemulihan consent proses kini memerlukan hasil cleanup allowance true setelah vault disable sebelum token/aktivasi baru. Copy error cabang ini tidak lagi menjanjikan data belum dihapus. Proof/history/model dan alur lain tetap; [laporan21Des](docs/development/2026-12-21.md) mencatat gate dan batas.
+
 ## 0.3.35-alpha.1 — 20 Desember 2026
 
 - Privat: dua tombol penghentian langsung kini mencoba menampilkan pesan konservatif ketika RuntimeException sinkron mencapai listener. Tidak memaksa render/sync atau mengubah shared shutdown/history-clear flow; dialog bukan bukti OS/server-off. [Laporan20Des](docs/development/2026-12-20.md) mencatat gate dan batas aktual.
