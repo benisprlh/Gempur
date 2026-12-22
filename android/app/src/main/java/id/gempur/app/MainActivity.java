@@ -433,7 +433,11 @@ public final class MainActivity extends Activity {
         else button(local,"Pilih deteksi tambahan lokal",()->{
             if(!privateNotificationsReady())return;
             confirm("Aktifkan deteksi lokal tambahan?","Nama domain dan nama/paket aplikasi dianalisis di HP ini. Dugaan nama hanya ditandai untuk ditinjau; koneksi dan aplikasi tidak dibatasi oleh dugaan tersebut. Bukan pemeriksaan isi website atau aplikasi. Aplikasi sistem, Gempur, launcher, telepon, SMS, pengaturan, dan pemasang paket dikecualikan. Aplikasi penting lain masih perlu diuji. Tidak ada pengiriman ke pendamping sebelum persetujuan berbagi terpisah. Kamu bisa menghentikannya kapan saja.",()->{
-                try{PrivateMonitoring.setLocalEnabled(this,true);PrivateMonitoring.start(this);render();page.postDelayed(this::render,700);}catch(Exception e){PrivateMonitoring.setLocalEnabled(this,false);info("Belum aktif",e.getMessage());}
+                try{PrivateMonitoring.setLocalEnabled(this,true);PrivateMonitoring.start(this);render();page.postDelayed(this::render,700);}catch(Exception e){
+                    PrivateStopAttempts.runAll(
+                            () -> PrivateMonitoring.setLocalEnabled(this,false),
+                            () -> info("Pengaktifan belum terkonfirmasi","Pengaktifan privat belum dapat dikonfirmasi. Periksa penyimpanan dan izin perangkat, lalu tinjau pilihan privat serta sinkronisasi pencabutan izin server sebelum mencoba kembali."));
+                }
             });
         },true);
         button(local,"Pengaturan aksesibilitas untuk aplikasi",()->{

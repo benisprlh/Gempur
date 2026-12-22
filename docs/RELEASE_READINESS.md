@@ -1,5 +1,17 @@
 # Release Readiness
 
+## 22 Desember 2026 — upaya feedback kegagalan pengaktifan privat
+
+Kandidat **0.3.37-alpha.1/code40** memperkuat catch pengaktifan privat dari UI dengan dua recovery callback existing: setLocalEnabled(false), lalu info dengan copy tetap konservatif. RuntimeException cleanup tidak lagi melewatkan upaya feedback. Original activation exception tetap ditangani seperti baseline; primary agregator adalah recovery RuntimeException pertama, original activation failure tidak otomatis dilampirkan; objek sama dapat dilempar lagi. Try dapat gagal sesudah start berhasil, sehingga bukan proof rollback/off. [Laporan](development/2026-12-22.md).
+
+| Acceptance P-FR-46 | Bukti yang disiapkan | Batas |
+| --- | --- | --- |
+| Catch pengaktifan tetap mencoba info setelah off-cleanup RuntimeException | Existing runAll dua-callback regressions dan callsite review | Bukan actual Activity/prefs/vault/dialog fault injection |
+| Urutan off-cleanup→fixed feedback dan recovery primary/suppressed tetap | Source review + existing helper failure/self-guard regressions | Original activation Exception tetap handled, tidak otomatis menjadi primary recovery |
+| Copy tidak mengklaim pengaktifan belum pernah terjadi atau shutdown/rollback selesai | Review try yang mencakup enable/start/render/postDelayed dan fixed copy | Start bisa sudah berhasil; info bisa no-op/throw, async render dan Error/hang/processkill di luar guarantee |
+
+Fresh full4742e7 **PASS259** (106Node25engine64ordinary64private), lint0/0/signatures/isolation/V1integrity69parityPASS;163tasks forced/executed. Actual --check-evidence valid:true/mergeEligible:true, sourcebefore/after/current `fde0c0d761490a961da982645b900d9be4630b2bd38bc843f91189f8265731c4` cocok,129source/29freshreports/4artifacts/7logs; actual aapt keduaAPK+3BuildConfig code40 terverifikasi. [Evidence](evidence/2026-12-22-activation-feedback-build.json). Tidak ada fullFAIL/SDK metadata warning, hanya deprecationnotes. Instrumentation compile-only/ADBempty; signer asli+QAduaHP/kinerja/gate ilmiah tetap belum selesai. Review independen source/tests/docs/evidence/package **PASS** (rehash129source/29reports/4artifacts/7logs,16sections/7commands); paket0.3.37-alpha.1 SUCCESS tersimpan/ZIP-checksum-raw-tiga binary cocok. Hasil21Des tidak dipakai untuk merge source baru.
+
 ## 21 Desember 2026 — reopt-in menunggu konfirmasi cleanup lokal
 
 Kandidat **0.3.36-alpha.1/code39** menahan pemulihan consent proses ketika cleanup allowance existing mengembalikan false. endUnresumedSharing tetap menjalankan vault.disable lebih dahulu, lalu memerlukan clearAllowances=true sebelum caller menerbitkan local_enabled=true/token baru/activationCommitted. Copy catch pada cabang restoringConsent kini menyatakan persetujuan belum diaktifkan tanpa klaim data tidak dihapus. Ini bukan rollback, proof server-off atau perbaikan seluruh lifecycle/UI. [Laporan](development/2026-12-21.md).
