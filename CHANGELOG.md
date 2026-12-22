@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.37-alpha.1 — 22 Desember 2026
+
+- Privat: catch pengaktifan tetap mencoba feedback konservatif sesudah cleanup RuntimeException, melalui dua recovery callback existing. Original activation failure tetap handled; bukan rollback/off atau visible-dialog proof. [Laporan22Des](docs/development/2026-12-22.md) mencatat gate aktual dan batasnya.
+
 ## 0.3.36-alpha.1 — 21 Desember 2026
 
 - Privat: pemulihan consent proses kini memerlukan hasil cleanup allowance true setelah vault disable sebelum token/aktivasi baru. Copy error cabang ini tidak lagi menjanjikan data belum dihapus. Proof/history/model dan alur lain tetap; [laporan21Des](docs/development/2026-12-21.md) mencatat gate dan batas.

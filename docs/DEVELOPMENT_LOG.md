@@ -1,5 +1,11 @@
 # Development Log
 
+## 22 Desember 2026 — upaya feedback kegagalan pengaktifan privat
+
+Kandidat **0.3.37-alpha.1/code40** memperkuat catch pengaktifan privat dari UI dengan dua recovery callback existing: setLocalEnabled(false), lalu info dengan copy tetap konservatif. RuntimeException cleanup tidak lagi melewatkan upaya feedback. Original activation exception tetap ditangani seperti baseline; primary agregator adalah recovery RuntimeException pertama, bukan original activation failure. Try dapat gagal sesudah start berhasil, sehingga bukan proof rollback/off. [Laporan](development/2026-12-22.md).
+
+Backlog22Des: actual activation try failure sebelum/sesudah start, cleanup false/RuntimeException, feedback no-op/throw/Activity lifecycle, original-vs-recovery exception semantics dan delayed render; publicvoid/handledfalse/UI-sync recovery, held cleanup/reoptin/TTL/repost/status-after-choice/ownership/queuedSTART/finaleffects tetap PENDING. Signer asli+QAduaHP dan label regional independen tetap gate.
+
 ## 21 Desember 2026 — reopt-in menunggu konfirmasi cleanup lokal
 
 Kandidat **0.3.36-alpha.1/code39** menahan pemulihan consent proses ketika cleanup allowance existing mengembalikan false. endUnresumedSharing tetap menjalankan vault.disable lebih dahulu, lalu memerlukan clearAllowances=true sebelum caller menerbitkan local_enabled=true/token baru/activationCommitted. Copy catch pada cabang restoringConsent kini menyatakan persetujuan belum diaktifkan tanpa klaim data tidak dihapus. Ini bukan rollback, proof server-off atau perbaikan seluruh lifecycle/UI. [Laporan](development/2026-12-21.md).
