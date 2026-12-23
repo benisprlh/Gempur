@@ -9,7 +9,7 @@ Jalur ini menjalankan pengujian serta build di environment yang dipakai pengemba
 | Node.js | Gunakan patch 24.x yang masih menerima pembaruan keamanan. Verifier 15 November 2026 memakai 24.22.3, yang memperbarui SQLite dan komponen jaringan. [Advisory Node.js](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases/) |
 | JDK | 17; tetapkan `JAVA_HOME` ke instalasi JDK penuh |
 | Android SDK | Platform android-36, build-tools 35.0.0, platform-tools |
-| Gradle | Wrapper 8.11.1 di `android/gradlew`; checksum distribusi dipin |
+| Gradle | Distribusi wrapper 8.14.9 di `android/gradlew`; checksum distribusi dipin |
 | Jaringan | Dibutuhkan untuk mengunduh SDK/dependency pada build pertama; cache dapat dipakai berikutnya |
 | Disk | Cukup untuk SDK, cache Gradle, build output dan evidence |
 | Pengemasan opsional | Python 3 dengan standard library untuk membuat ZIP paket uji |
@@ -30,7 +30,9 @@ export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
 
 Verifier juga menerima `ANDROID_SDK_ROOT` sebagai lokasi SDK. Environment referensi adalah Linux; macOS dan Windows belum diuji. Pada Windows, tetapkan environment yang sama melalui PowerShell atau pengaturan environment, lalu gunakan Node dari terminal. Dukungan pemanggilan `.bat` tersedia di runner, tetapi belum membuktikan seluruh build Windows berhasil. Jika menjalankan Gradle langsung, gunakan `gradlew.bat`.
 
-Untuk environment yang sudah memiliki Gradle 8.11.1 terverifikasi, `GEMPUR_GRADLE` dapat menunjuk executable tersebut. Jika tidak diset, verifier memakai wrapper repository. Jangan mengganti versi tool secara diam-diam hanya agar build lolos. Gunakan proxy/trust store yang disetujui environment jika diperlukan; jangan menonaktifkan verifikasi TLS.
+Untuk environment yang sudah memiliki Gradle 8.14.9 terverifikasi, `GEMPUR_GRADLE` dapat menunjuk executable tersebut. Jika tidak diset, verifier memakai wrapper repository. Verifier dan pemeriksaan ulang evidence mewajibkan versi tepat 8.14.9; log versi harus fresh dan cocok hash. Jangan mengganti versi tool secara diam-diam hanya agar build lolos. Gunakan proxy/trust store yang disetujui environment jika diperlukan; jangan menonaktifkan verifikasi TLS.
+
+Distribusi dipin ke [Gradle 8.14.9](https://docs.gradle.org/8.14.9/release-notes.html) pada 23 Desember 2026 untuk pembaruan keamanan build tool. SHA256 arsip bin resmi adalah `a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff`. Bootstrap JAR dan skrip wrapper existing tidak diregenerasi. Ini bukan klaim semua dependency aman atau APK/HP telah menerima seluruh patch keamanan; laporan versi lama tetap merupakan riwayat.
 
 ## Jalur penuh
 

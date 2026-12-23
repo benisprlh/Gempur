@@ -69,7 +69,7 @@ cd android
 ./gradlew :engine:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:bundleRelease :app:assembleDebugAndroidTest
 ```
 
-Gradle wrapper 8.11.1 disertai checksum distribusi. Build development menghasilkan release AAB unsigned; [signing produksi](docs/SIGNING.md) merupakan langkah terpisah dengan kunci milik pemilik aplikasi. Jangan commit keystore atau private key.
+Distribusi Gradle wrapper 8.14.9 disertai checksum yang dipin; verifier mewajibkan versi tepat tersebut. Build development menghasilkan release AAB unsigned; [signing produksi](docs/SIGNING.md) merupakan langkah terpisah dengan kunci milik pemilik aplikasi. Jangan commit keystore atau private key.
 
 Untuk pemeriksaan Node saja, `node tools/verify.mjs --quick` menghasilkan status `PARTIAL`, bukan persetujuan merge/rilis. Tidak ada emulator atau pengujian HP yang dijalankan otomatis oleh verifier.
 

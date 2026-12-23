@@ -4,6 +4,11 @@ import { resolve, relative, sep, isAbsolute } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 
 export const REQUIRED_STAGES = ['node-version', 'node-tests', 'java-version', 'gradle-version', 'android-build', 'apk-signature', 'private-apk-signature'];
+export const PINNED_GRADLE_VERSION = '8.14.9';
+export function validateGradleVersion(text) {
+  const versions=[...String(text).matchAll(/^Gradle ([^\r\n]+)\r?$/gm)];
+  if(versions.length!==1||versions[0][1].trim()!==PINNED_GRADLE_VERSION)throw new Error(`Pinned Gradle ${PINNED_GRADLE_VERSION} is required`);
+}
 export const DISTRIBUTION_REPORTS = {
   releaseManifest:'android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml',
   debugManifest:'android/app/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml',
@@ -332,6 +337,14 @@ export function checkEvidence(root,evidence,now=Date.now()) {
     const raw=readFileSync(absolute),parsed=parseTap(raw.toString('utf8'));
     if(raw.length!==command.logBytes||sha256(raw)!==command.logSha256||Object.keys(parsed).some(key=>parsed[key]!==evidence.tests?.node?.[key]))throw new Error('Node log changed');
   }catch{failures.push('Node test log missing, stale, changed or invalid');}
+  try{
+    const commands=evidence.commands.filter(item=>item.id==='gradle-version');
+    if(commands.length!==1||!/^out\/verify\/[^/]+\/logs\/gradle-version\.log$/.test(commands[0].logPath))throw new Error('Gradle version log missing or ambiguous');
+    const command=commands[0],absolute=resolve(root,command.logPath);noSymlinkSegments(root,absolute);requireFresh(absolute,Date.parse(evidence.startedAt),Date.parse(evidence.finishedAt));
+    const raw=readFileSync(absolute);
+    if(raw.length!==command.logBytes||sha256(raw)!==command.logSha256)throw new Error('Gradle version log changed');
+    validateGradleVersion(raw.toString('utf8'));
+  }catch{failures.push('Pinned Gradle version log missing, stale, changed or invalid');}
   const expected=new Map([
     ['debug-apk','android/app/build/outputs/apk/debug/app-debug.apk'],
     ['private-debug-apk','android/app/build/outputs/apk/privateDebug/app-privateDebug.apk'],
