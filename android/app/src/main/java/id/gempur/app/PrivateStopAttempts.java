@@ -4,6 +4,24 @@ package id.gempur.app;
 final class PrivateStopAttempts {
     private PrivateStopAttempts() {}
 
+    interface CheckedOperation { void run() throws Exception; }
+
+    /** Attempts cleanup after a checked or runtime operation failure without replacing that failure. */
+    static boolean runCheckedWithCleanup(CheckedOperation operation,
+            java.util.function.BooleanSupplier cleanup) throws Exception {
+        Exception operationFailure = null;
+        try { operation.run(); }
+        catch (Exception failure) { operationFailure = failure; }
+        boolean cleanupConfirmed = false;
+        try { cleanupConfirmed = cleanup.getAsBoolean(); }
+        catch (RuntimeException failure) {
+            if (operationFailure == null) throw failure;
+            if (failure != operationFailure) operationFailure.addSuppressed(failure);
+        }
+        if (operationFailure != null) throw operationFailure;
+        return cleanupConfirmed;
+    }
+
     static void run(Runnable localOff, Runnable sharingOff, Runnable requestStop, Runnable cancelAlerts) {
         runAll(localOff, sharingOff, requestStop, cancelAlerts);
     }

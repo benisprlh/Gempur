@@ -7,6 +7,50 @@ import java.util.Arrays;
 import java.util.List;
 
 public final class PrivateStopAttemptsTest {
+    @Test public void checkedOperationCleanupPreservesResultsOrderAndExceptionIdentity() {
+        for (int operationKind = 0; operationKind < 4; operationKind++)
+            for (int cleanupKind = 0; cleanupKind < 3; cleanupKind++) {
+                List<Integer> called = new ArrayList<>();
+                Exception operationFailure = operationKind == 0 ? null
+                        : operationKind == 1 ? new Exception("checked operation")
+                        : operationKind == 2 ? new IllegalStateException("runtime operation")
+                        : new Exception("suppression disabled", null, false, true) {};
+                RuntimeException cleanupFailure = new IllegalStateException("cleanup");
+                final int cleanupOutcome = cleanupKind;
+                Exception caught = null;
+                boolean result = false;
+                try {
+                    result = PrivateStopAttempts.runCheckedWithCleanup(
+                            () -> { called.add(0); if (operationFailure != null) throw operationFailure; },
+                            () -> { called.add(1); if (cleanupOutcome == 2) throw cleanupFailure;
+                                return cleanupOutcome == 1; });
+                } catch (Exception failure) { caught = failure; }
+                assertEquals(Arrays.asList(0, 1), called);
+                if (operationFailure == null && cleanupKind != 2) {
+                    assertNull(caught);
+                    assertEquals(cleanupKind == 1, result);
+                } else {
+                    assertSame(operationFailure != null ? operationFailure : cleanupFailure, caught);
+                    assertArrayEquals(operationKind != 0 && operationKind != 3 && cleanupKind == 2
+                            ? new Throwable[]{cleanupFailure} : new Throwable[0], caught.getSuppressed());
+                }
+            }
+    }
+
+    @Test public void checkedCleanupReusingRuntimePrimaryDoesNotSelfSuppress() {
+        List<Integer> called = new ArrayList<>();
+        RuntimeException sameFailure = new IllegalStateException("shared failure");
+        try {
+            PrivateStopAttempts.runCheckedWithCleanup(() -> { called.add(0); throw sameFailure; },
+                    () -> { called.add(1); throw sameFailure; });
+            fail("Failure must remain visible");
+        } catch (Exception actual) {
+            assertSame(sameFailure, actual);
+            assertEquals(0, actual.getSuppressed().length);
+        }
+        assertEquals(Arrays.asList(0, 1), called);
+    }
+
     @Test public void normalStopAttemptsKeepTheirOrder() {
         List<Integer> called = new ArrayList<>();
         PrivateStopAttempts.run(() -> called.add(0), () -> called.add(1),

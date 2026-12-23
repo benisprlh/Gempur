@@ -1,5 +1,21 @@
 # Release Readiness
 
+## 23 Desember 2026 — cleanup reopt-in sesudah kegagalan vault
+
+Kandidat **0.3.38-alpha.1/code41** membuat endUnresumedSharing tetap mencoba clearAllowances setelah operasi pembuatan/disable vault melempar Exception. Helper produksi baru runCheckedWithCleanup mempertahankan exception operasi sebagai objek yang sama; RuntimeException cleanup berikut menjadi suppressed bila bukan objek primary. Hasil cleanup false hanya mencapai guard existing setelah operasi dan cleanup kembali normal. Token proses tetap null sebelum helper dan aktivasi baru tetap tertahan saat false/throw. [Laporan](development/2026-12-23.md). Ini upaya cleanup, bukan rollback, semua allowance hilang, durability atau matching server-off proof.
+
+| Acceptance P-FR-47 | Bukti | Batas |
+| --- | --- | --- |
+| Cleanup tetap dicoba sesudah checked atau runtime Exception operasi vault | Helper produksi checked-operation dan dua metode JVM baru per varian | Bukan actual vault/repository/prefs/Activity fault injection |
+| Exception awal identik, later cleanup RTE suppressed dengan selfguard | Matriks 4 jenis operasi ×3 hasil cleanup serta reused primary | Suppression dapat disabled; bukan daftar semua failure |
+| False/throw menahan token dan aktivasi baru | Guard existing dan satu caller produksi direview | Prefs lama/vault/proof/queue/allowance dapat sudah berubah; bukan rollback/server-off proof |
+
+| Gate build | Bukti | Batas |
+| --- | --- | --- |
+| Distribusi Gradle8.14.9/SHA resmi, validasi versi exact saat build dan pemeriksaan ulang evidence | Dua Node test baru untuk versi lama/ambigu serta log missing/stale/hash mismatch/noncanonical/duplicate dan rehashed old-version | Bootstrap existing tetap; bukan seluruh dependency aman/attestation/HP patch proof |
+
+Fresh final full `edd83e` **PASS265** (108Node25engine66ordinary66private), lint0/0/signatures/isolation/V1integrity69parityPASS;163tasks forced/executed pada distribusi Gradle8.14.9. Actual check-evidence valid:true/mergeEligible:true, sourcebefore/after/current `64c16ee2325a9108ddddc6f6de88995a9ad1ddd27e35c8e4556d7c024506aa36` cocok,129source/29freshreports/4artifacts/7logs; actual aapt keduaAPK+3BuildConfigcode41 dan16summarysections/7commands cocok root. [Evidence](evidence/2026-12-23-reoptin-attempts-build.json). Firstfull263PASS dengan private1versionwarning dipertahankan historis, tidak dipakai untuk source final sesudah upgrade. Tidak ada fullFAIL/SDKmetadatawarnings; Java deprecationnotes+Gradle9 incompatibility deprecation summary tetap backlog. Review independen source/tests/docs/evidence/package PASS (rehash129source/29reports/4artifacts/7logs/16sections/7commands); paket0.3.38-alpha.1 SUCCESS tersimpan/receipt/hash/ZIP/raw/tiga binary cocok. Instrumentation compile-only/ADBempty; signer asli+QAduaHP/kinerja/gate ilmiah tetap terpisah.
+
 ## 22 Desember 2026 — upaya feedback kegagalan pengaktifan privat
 
 Kandidat **0.3.37-alpha.1/code40** memperkuat catch pengaktifan privat dari UI dengan dua recovery callback existing: setLocalEnabled(false), lalu info dengan copy tetap konservatif. RuntimeException cleanup tidak lagi melewatkan upaya feedback. Original activation exception tetap ditangani seperti baseline; primary agregator adalah recovery RuntimeException pertama, original activation failure tidak otomatis dilampirkan; objek sama dapat dilempar lagi. Try dapat gagal sesudah start berhasil, sehingga bukan proof rollback/off. [Laporan](development/2026-12-22.md).

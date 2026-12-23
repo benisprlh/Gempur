@@ -4,7 +4,7 @@ import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, resolve, relative, basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sourceFingerprint, parseTap, parseJUnit, parseLint, parseDistribution, DISTRIBUTION_REPORTS, requireFresh, artifact, assess, checkEvidence, sanitizeLog, noSymlinkSegments, sha256, verifyMlArtifacts, verifyMlPackaging } from './verification-core.mjs';
+import { sourceFingerprint, parseTap, parseJUnit, parseLint, parseDistribution, DISTRIBUTION_REPORTS, requireFresh, artifact, assess, checkEvidence, sanitizeLog, noSymlinkSegments, sha256, verifyMlArtifacts, verifyMlPackaging, validateGradleVersion } from './verification-core.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const args=process.argv.slice(2);
@@ -84,7 +84,7 @@ try{
     const apksigner=resolve(sdk,'build-tools/35.0.0',process.platform==='win32'?'apksigner.bat':'apksigner');
     if(!existsSync(apksigner))throw new Error('Android build-tools 35.0.0 with apksigner is required');
     const gradle=process.env.GEMPUR_GRADLE||resolve(root,'android',process.platform==='win32'?'gradlew.bat':'gradlew');
-    run('gradle-version',gradle,['--version'],120_000,text=>{if(!/^Gradle 8\.11\.1\s*$/m.test(text))throw new Error('Pinned Gradle 8.11.1 is required');});
+    run('gradle-version',gradle,['--version'],120_000,validateGradleVersion);
     for(const path of ['android/engine/build/test-results/test','android/app/build/test-results/testDebugUnitTest','android/app/build/test-results/testPrivateDebugUnitTest',
       'android/app/build/reports/lint-results-debug.xml','android/app/build/reports/lint-results-privateDebug.xml',
       'android/app/build/outputs/apk/debug/app-debug.apk','android/app/build/outputs/apk/privateDebug/app-privateDebug.apk',

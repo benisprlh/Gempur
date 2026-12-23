@@ -1,5 +1,13 @@
 # Development Log
 
+## 23 Desember 2026 — cleanup reopt-in sesudah kegagalan vault
+
+Kandidat **0.3.38-alpha.1/code41** membuat endUnresumedSharing tetap mencoba clearAllowances setelah operasi pembuatan/disable vault melempar Exception. Helper produksi baru runCheckedWithCleanup mempertahankan exception operasi sebagai objek yang sama; RuntimeException cleanup berikut menjadi suppressed bila bukan objek primary. Hasil cleanup false hanya mencapai guard existing setelah operasi dan cleanup kembali normal. Token proses tetap null sebelum helper dan aktivasi baru tetap tertahan saat false/throw. [Laporan](development/2026-12-23.md). Ini upaya cleanup, bukan rollback, semua allowance hilang, durability atau matching server-off proof.
+
+Backlog23Des: actual vault constructor/disable checked-RTE/cleanup false-throw/cold-sameprocess reopt-in/prefs lama/held cleanup, status-after-choice/TTL/repost; publicvoid handledfalse/UI-sync/history-clear abort dan ownership/queuedSTART/account-allowance writers/notifdedup/finaleffects tetap perlu bukti. Signer asli+QAduaHP dan label regional independen tetap gate.
+
+Distribusi build juga dipin ke Gradle8.14.9/checksum resmi untuk pembaruan keamanan; validator dan check-evidence memerlukan log versi exact/fresh/hash-bound. Bootstrap JAR/scripts existing tetap. Full pertama263PASS dengan satu lintwarning versi dipertahankan sebagai riwayat, bukan gate source sesudah upgrade; full final dicatat pada laporan.
+
 ## 22 Desember 2026 — upaya feedback kegagalan pengaktifan privat
 
 Kandidat **0.3.37-alpha.1/code40** memperkuat catch pengaktifan privat dari UI dengan dua recovery callback existing: setLocalEnabled(false), lalu info dengan copy tetap konservatif. RuntimeException cleanup tidak lagi melewatkan upaya feedback. Original activation exception tetap ditangani seperti baseline; primary agregator adalah recovery RuntimeException pertama, bukan original activation failure. Try dapat gagal sesudah start berhasil, sehingga bukan proof rollback/off. [Laporan](development/2026-12-22.md).

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.38-alpha.1 — 23 Desember 2026
+
+- Privat: reopt-in tetap mencoba pencabutan koreksi lokal sesudah Exception operasi vault. Kegagalan awal dipertahankan; known cleanup false tetap menahan token/aktivasi baru. Helper produksi memiliki tes checked/runtime/Boolean/selfguard. [Laporan23Des](docs/development/2026-12-23.md) mencatat bukti dan batasnya.
+
+- Build: distribusi Gradle8.14.9/checksum resmi menggantikan8.11.1; gate build/evidence memvalidasi satu versi exact dengan log fresh/hash-bound dan tes penolakan evidence lama/rusak. Bootstrap wrapper existing tetap; bukan klaim semua dependency aman.
+
 ## 0.3.37-alpha.1 — 22 Desember 2026
 
 - Privat: catch pengaktifan tetap mencoba feedback konservatif sesudah cleanup RuntimeException, melalui dua recovery callback existing. Original activation failure tetap handled; bukan rollback/off atau visible-dialog proof. [Laporan22Des](docs/development/2026-12-22.md) mencatat gate aktual dan batasnya.

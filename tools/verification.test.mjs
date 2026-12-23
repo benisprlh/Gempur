@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, utimesSync
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
-import { REQUIRED_STAGES, DISTRIBUTION_REPORTS, MAX_EVIDENCE_AGE_MS, sourceFingerprint, parseTap, parseJUnit, parseLint, parseDistribution, requireFresh, artifact, assess, checkEvidence, sanitizeLog, sha256, zipEntryNames, zipEntryBytes, ML_ASSET_ROOT, ML_ASSET_FILES, verifyMlArtifacts, verifyMlPackaging, parseMlModel } from './verification-core.mjs';
+import { REQUIRED_STAGES, DISTRIBUTION_REPORTS, MAX_EVIDENCE_AGE_MS, PINNED_GRADLE_VERSION, validateGradleVersion, sourceFingerprint, parseTap, parseJUnit, parseLint, parseDistribution, requireFresh, artifact, assess, checkEvidence, sanitizeLog, sha256, zipEntryNames, zipEntryBytes, ML_ASSET_ROOT, ML_ASSET_FILES, verifyMlArtifacts, verifyMlPackaging, parseMlModel } from './verification-core.mjs';
 
 const tap='# tests 2\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n';
 const junit='<testsuite tests="2" failures="0" errors="0" skipped="0"><testcase name="one"/><testcase name="two"/></testsuite>';
@@ -70,6 +70,9 @@ function fixture(t){
   ]){put(root,path,raw);const bytes=Buffer.from(raw);evidence.reports.push({path,bytes:bytes.length,sha256:sha256(bytes)});}
   const logPath='out/verify/fixture/logs/node-tests.log';put(root,logPath,tap);
   Object.assign(evidence.commands.find(c=>c.id==='node-tests'),{logPath,logBytes:Buffer.byteLength(tap),logSha256:sha256(Buffer.from(tap))});
+  const gradleLogPath='out/verify/fixture/logs/gradle-version.log',gradleLog=`\nGradle ${PINNED_GRADLE_VERSION}\n`;
+  put(root,gradleLogPath,gradleLog);
+  Object.assign(evidence.commands.find(c=>c.id==='gradle-version'),{logPath:gradleLogPath,logBytes:Buffer.byteLength(gradleLog),logSha256:sha256(Buffer.from(gradleLog))});
   for(const [path,kind,names]of [
     ['android/app/build/outputs/apk/debug/app-debug.apk','debug-apk',['AndroidManifest.xml']],
     ['android/app/build/outputs/apk/privateDebug/app-privateDebug.apk','private-debug-apk',['AndroidManifest.xml']],
@@ -174,6 +177,30 @@ test('evidence accepts a fresh matching full proof and rejects changed source or
   const {root,evidence,now}=fixture(t);assert.deepEqual(checkEvidence(root,evidence,now).failures,[]);
   assert.equal(checkEvidence(root,evidence,now+MAX_EVIDENCE_AGE_MS+1).valid,false);
   put(root,'server/main.mjs','export const version=2;');assert.match(checkEvidence(root,evidence,now).failures.join(' '),/source/);
+});
+test('Gradle version validation accepts only the exact pinned release',()=>{
+  assert.doesNotThrow(()=>validateGradleVersion(`\nGradle ${PINNED_GRADLE_VERSION}\n`));
+  assert.doesNotThrow(()=>validateGradleVersion(`Gradle ${PINNED_GRADLE_VERSION}\r\n`));
+  for(const text of ['', 'Gradle 8.11.1\n', 'Gradle 8.14.8\n', 'Gradle 9.0.0\n',
+    `Gradle ${PINNED_GRADLE_VERSION}-rc-1\n`, `Gradle ${PINNED_GRADLE_VERSION}\nGradle 8.11.1\n`,
+    `Gradle ${PINNED_GRADLE_VERSION}\nGradle ${PINNED_GRADLE_VERSION}\n`])assert.throws(()=>validateGradleVersion(text),/Pinned Gradle/);
+});
+test('evidence requires a fresh hash-bound log proving the pinned Gradle version',t=>{
+  const {root,evidence,now}=fixture(t),command=evidence.commands.find(c=>c.id==='gradle-version');
+  const path=join(root,command.logPath),original=readFileSync(path);
+  assert.equal(checkEvidence(root,evidence,now).valid,true);
+  writeFileSync(path,'Gradle 8.11.1\n');
+  assert.equal(checkEvidence(root,evidence,now).valid,false);
+  const rebound=structuredClone(evidence),oldLog=readFileSync(path);
+  Object.assign(rebound.commands.find(c=>c.id==='gradle-version'),{logBytes:oldLog.length,logSha256:sha256(oldLog)});
+  assert.equal(checkEvidence(root,rebound,now).valid,false);
+  writeFileSync(path,original);
+  const ambiguous=structuredClone(evidence);ambiguous.commands.push({...command});
+  assert.equal(checkEvidence(root,ambiguous,now).valid,false);
+  const outside=structuredClone(evidence);outside.commands.find(c=>c.id==='gradle-version').logPath='elsewhere.log';
+  put(root,'elsewhere.log',original);assert.equal(checkEvidence(root,outside,now).valid,false);
+  utimesSync(path,new Date(0),new Date(0));assert.equal(checkEvidence(root,evidence,now).valid,false);
+  rmSync(path);assert.equal(checkEvidence(root,evidence,now).valid,false);
 });
 test('evidence rejects stale or changed artifacts and duplicate output records',t=>{
   const {root,evidence,now}=fixture(t),path=join(root,evidence.artifacts[0].path),original=readFileSync(path);

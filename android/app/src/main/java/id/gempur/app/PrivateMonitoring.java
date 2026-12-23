@@ -133,8 +133,11 @@ public final class PrivateMonitoring {
     }
     // Process death may skip Service.onDestroy. A local-only opt-in must not revive its durable grant.
     static void endUnresumedSharing(Context context) throws Exception {
-        new PrivateMonitorStore(context).disable(); // Must persist successfully before publishing local consent.
-        if (!clearAllowances(context)) throw new IllegalStateException("Pencabutan koreksi lokal belum dapat dikonfirmasi.");
+        if (!PrivateStopAttempts.runCheckedWithCleanup(
+                () -> new PrivateMonitorStore(context).disable(),
+                () -> clearAllowances(context))) {
+            throw new IllegalStateException("Pencabutan koreksi lokal belum dapat dikonfirmasi.");
+        }
     }
     private static boolean saveLocalOff(Context context, boolean stopCompanion) {
         synchronized (LOCAL_CONSENT_LOCK) {
