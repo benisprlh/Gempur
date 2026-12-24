@@ -541,13 +541,15 @@ public final class MainActivity extends Activity {
     }
     private void disableAutomaticSharing(boolean localToo){
         String pairing=store.get("pairingId");try{pairing=PrivateMonitoring.sharing(this).optString("pairingId",pairing);}catch(Exception unreadable){/* Stop remains available when the private vault cannot be read. */}
+        final String pendingPairing=pairing;
         PrivateStopAttempts.runAll(
-                () -> PrivateMonitoring.disableSharing(this),
-                () -> AppRiskRepository.clearTemporaryAllowances(this),
-                () -> RuleRepository.clearTemporaryAllowances(this),
-                () -> { if(localToo)PrivateMonitoring.setLocalEnabled(this,false); },
-                () -> { if(localToo)PrivateMonitoring.stop(this); });
-        try{if(!pairing.isEmpty())store.put("pendingAutomationOffPairing",pairing);}catch(Exception e){info("Perlu sinkronisasi","Pengiriman lokal berhenti; catat pasangan server yang perlu dinonaktifkan.");}
+                () -> PrivateStopAttempts.runAll(
+                        () -> PrivateMonitoring.disableSharing(this),
+                        () -> AppRiskRepository.clearTemporaryAllowances(this),
+                        () -> RuleRepository.clearTemporaryAllowances(this),
+                        () -> { if(localToo)PrivateMonitoring.setLocalEnabled(this,false); },
+                        () -> { if(localToo)PrivateMonitoring.stop(this); }),
+                () -> {try{if(!pendingPairing.isEmpty())store.put("pendingAutomationOffPairing",pendingPairing);}catch(Exception e){info("Perlu sinkronisasi","Penghentian lokal diminta; catat pasangan server yang masih perlu dinonaktifkan.");}});
         privateRemoteDetections=new JSONArray();render();if(!pairing.isEmpty())syncAutomationOff();
     }
     private void syncAutomationOff(){

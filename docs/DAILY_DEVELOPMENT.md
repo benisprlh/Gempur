@@ -1,5 +1,11 @@
 # Pengembangan dan riset harian
 
+## 24 Desember 2026 — hasil penghentian lokal tidak mengabaikan sharing false
+
+Kandidat **0.3.39-alpha.1/code42** memperbaiki cabang setLocalEnabled(false) agar memakai hasil Boolean disableSharingWithResult existing, bukan public void lalu true. False local-off atau sharing/allowance menimbulkan fixed IllegalStateException sesudah kedua attempt normal; false tidak short-circuit. Dua caller produksi tetap mencoba langkah berikut melalui group existing: full stop pada shared shutdown, info pada recovery aktivasi. History-clear tetap abort saat shutdown throw. Ini bukan rollback, semua allowance hilang atau matching server-off proof. [Laporan](development/2026-12-24.md).
+
+Outer UI group kini tetap mencoba penyimpanan fallback pending pasangan setelah inner lima fase throw; render/sync tetap normal-only dan history-clear tetap abort. Marker attempt bukan matching vault/server-off proof; copy kegagalan fixed “Penghentian lokal diminta”.
+
 ## 23 Desember 2026 — cleanup reopt-in sesudah kegagalan vault
 
 Kandidat **0.3.38-alpha.1/code41** membuat endUnresumedSharing tetap mencoba clearAllowances setelah operasi pembuatan/disable vault melempar Exception. Helper produksi baru runCheckedWithCleanup mempertahankan exception operasi sebagai objek yang sama; RuntimeException cleanup berikut menjadi suppressed bila bukan objek primary. Hasil cleanup false hanya mencapai guard existing setelah operasi dan cleanup kembali normal. Token proses tetap null sebelum helper dan aktivasi baru tetap tertahan saat false/throw. [Laporan](development/2026-12-23.md). Ini upaya cleanup, bukan rollback, semua allowance hilang, durability atau matching server-off proof.

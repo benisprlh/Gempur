@@ -112,9 +112,9 @@ public final class PrivateMonitoring {
     public static void setLocalEnabled(Context context, boolean enabled) {
         requirePrivate();
         if (!enabled) {
-            boolean flagsSaved = PrivateStopAttempts.runWithCleanup(() -> saveLocalOff(context, false),
-                    () -> { disableSharing(context); return true; });
-            if (!flagsSaved) throw new IllegalStateException("Pilihan deteksi belum tersimpan.");
+            boolean resultsConfirmed = PrivateStopAttempts.runWithCleanup(() -> saveLocalOff(context, false),
+                    () -> disableSharingWithResult(context));
+            if (!resultsConfirmed) throw new IllegalStateException("Penyimpanan pilihan deteksi, penghentian berbagi atau pencabutan koreksi lokal belum dapat dikonfirmasi.");
             return;
         }
         synchronized (LOCAL_CONSENT_LOCK) {
