@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.39-alpha.1 — 24 Desember 2026
+
+- Privat: setLocalEnabled(false) mempertahankan handled sharing/allowance false dan menampilkan failure melalui guard dengan copy tetap yang mencakup hasil penghentian. Urutan local-off→sharing/caller groups tetap; bukan rollback atau server-off proof. [Laporan24Des](docs/development/2026-12-24.md).
+
+- UI privat: fallback penanda pasangan pending tetap dicoba sesudah lima fase shutdown melempar; render/sync tetap dilewatkan pada exception dan history-clear tetap abort. Upaya penyimpanan bukan proof server-off.
+
 ## 0.3.38-alpha.1 — 23 Desember 2026
 
 - Privat: reopt-in tetap mencoba pencabutan koreksi lokal sesudah Exception operasi vault. Kegagalan awal dipertahankan; known cleanup false tetap menahan token/aktivasi baru. Helper produksi memiliki tes checked/runtime/Boolean/selfguard. [Laporan23Des](docs/development/2026-12-23.md) mencatat bukti dan batasnya.

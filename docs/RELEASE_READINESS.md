@@ -1,5 +1,20 @@
 # Release Readiness
 
+## 24 Desember 2026 — hasil penghentian lokal tidak mengabaikan sharing false
+
+Kandidat **0.3.39-alpha.1/code42** memperbaiki cabang setLocalEnabled(false) agar memakai hasil Boolean disableSharingWithResult existing, bukan public void lalu true. False local-off atau sharing/allowance menimbulkan fixed IllegalStateException sesudah kedua attempt normal; false tidak short-circuit. Dua caller produksi tetap mencoba langkah berikut melalui group existing: full stop pada shared shutdown, info pada recovery aktivasi. History-clear tetap abort saat shutdown throw. Ini bukan rollback, semua allowance hilang atau matching server-off proof. [Laporan](development/2026-12-24.md).
+
+| Acceptance P-FR-48 | Bukti | Batas |
+| --- | --- | --- |
+| Cabang local-off tidak mengubah handled sharing false menjadi cleanup true | Existing runWithCleanup Boolean regressions + source callsite review | Bukan actual prefs/vault/repository fault injection |
+| Local-off→sharing tetap dicoba, false guard sesudah normal attempts | Review helper/copy dan dua production callers | Caller full stop/info tetap attempt, bukan OS/dialog success |
+| History-clear tidak lanjut setelah shutdown exception | Shared five-phase caller review | Render/sync normal-only; fallback pending-pair diupayakan bila snapshot nonempty; public disableSharing void lain tetap ignoredfalse |
+| Fallback pending pasangan tetap diupayakan setelah inner shutdown RTE | Existing nested runAll regressions + source outer2callback review | actual store.put hanya snapshot nonempty; writeException tetap handled, bukan matching durable proof |
+
+Fresh final full `a72328` **PASS265** (108Node25engine66ordinary66private), lint0/0/signatures/isolation/V1integrity69parityPASS;7command PASS/163forcedtasks. Actual --check-evidence valid:true/mergeEligible:true, sourcebefore/after/current `48710a90909101742a69aebdfe376a978e69de4376af0ab974cf4e7f707d68fa` cocok,129source/29freshreports/4artifacts/7logs. [Evidence](evidence/2026-12-24-local-off-outcome-build.json). Firstfull e4f822 PASS265 sebelum koordinasi marker dipertahankan sebagai riwayat, bukan gate source final atau fullFAIL. Review independen source/tests/docs/evidence/package PASS (rehash129source/29reports/4artifacts/7logs/16sections/7commands/aaptkeduaAPK+3BuildConfigcode42), paket0.3.39-alpha.1 SUCCESS tersimpan/receipt-hash-ZIP-raw-tigabinary cocok; hasil23Des bukan gate source baru. Instrumentation compile-only; pilot menunggu signer asli+QAduaHP dan gate ilmiah tetap terpisah.
+
+Outer UI group kini tetap mencoba penyimpanan fallback pending pasangan setelah inner lima fase throw; render/sync tetap normal-only dan history-clear tetap abort. Marker attempt bukan matching vault/server-off proof; copy kegagalan fixed “Penghentian lokal diminta”.
+
 ## 23 Desember 2026 — cleanup reopt-in sesudah kegagalan vault
 
 Kandidat **0.3.38-alpha.1/code41** membuat endUnresumedSharing tetap mencoba clearAllowances setelah operasi pembuatan/disable vault melempar Exception. Helper produksi baru runCheckedWithCleanup mempertahankan exception operasi sebagai objek yang sama; RuntimeException cleanup berikut menjadi suppressed bila bukan objek primary. Hasil cleanup false hanya mencapai guard existing setelah operasi dan cleanup kembali normal. Token proses tetap null sebelum helper dan aktivasi baru tetap tertahan saat false/throw. [Laporan](development/2026-12-23.md). Ini upaya cleanup, bukan rollback, semua allowance hilang, durability atau matching server-off proof.
