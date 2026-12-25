@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 25 Desember 2026 — pencabutan koreksi aplikasi tetap dicoba saat stop melempar
+
+Kandidat **0.3.40-alpha.1/code43** memperkuat hanya MainActivity.stopPrivateLocally: existing runAll mencoba dua callback berurutan PrivateMonitoring.stop lalu AppRiskRepository.clearTemporaryAllowances. RuntimeException stop tidak lagi melewatkan attempt app-clear; tiga array cache UI tetap direset hanya setelah group kembali normal. Keempat caller tetap abort tail pada RuntimeException; pendingRevocation/DELETE/clearRemote yang sesudah helper masih dapat dilewatkan. Public void stop normal masih dapat mengandung handledfalse. Ini bukan semua allowance hilang, layanan OS selesai atau matching server-off proof. [Laporan](development/2026-12-25.md), [riset primer](development/2026-12-25-research.md).
+
 ## 24 Desember 2026 — hasil penghentian lokal tidak mengabaikan sharing false
 
 Kandidat **0.3.39-alpha.1/code42** memperbaiki cabang setLocalEnabled(false) agar memakai hasil Boolean disableSharingWithResult existing, bukan public void lalu true. False local-off atau sharing/allowance menimbulkan fixed IllegalStateException sesudah kedua attempt normal; false tidak short-circuit. Dua caller produksi tetap mencoba langkah berikut melalui group existing: full stop pada shared shutdown, info pada recovery aktivasi. History-clear tetap abort saat shutdown throw. Ini bukan rollback, semua allowance hilang atau matching server-off proof. [Laporan](development/2026-12-24.md).

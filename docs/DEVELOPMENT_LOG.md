@@ -1,5 +1,9 @@
 # Development Log
 
+## 25 Desember 2026 — pencabutan koreksi aplikasi tetap dicoba saat stop melempar
+
+Kandidat **0.3.40-alpha.1/code43** memperkuat hanya MainActivity.stopPrivateLocally: existing runAll mencoba dua callback berurutan PrivateMonitoring.stop lalu AppRiskRepository.clearTemporaryAllowances. RuntimeException stop tidak lagi melewatkan attempt app-clear; tiga array cache UI tetap direset hanya setelah group kembali normal. Keempat caller tetap abort tail pada RuntimeException; pendingRevocation/DELETE/clearRemote yang sesudah helper masih dapat dilewatkan. Public void stop normal masih dapat mengandung handledfalse. Ini bukan semua allowance hilang, layanan OS selesai atau matching server-off proof. [Laporan](development/2026-12-25.md), [riset primer](development/2026-12-25-research.md).
+
 ## 24 Desember 2026 — hasil penghentian lokal tidak mengabaikan sharing false
 
 Kandidat **0.3.39-alpha.1/code42** memperbaiki cabang setLocalEnabled(false) agar memakai hasil Boolean disableSharingWithResult existing, bukan public void lalu true. False local-off atau sharing/allowance menimbulkan fixed IllegalStateException sesudah kedua attempt normal; false tidak short-circuit. Dua caller produksi tetap mencoba langkah berikut melalui group existing: full stop pada shared shutdown, info pada recovery aktivasi. History-clear tetap abort saat shutdown throw. Ini bukan rollback, semua allowance hilang atau matching server-off proof. [Laporan](development/2026-12-24.md).
@@ -301,3 +305,7 @@ Run penuh `20261109T033847522Z-6382b1` PASS: 44 tes Node, 8 engine, 3 client And
 Tidak ada uji emulator/HP atau signing produksi pada run ini. Semua gate perangkat dan Play tetap berlaku. Pengembangan harian memakai jalur mandiri; pemulihan billing bukan dependency build.
 
 Backlog24Des: actual local-off true/false/RTE × handled sharing/allowance true/false/RTE, first/suppressed identity, startup recovery feedback dan shared five-phase callback5 stop, history-clear abort/tail sync skipped; status-after-choice/ownership/queuedSTART/account-allowance writers/notifdedup/finaleffects tetap perlu QA. Signer asli+QAduaHP, DNS/baterai/aksesibilitas dan label regional independen tetap gate.
+
+## Backlog terikat bukti — 25 Desember 2026
+
+Prioritas berikut: actual stop/app-clear failures+empat caller abort/pending-revocation recovery tanpa menghapus proof; publicvoid handledfalse/status priority/UI-sync; account allowance writers/held cleanup reoptin/repost TTL/manualstop-restart ownership/queuedSTART/notif dedup/final-effect fence. Siapkan lab dua HP heldHTTP/POST/ACK/proof/coldprocess/AtomicFile faults/permissions/slowI/O/DoH-DoT/directIP/TCPDNS/IPv6/secondVPN/ANR/battery/TalkBack. Regional accuracy menunggu authorized bytes/rights/sourcechain dan independent positive-negative labels+new holdouts; jangan aktifkan480 kandidat. Java/Gradle9 deprecation tetap perlu inventory warning-mode-all terpisah, bukan diasumsikan semua advisory relevan.

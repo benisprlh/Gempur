@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.40-alpha.1 — 25 Desember 2026
+
+- Privat: stopPrivateLocally tetap mencoba pencabutan koreksi sementara aplikasi setelah RuntimeException stop. Primary/suppressed existing dipertahankan; cache UI dan tail revoke/logout/delete tetap normal-only. Bukan konfirmasi seluruh cleanup atau server-off. [Laporan25Des](docs/development/2026-12-25.md).
+
 ## 0.3.39-alpha.1 — 24 Desember 2026
 
 - Privat: setLocalEnabled(false) mempertahankan handled sharing/allowance false dan menampilkan failure melalui guard dengan copy tetap yang mencakup hasil penghentian. Urutan local-off→sharing/caller groups tetap; bukan rollback atau server-off proof. [Laporan24Des](docs/development/2026-12-24.md).

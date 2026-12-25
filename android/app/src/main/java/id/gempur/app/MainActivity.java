@@ -405,7 +405,9 @@ public final class MainActivity extends Activity {
     }
     private void stopPrivateLocally(){
         if(!BuildConfig.PRIVATE_BUILD)return;
-        PrivateMonitoring.stop(this);AppRiskRepository.clearTemporaryAllowances(this);
+        PrivateStopAttempts.runAll(
+                () -> PrivateMonitoring.stop(this),
+                () -> AppRiskRepository.clearTemporaryAllowances(this));
         privateRemoteDetections=new JSONArray();privateExceptions=new JSONArray();privateSupports=new JSONArray();
     }
     private JSONObject pendingPrivateOff(){try{return PrivateMonitoring.pendingServerOff(this);}catch(Exception unreadable){return new JSONObject();}}

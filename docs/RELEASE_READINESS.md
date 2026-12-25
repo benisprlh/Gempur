@@ -1,5 +1,20 @@
 # Release Readiness
 
+## 25 Desember 2026 — pencabutan koreksi aplikasi tetap dicoba saat stop melempar
+
+Kandidat **0.3.40-alpha.1/code43** memperkuat hanya MainActivity.stopPrivateLocally: existing runAll mencoba dua callback berurutan PrivateMonitoring.stop lalu AppRiskRepository.clearTemporaryAllowances. RuntimeException stop tidak lagi melewatkan attempt app-clear; tiga array cache UI tetap direset hanya setelah group kembali normal. Keempat caller tetap abort tail pada RuntimeException; pendingRevocation/DELETE/clearRemote yang sesudah helper masih dapat dilewatkan. Public void stop normal masih dapat mengandung handledfalse. Ini bukan semua allowance hilang, layanan OS selesai atau matching server-off proof. [Laporan](development/2026-12-25.md), [riset primer](development/2026-12-25-research.md).
+
+| Acceptance P-FR-49 | Bukti kandidat25Des | Batas |
+| --- | --- | --- |
+| Stop RuntimeException tidak melewatkan app-clear attempt | Source/callsite independent review; existing production nested two-callback regressions pada full fresh | Bukan actual PrivateMonitoring/AppRisk/prefs/vault fault injection |
+| First identity/later suppressed/selfguard/order tetap | Existing helper regressions kedua varian; source review | Suppression dapat disabled; bukan allThrowable/allfailurelist |
+| Cache UI dan empat caller tails tetap normal-only | Review arrays setelah group; errorcard/revoke/delete/disconnect caller inventory | PendingRevocation/DELETE/clearRemote masih dapat skipped; handledfalse public void tetap |
+| Build ordinary/private terisolasi dan evidence terikat source | Fresh2c6fb8 PASS265; actualcheck valid:true/mergeEligible:true | Hasil24Des bukan gate baru; instrumentation compile-only |
+
+Fresh full `2c6fb8` **PASS265** (108Node25engine66ordinary66private), lint0/0/signatures/isolation/V1integrity69parityPASS;7commands exit0/163forcedtasks. Actual --check-evidence valid:true/mergeEligible:true, sourcebefore/after/current `6aea16ef347d53dd3e2327bbaae69d7a302c67b16c6a2b2898d046e992271ccd` cocok,129source/29freshreports/4artifacts/7logs. [Evidence](evidence/2026-12-25-local-ui-attempts-build.json). Review independen source/tests/docs/raw/evidence PASS (rehash129source/29reports/4artifacts/7logs/16sections/7commands); package ZIP/receipt-hash dan final staged14file review PASS; worktree/index/sourcebinding/aaptkeduaAPK+3BuildConfigcode43 cocok. Tidak ada klaim HP/emulator atau gate ilmiah selesai. JavaAPI/Gradle9 deprecation notes tetap backlog; hasil24Des bukan gate source ini.
+
+Paket0.3.40-alpha.1 SUCCESS tersimpan646824bytes/SHA256 `6aaa62918a00ddba2f97b724ec71b9e19b7faf0ef3d10ba139ad65de47ea3791`, version0; ZIP6entries/CRC/5checksums/embeddedraw/tigabinary byteexact/receipt-xattrs-hash cocok independen dan root. Original signer aktual dan QAduaHP masih gate; debug signer bukan upgrade proof.
+
 ## 24 Desember 2026 — hasil penghentian lokal tidak mengabaikan sharing false
 
 Kandidat **0.3.39-alpha.1/code42** memperbaiki cabang setLocalEnabled(false) agar memakai hasil Boolean disableSharingWithResult existing, bukan public void lalu true. False local-off atau sharing/allowance menimbulkan fixed IllegalStateException sesudah kedua attempt normal; false tidak short-circuit. Dua caller produksi tetap mencoba langkah berikut melalui group existing: full stop pada shared shutdown, info pada recovery aktivasi. History-clear tetap abort saat shutdown throw. Ini bukan rollback, semua allowance hilang atau matching server-off proof. [Laporan](development/2026-12-24.md).
