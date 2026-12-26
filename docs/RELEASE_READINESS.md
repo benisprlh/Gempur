@@ -1,5 +1,19 @@
 # Release Readiness
 
+## 26 Desember 2026 — feedback stop pada error card privat
+
+Kandidat **0.3.41-alpha.1/code44** memperbaiki hanya listener tombol “Hentikan layanan privat” pada error card tab Deteksi. RuntimeException sinkron dari stopPrivateLocally ditangani dengan fixed conservative info “Penghentian belum terkonfirmasi” lalu return; normal info berada di luar try dan memakai “Penghentian lokal diminta”, tanpa menjanjikan pengiriman berhenti atau data tetap tersimpan. Shared helper/caller lain/proof/history tidak berubah. Info sendiri dapat no-op/throw; ini bukan allcrash/display/OS/server-off proof. [Laporan](development/2026-12-26.md), [riset](development/2026-12-26-research.md).
+
+
+| Acceptance P-FR-50 | Bukti kandidat26Des | Batas |
+| --- | --- | --- |
+| Targeted catch hanya stopPrivateLocally | Source/callsite review sebelum full | Bukan actual Activity/stop fault injection |
+| Failure info fixedcopy lalu return; normal info di luar try | Review exception boundary/copy/no raw message | Dialog dapat no-op/throw; bukan visible-message proof |
+| Shared helper dan tiga caller lain unchanged | Source/caller/tail review | PendingRevocation/DELETE/clearRemote tetap dapat abort |
+| Isolasi ordinary/private dan evidence fresh | Fresh311c5c PASS265+actualcheckvalid:true/mergeEligible:true | Hasil25Des historis; instrumentation compile-only |
+
+Fresh full `311c5c` PASS265/lint0/0, sourcebefore/after/current `89d738c7dab28cb5d8f0a9dceba151267b000a8a5c33f708b3671909b0b06315`/129files;29freshreports/4artifacts/7logs/7commandexit0/163forcedtasks. [Evidence](evidence/2026-12-26-stop-feedback-build.json) actualcheck valid:true/mergeEligible:true. Review independen source/tests/docs/raw/summary/package PASS (rehash129source/29reports/4artifacts/7logs/16sections/7commands; actualaapt2APK+3BC44/MLbinding), finalstaged14file review independen PASS; semua worktree/index bytes cocok dan129source index hash sesuai raw/current. Paket0.3.41-alpha.1 SUCCESS tersimpan646937bytes/SHA256 `5a900953938577c188f9666c3dbfc769a2d8588df715e1fc2e0d0fbe514803e6`, ZIP6CRC5sumsraw3bins/receipt-xattrs-hashPASS. Tidak menganggap source review sebagai Androidfault/displayproof.
+
 ## 25 Desember 2026 — pencabutan koreksi aplikasi tetap dicoba saat stop melempar
 
 Kandidat **0.3.40-alpha.1/code43** memperkuat hanya MainActivity.stopPrivateLocally: existing runAll mencoba dua callback berurutan PrivateMonitoring.stop lalu AppRiskRepository.clearTemporaryAllowances. RuntimeException stop tidak lagi melewatkan attempt app-clear; tiga array cache UI tetap direset hanya setelah group kembali normal. Keempat caller tetap abort tail pada RuntimeException; pendingRevocation/DELETE/clearRemote yang sesudah helper masih dapat dilewatkan. Public void stop normal masih dapat mengandung handledfalse. Ini bukan semua allowance hilang, layanan OS selesai atau matching server-off proof. [Laporan](development/2026-12-25.md), [riset primer](development/2026-12-25-research.md).

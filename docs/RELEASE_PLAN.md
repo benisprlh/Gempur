@@ -148,3 +148,7 @@ Kandidat8Desember0.3.23/code26 mengikat recheck watch sebelum dispatch ke snapsh
 ## Penyesuaian 25 Desember 2026
 
 Kandidat 0.3.40-alpha.1/code43 menutup satu jalur skip app-clear sesudah stop RuntimeException. Gate software memakai fresh full source terkini dan review independen; hasil24Des historis bukan gate kandidat ini. Jadwal tetap bersyarat: lab dua HP setelah actual APK/signature upgrade preflight, dua perangkat dan backend/operator siap; pilot 14 hari baru setelah lab lulus. Target publik lama tidak diaktifkan kembali karena gate perangkat, signer asli, endpoint HTTPS operator, privacy policy domain/contact, akun developer/upload signing dan closed-testing sesuai akun belum dibuktikan. AAB unsigned, listing/privacy/Data Safety/deklarasi VPN/FGS dan naskah demo tetap persiapan, bukan submission/approval. Tidak deploy/mengundang tester/menghubungi pihak lain.
+
+## Penyesuaian 26 Desember 2026
+
+Kandidat0.3.41-alpha.1/code44 memperkuat feedback error card privat. Fresh full source26Des+review independen tetap gate software; hasil25Des historis. Pilot14hari hanya sesudah signer asli+QAduaHP termasuk errorcard/dialog/storagefault/lifecycle; belum ada tanggal mulai kalender. Target Play/produksi tetap bersyarat akundeveloper/uploadsigning/URLprivacy-deletion+kontakpublik/HTTPSoperator/tester sesuaiakun+perangkat dan keputusan Google. AABunsigned/listing/DataSafety/VPN-FGS scripts adalah persiapan, bukan video/submission/approval/deploy.
