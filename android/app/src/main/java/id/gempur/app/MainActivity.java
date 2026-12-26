@@ -82,7 +82,12 @@ public final class MainActivity extends Activity {
         ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);page=new LinearLayout(this);page.setOrientation(LinearLayout.VERTICAL);page.setPadding(dp(20),dp(22),dp(20),dp(20));
         scroll.addView(page);outer.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         if(tab==0)home();else if(tab==1)notes();else if(tab==2)companion();else if(tab==4&&BuildConfig.PRIVATE_BUILD){
-            try{privateAutomation();}catch(Exception unavailable){LinearLayout error=card();label(error,"Data deteksi privat belum dapat dibaca",21,INK,true);label(error,"Data tidak direset atau dihapus otomatis. Hentikan layanan privat dan periksa penyimpanan/kunci perangkat. Filter DNS dasar tetap terpisah.",14,MUTED,false);button(error,"Hentikan layanan privat",()->{stopPrivateLocally();info("Pengiriman lokal dihentikan","Izin server tetap perlu dicabut atau disinkronkan. Data lokal yang tidak dapat dibaca tetap disimpan.");},false);}
+            try{privateAutomation();}catch(Exception unavailable){LinearLayout error=card();label(error,"Data deteksi privat belum dapat dibaca",21,INK,true);label(error,"Data tidak direset atau dihapus otomatis. Hentikan layanan privat dan periksa penyimpanan/kunci perangkat. Filter DNS dasar tetap terpisah.",14,MUTED,false);button(error,"Hentikan layanan privat",()->{
+                try{stopPrivateLocally();}catch(RuntimeException failure){
+                    info("Penghentian belum terkonfirmasi","Penghentian privat belum dapat dikonfirmasi. Periksa penyimpanan dan izin perangkat, lalu tinjau sinkronisasi pencabutan izin server.");return;
+                }
+                info("Penghentian lokal diminta","Periksa penyimpanan HP. Izin server tetap perlu dicabut atau disinkronkan.");
+            },false);}
         }else settings();
         LinearLayout nav=new LinearLayout(this);nav.setPadding(dp(10),dp(8),dp(10),dp(8));nav.setBackgroundColor(Color.WHITE);
         String[] tabs=BuildConfig.PRIVATE_BUILD?new String[]{"Beranda","Catatan","Pendamping","Aturan","Deteksi"}:new String[]{"Beranda","Catatan","Pendamping","Aturan"};

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.41-alpha.1 — 26 Desember 2026
+
+- Privat: tombol stop di error card menampilkan feedback tetap saat stop melempar RuntimeException; normal copy kini penghentian diminta, bukan klaim pengiriman/durability terkonfirmasi. Shared cleanup/history-clear abort tetap. [Laporan26Des](docs/development/2026-12-26.md).
+
+
 ## 0.3.40-alpha.1 — 25 Desember 2026
 
 - Privat: stopPrivateLocally tetap mencoba pencabutan koreksi sementara aplikasi setelah RuntimeException stop. Primary/suppressed existing dipertahankan; cache UI dan tail revoke/logout/delete tetap normal-only. Bukan konfirmasi seluruh cleanup atau server-off. [Laporan25Des](docs/development/2026-12-25.md).

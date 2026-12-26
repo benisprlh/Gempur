@@ -1,5 +1,10 @@
 # Development Log
 
+## 26 Desember 2026 — feedback stop pada error card privat
+
+Kandidat **0.3.41-alpha.1/code44** memperbaiki hanya listener tombol “Hentikan layanan privat” pada error card tab Deteksi. RuntimeException sinkron dari stopPrivateLocally ditangani dengan fixed conservative info “Penghentian belum terkonfirmasi” lalu return; normal info berada di luar try dan memakai “Penghentian lokal diminta”, tanpa menjanjikan pengiriman berhenti atau data tetap tersimpan. Shared helper/caller lain/proof/history tidak berubah. Info sendiri dapat no-op/throw; ini bukan allcrash/display/OS/server-off proof. [Laporan](development/2026-12-26.md), [riset](development/2026-12-26-research.md).
+
+
 ## 25 Desember 2026 — pencabutan koreksi aplikasi tetap dicoba saat stop melempar
 
 Kandidat **0.3.40-alpha.1/code43** memperkuat hanya MainActivity.stopPrivateLocally: existing runAll mencoba dua callback berurutan PrivateMonitoring.stop lalu AppRiskRepository.clearTemporaryAllowances. RuntimeException stop tidak lagi melewatkan attempt app-clear; tiga array cache UI tetap direset hanya setelah group kembali normal. Keempat caller tetap abort tail pada RuntimeException; pendingRevocation/DELETE/clearRemote yang sesudah helper masih dapat dilewatkan. Public void stop normal masih dapat mengandung handledfalse. Ini bukan semua allowance hilang, layanan OS selesai atau matching server-off proof. [Laporan](development/2026-12-25.md), [riset primer](development/2026-12-25-research.md).
@@ -309,3 +314,5 @@ Backlog24Des: actual local-off true/false/RTE × handled sharing/allowance true/
 ## Backlog terikat bukti — 25 Desember 2026
 
 Prioritas berikut: actual stop/app-clear failures+empat caller abort/pending-revocation recovery tanpa menghapus proof; publicvoid handledfalse/status priority/UI-sync; account allowance writers/held cleanup reoptin/repost TTL/manualstop-restart ownership/queuedSTART/notif dedup/final-effect fence. Siapkan lab dua HP heldHTTP/POST/ACK/proof/coldprocess/AtomicFile faults/permissions/slowI/O/DoH-DoT/directIP/TCPDNS/IPv6/secondVPN/ANR/battery/TalkBack. Regional accuracy menunggu authorized bytes/rights/sourcechain dan independent positive-negative labels+new holdouts; jangan aktifkan480 kandidat. Java/Gradle9 deprecation tetap perlu inventory warning-mode-all terpisah, bukan diasumsikan semua advisory relevan.
+
+Backlog26Des: actualerrorcard stop/fixedinfo failure+normal-info outsidecatch/lifecycle/rotationBack/TalkBackfontbesar; publicvoidhandledfalse/UI-sync/statuspriority; ownershipmanualstoprestart/queuedSTART/accountallowancewriters/heldcleanup-reoptin/repostTTL/notifdedup/finaleffects. Regional authorizedrightsbytes/independentpositive-negative labels+newholdoutsbeforefit tetap gate; Java/Gradle9deprecations perlu inventory terpisah.
