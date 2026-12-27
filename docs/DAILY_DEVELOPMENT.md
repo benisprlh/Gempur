@@ -1,5 +1,10 @@
 # Pengembangan dan riset harian
 
+## 27 Desember 2026 — pesan kegagalan cleanup tanpa detail exception
+
+Kandidat **0.3.42-alpha.1/code45** mengganti hanya dua pesan catch existing MainActivity: initial preparation deleteRemoteAccount dan hapus riwayat deteksi lokal kini memakai fixed conservative copy tanpa e.getMessage(). Catch scope/type, urutan stop/pending/account/DELETE dan shutdown/clear/render tetap. Initial failure masih return sebelum DELETE; shutdown throw tetap abort history-clear. History failure dapat terjadi sesudah clear/render sehingga tidak menjanjikan rollback/dataunchanged. Info dapat no-op/throw, bukan semua error/rawdetails seluruh app tersanitasi atau proof storage/OS/server-off. [Laporan](development/2026-12-27.md), [riset](development/2026-12-27-research.md).
+
+
 ## 26 Desember 2026 — feedback stop pada error card privat
 
 Kandidat **0.3.41-alpha.1/code44** memperbaiki hanya listener tombol “Hentikan layanan privat” pada error card tab Deteksi. RuntimeException sinkron dari stopPrivateLocally ditangani dengan fixed conservative info “Penghentian belum terkonfirmasi” lalu return; normal info berada di luar try dan memakai “Penghentian lokal diminta”, tanpa menjanjikan pengiriman berhenti atau data tetap tersimpan. Shared helper/caller lain/proof/history tidak berubah. Info sendiri dapat no-op/throw; ini bukan allcrash/display/OS/server-off proof. [Laporan](development/2026-12-26.md), [riset](development/2026-12-26-research.md).
