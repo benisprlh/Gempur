@@ -152,3 +152,7 @@ Kandidat 0.3.40-alpha.1/code43 menutup satu jalur skip app-clear sesudah stop Ru
 ## Penyesuaian 26 Desember 2026
 
 Kandidat0.3.41-alpha.1/code44 memperkuat feedback error card privat. Fresh full source26Des+review independen tetap gate software; hasil25Des historis. Pilot14hari hanya sesudah signer asli+QAduaHP termasuk errorcard/dialog/storagefault/lifecycle; belum ada tanggal mulai kalender. Target Play/produksi tetap bersyarat akundeveloper/uploadsigning/URLprivacy-deletion+kontakpublik/HTTPSoperator/tester sesuaiakun+perangkat dan keputusan Google. AABunsigned/listing/DataSafety/VPN-FGS scripts adalah persiapan, bukan video/submission/approval/deploy.
+
+## Penyesuaian 27 Desember 2026
+
+Kandidat0.3.42/code45 membatasi raw exception pada dua feedback cleanup, bukan penyelesaian lifecycle/revokasi universal. Pilot14hari belum dimulai; hanya setelah signer asli+upgradepreflight+QAduaHP. Gate endpoint HTTPSoperator/URLprivacy-deletion+kontakpublik/accountdeveloper/uploadsigning/tester sesuaiakun/keputusan Google belum dibuktikan, sehingga target publik lama tetap tidak aktif. AABunsigned/listing/DataSafety/VPN-FGS scripts/signingworkflow tetap persiapan, bukan video/submission/approval/deploy.

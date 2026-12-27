@@ -1,5 +1,21 @@
 # Release Readiness
 
+## 27 Desember 2026 — pesan kegagalan cleanup tanpa detail exception
+
+Kandidat **0.3.42-alpha.1/code45** mengganti hanya dua pesan catch existing MainActivity: initial preparation deleteRemoteAccount dan hapus riwayat deteksi lokal kini memakai fixed conservative copy tanpa e.getMessage(). Catch scope/type, urutan stop/pending/account/DELETE dan shutdown/clear/render tetap. Initial failure masih return sebelum DELETE; shutdown throw tetap abort history-clear. History failure dapat terjadi sesudah clear/render sehingga tidak menjanjikan rollback/dataunchanged. Info dapat no-op/throw, bukan semua error/rawdetails seluruh app tersanitasi atau proof storage/OS/server-off. [Laporan](development/2026-12-27.md), [riset](development/2026-12-27-research.md).
+
+
+| Acceptance P-FR-51 | Bukti kandidat27Des | Batas |
+| --- | --- | --- |
+| Dua pesan catch tidak memantulkan raw exception | Source/callsite/fixedcopy review | Bukan global UI/log sanitization atau bukti data pernah bocor |
+| Initial account failure tetap abort DELETE | Scope/order/info→return unchanged | Stop/state dapat berubah sebelum failure; info dapat no-op/throw |
+| History shutdown throw tetap menahan clear | Scope shutdown→clear→render unchanged | Clear/render failure dapat sesudah data berubah; bukan rollback |
+| Source/build ordinary-private terikat evidence | Fresh4797e8 PASS265; actualcheck valid:true/mergeEligible:true | Instrumentation compile-only; hasil26Des bukan gate |
+
+Fresh full `4797e8` PASS265/lint0/0/7commands/163executedtasks, signatures/isolation/V1integrity69parityPASS; raw/source beforeafter/current `f977be8b216eaaa81a32f5adef925a14448dbbda0b3629613b6c49c7cdb969e5`,129source/29reports/4artifacts/7logs. [Evidence](evidence/2026-12-27-cleanup-build.json). Actual --check-evidence valid:true/mergeEligible:true. Indep source/tests/docs/raw reviewPASS; root actualcheck/allhash/summary/packagePASS. Summary16sections/7commands/package/receipt independent reviewPASS; finalstaged14file independent reviewPASS; allworktree/index bytes cocok dan129sourceindex sesuai raw. Instrumentation compile-only/ADBempty, noHP/emulator/scientific/Play proof.
+
+Paket0.3.42 SUCCESS647080bytes/SHA256 `e57e553b3da4a970919ea7d2d590c1ecc840cff0b75e2a72c49ee1d79a8a2c06`, Libraryversion0, ZIP6CRC5sums/raw3binary/receipt-xattrs-hash root+reviewerPASS. Originalsigneractualinstall+QAduaHP tetapgate; debugbuildbukanupgradeproof.
+
 ## 26 Desember 2026 — feedback stop pada error card privat
 
 Kandidat **0.3.41-alpha.1/code44** memperbaiki hanya listener tombol “Hentikan layanan privat” pada error card tab Deteksi. RuntimeException sinkron dari stopPrivateLocally ditangani dengan fixed conservative info “Penghentian belum terkonfirmasi” lalu return; normal info berada di luar try dan memakai “Penghentian lokal diminta”, tanpa menjanjikan pengiriman berhenti atau data tetap tersimpan. Shared helper/caller lain/proof/history tidak berubah. Info sendiri dapat no-op/throw; ini bukan allcrash/display/OS/server-off proof. [Laporan](development/2026-12-26.md), [riset](development/2026-12-26-research.md).

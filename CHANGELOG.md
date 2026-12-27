@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.42-alpha.1 — 27 Desember 2026
+
+- Dua dialog kegagalan cleanup/account preparation memakai pesan tetap konservatif, tanpa raw exception message; abort penghapusan tetap. [Laporan27Des](docs/development/2026-12-27.md).
+
 ## 0.3.41-alpha.1 — 26 Desember 2026
 
 - Privat: tombol stop di error card menampilkan feedback tetap saat stop melempar RuntimeException; normal copy kini penghentian diminta, bukan klaim pengiriman/durability terkonfirmasi. Shared cleanup/history-clear abort tetap. [Laporan26Des](docs/development/2026-12-26.md).

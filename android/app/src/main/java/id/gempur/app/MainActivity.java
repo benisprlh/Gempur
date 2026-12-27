@@ -339,7 +339,7 @@ public final class MainActivity extends Activity {
             pending = pendingPrivateOff();
             account = store.remoteContext();
         } catch (Exception e) {
-            info("Akun belum terbaca",e.getMessage());
+            info("Persiapan penghapusan belum terkonfirmasi","Persiapan penghapusan akun belum dapat dikonfirmasi. Periksa penyimpanan HP dan sinkronisasi pencabutan izin server sebelum mencoba kembali.");
             return;
         }
         remote(() -> api.requestPinned("DELETE", "/api/me", null, account), response -> {
@@ -476,7 +476,7 @@ public final class MainActivity extends Activity {
         label(sharing,PrivateMonitoring.isRunning()?"Layanan privat sedang berjalan dengan notifikasi terlihat.":"Layanan privat belum berjalan. Tidak ada janji pemantauan 24/7.",12,MUTED,false);
         JSONObject serviceStatus=PrivateMonitoring.status(this);if(!serviceStatus.optString("message").isEmpty())label(sharing,"Status terakhir: "+serviceStatus.optString("message"),13,MUTED,false);if(serviceStatus.optInt("overflowCount")>0)label(sharing,"Antrean pernah mencapai batas. Sebagian temuan tidak disimpan; ketiadaan laporan bukan bukti tidak ada kejadian.",13,ORANGE,false);
         button(sharing,"Muat temuan yang diterima server",this::loadPrivateInbox,false);
-        button(sharing,"Hapus riwayat deteksi lokal",()->confirm("Hapus riwayat deteksi lokal?","Layanan privat akan dihentikan dan riwayat deteksi HP ini dihapus. Catatan check-in tetap ada. Izin server dicabut terpisah; penanda penghentian yang belum tersinkron dipertahankan.",()->{try{disableAutomaticSharing(true);PrivateMonitoring.clear(this);render();}catch(Exception e){info("Belum dapat dihapus",e.getMessage());}}),false);
+        button(sharing,"Hapus riwayat deteksi lokal",()->confirm("Hapus riwayat deteksi lokal?","Layanan privat akan dihentikan dan riwayat deteksi HP ini dihapus. Catatan check-in tetap ada. Izin server dicabut terpisah; penanda penghentian yang belum tersinkron dipertahankan.",()->{try{disableAutomaticSharing(true);PrivateMonitoring.clear(this);render();}catch(Exception e){info("Penghapusan belum terkonfirmasi","Hasil penghapusan riwayat lokal belum dapat dikonfirmasi. Periksa penyimpanan HP dan sinkronisasi pencabutan izin server sebelum mencoba kembali.");}}),false);
         renderPrivateDetections(false);
         LinearLayout inbox=card();label(inbox,"Temuan lokal terbaru",20,INK,true);
         try{JSONArray events=PrivateMonitoring.events(this);if(events.length()==0)label(inbox,"Belum ada temuan lokal. Domain diagnostik tidak dikirim sebagai temuan judi.",13,MUTED,false);

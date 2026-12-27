@@ -1,5 +1,10 @@
 # Development Log
 
+## 27 Desember 2026 — pesan kegagalan cleanup tanpa detail exception
+
+Kandidat **0.3.42-alpha.1/code45** mengganti hanya dua pesan catch existing MainActivity: initial preparation deleteRemoteAccount dan hapus riwayat deteksi lokal kini memakai fixed conservative copy tanpa e.getMessage(). Catch scope/type, urutan stop/pending/account/DELETE dan shutdown/clear/render tetap. Initial failure masih return sebelum DELETE; shutdown throw tetap abort history-clear. History failure dapat terjadi sesudah clear/render sehingga tidak menjanjikan rollback/dataunchanged. Info dapat no-op/throw, bukan semua error/rawdetails seluruh app tersanitasi atau proof storage/OS/server-off. [Laporan](development/2026-12-27.md), [riset](development/2026-12-27-research.md).
+
+
 ## 26 Desember 2026 — feedback stop pada error card privat
 
 Kandidat **0.3.41-alpha.1/code44** memperbaiki hanya listener tombol “Hentikan layanan privat” pada error card tab Deteksi. RuntimeException sinkron dari stopPrivateLocally ditangani dengan fixed conservative info “Penghentian belum terkonfirmasi” lalu return; normal info berada di luar try dan memakai “Penghentian lokal diminta”, tanpa menjanjikan pengiriman berhenti atau data tetap tersimpan. Shared helper/caller lain/proof/history tidak berubah. Info sendiri dapat no-op/throw; ini bukan allcrash/display/OS/server-off proof. [Laporan](development/2026-12-26.md), [riset](development/2026-12-26-research.md).
@@ -316,3 +321,5 @@ Backlog24Des: actual local-off true/false/RTE × handled sharing/allowance true/
 Prioritas berikut: actual stop/app-clear failures+empat caller abort/pending-revocation recovery tanpa menghapus proof; publicvoid handledfalse/status priority/UI-sync; account allowance writers/held cleanup reoptin/repost TTL/manualstop-restart ownership/queuedSTART/notif dedup/final-effect fence. Siapkan lab dua HP heldHTTP/POST/ACK/proof/coldprocess/AtomicFile faults/permissions/slowI/O/DoH-DoT/directIP/TCPDNS/IPv6/secondVPN/ANR/battery/TalkBack. Regional accuracy menunggu authorized bytes/rights/sourcechain dan independent positive-negative labels+new holdouts; jangan aktifkan480 kandidat. Java/Gradle9 deprecation tetap perlu inventory warning-mode-all terpisah, bukan diasumsikan semua advisory relevan.
 
 Backlog26Des: actualerrorcard stop/fixedinfo failure+normal-info outsidecatch/lifecycle/rotationBack/TalkBackfontbesar; publicvoidhandledfalse/UI-sync/statuspriority; ownershipmanualstoprestart/queuedSTART/accountallowancewriters/heldcleanup-reoptin/repostTTL/notifdedup/finaleffects. Regional authorizedrightsbytes/independentpositive-negative labels+newholdoutsbeforefit tetap gate; Java/Gradle9deprecations perlu inventory terpisah.
+
+Backlog27Des: actual dua dialog sentinel/no-op/throw/lifecycle dan abort cleanup/account flow, rawmessage UI callbacks lain+async; publicvoidhandledfalse/UI-sync/statuspriority, pendingRevocation-DELETE-clearRemote tails/heldcleanup-reoptin/accountwriters/TTL/repost/ownership/queuedSTART/notifdedup/finaleffects. Regional rightsbytes/independentpositive-negative labels+newholdouts sebelumfit dan QAduaHP/DNS/battery/accessibility tetap gate.
