@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 28 Desember 2026 — feedback pencabutan dan penghapusan tanpa raw exception
+
+Kandidat **0.3.43-alpha.1/code46** mengganti copy pada tiga existing catch info MainActivity: persiapan syncRevocation, response/postprocessing syncRevocation, serta response/postprocessing deleteRemoteAccount. Copy tetap konservatif tanpa e.getMessage/rawexception; catchscope/type/order/return/pinned DELETE/ACK/accountbinding/pendingmarker tetap. Response catch dapat terjadi SESUDAH server revoked/deleted=true, ACK atau sebagian local writes/render/success-info, sehingga hasil keseluruhan belum terkonfirmasi bukan bukti server tidak berubah/rollback/proof dihapus. Cakupan ordinary+private; tidak mengaktifkan monitoring biasa. Generic remote/work error path dan dialog rawmessage lain tetap backlog. [Laporan](development/2026-12-28.md), [riset primer](development/2026-12-28-research.md).
+
 ## 27 Desember 2026 — pesan kegagalan cleanup tanpa detail exception
 
 Kandidat **0.3.42-alpha.1/code45** mengganti hanya dua pesan catch existing MainActivity: initial preparation deleteRemoteAccount dan hapus riwayat deteksi lokal kini memakai fixed conservative copy tanpa e.getMessage(). Catch scope/type, urutan stop/pending/account/DELETE dan shutdown/clear/render tetap. Initial failure masih return sebelum DELETE; shutdown throw tetap abort history-clear. History failure dapat terjadi sesudah clear/render sehingga tidak menjanjikan rollback/dataunchanged. Info dapat no-op/throw, bukan semua error/rawdetails seluruh app tersanitasi atau proof storage/OS/server-off. [Laporan](development/2026-12-27.md), [riset](development/2026-12-27-research.md).

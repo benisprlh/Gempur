@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.43-alpha.1 — 28 Desember 2026
+
+- Tiga dialog kegagalan persiapan/hasil pencabutan dan hasil penghapusan akun memakai copy tetap tanpa detail exception. Alur/proof/return tetap; bukan global sanitization, rollback atau server-off proof. [Laporan28Des](docs/development/2026-12-28.md).
+
 ## 0.3.42-alpha.1 — 27 Desember 2026
 
 - Dua dialog kegagalan cleanup/account preparation memakai pesan tetap konservatif, tanpa raw exception message; abort penghapusan tetap. [Laporan27Des](docs/development/2026-12-27.md).

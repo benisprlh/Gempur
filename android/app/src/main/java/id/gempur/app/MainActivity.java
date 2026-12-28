@@ -280,7 +280,7 @@ public final class MainActivity extends Activity {
     private void syncRevocation(){
         String id=store.get("pendingRevocation");if(id.isEmpty())return;
         JSONObject pending=pendingPrivateOff();
-        final JSONObject account;try{account=store.remoteContext();}catch(Exception e){info("Akun belum terbaca",e.getMessage());return;}
+        final JSONObject account;try{account=store.remoteContext();}catch(Exception e){info("Persiapan pencabutan belum terkonfirmasi","Persiapan sinkronisasi pencabutan belum dapat dikonfirmasi. Periksa penyimpanan HP dan akun server sebelum mencoba kembali.");return;}
         remote(() -> api.requestPinned("DELETE", "/api/pairings/" + id, null, account), response -> {
             try {
                 if (!Boolean.TRUE.equals(response.opt("revoked"))) throw new Exception("Server belum mengonfirmasi pencabutan pasangan.");
@@ -296,7 +296,7 @@ public final class MainActivity extends Activity {
                 render();
                 info("Akses dicabut","Server telah menerima pencabutan. Informasi yang sudah dilihat atau disalin penerima tidak dapat ditarik kembali.");
             } catch (Exception e) {
-                info("Penyimpanan gagal",e.getMessage());
+                info("Sinkronisasi pencabutan belum terkonfirmasi","Hasil sinkronisasi pencabutan dan penyimpanan lokal belum dapat dikonfirmasi. Periksa penyimpanan HP dan status pencabutan izin server.");
             }
         });
     }
@@ -364,7 +364,7 @@ public final class MainActivity extends Activity {
                 RuleRepository.clearTemporaryAllowances(this);
                 render();
             } catch (Exception e) {
-                info("Gagal",e.getMessage());
+                info("Hasil penghapusan akun belum terkonfirmasi","Hasil penghapusan akun dan penyimpanan lokal belum dapat dikonfirmasi. Periksa penyimpanan HP dan status akun server sebelum mencoba kembali.");
             }
         });
     }
