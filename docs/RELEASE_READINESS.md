@@ -1,5 +1,20 @@
 # Release Readiness
 
+## 28 Desember 2026 — feedback pencabutan dan penghapusan tanpa raw exception
+
+Kandidat **0.3.43-alpha.1/code46** mengganti copy pada tiga existing catch info MainActivity: persiapan syncRevocation, response/postprocessing syncRevocation, serta response/postprocessing deleteRemoteAccount. Copy tetap konservatif tanpa e.getMessage/rawexception; catchscope/type/order/return/pinned DELETE/ACK/accountbinding/pendingmarker tetap. Response catch dapat terjadi SESUDAH server revoked/deleted=true, ACK atau sebagian local writes/render/success-info, sehingga hasil keseluruhan belum terkonfirmasi bukan bukti server tidak berubah/rollback/proof dihapus. Cakupan ordinary+private; tidak mengaktifkan monitoring biasa. Generic remote/work error path dan dialog rawmessage lain tetap backlog. [Laporan](development/2026-12-28.md), [riset primer](development/2026-12-28-research.md).
+
+| Acceptance P-FR-52 | Bukti kandidat28Des | Batas |
+| --- | --- | --- |
+| Tiga catch tanpa rawexception | Source/callsite/copy review independen | Bukan actual UI sentinel/leakproof/globalsanitization |
+| Try/order/initialreturn/pinnedDELETE/ACKbinding tetap | Review actual3catch scopes/sharedordinary-private callbacks | Responsecatch dapat sesudah servertrue/ACK/partialwrites/render/info; bukan rollback |
+| Info lifecycle dan failure scope jujur | Existing info finishing/destroyed guard dan source review | No-op/throw/async/genericworkpath tidak dijamin |
+| Build ordinary/private/evidence source match | Freshc4ac4b PASS265 actualcheck valid:true/mergeEligible:true | Hasil27Des bukan gate; instrumentasicompileonly |
+
+Freshfull `c4ac4b` PASS265(108Node25engine66ordinary66private), lint0/0/7commands/163executedtasks/signatures/isolation/V1integrity69parityPASS. Sourcebefore/after/current `986df5e063617751e7b825cb7851cc814fa2fc5c0c7bf41134c87907f1955c28`,129sourcefiles/29reports/4artifacts/7logs. Actual --check-evidence valid:true/mergeEligible:true, [evidence](evidence/2026-12-28-privacy-build.json); independent source/tests/docs/raw/summary/package/receipt reviewPASS (129source29reports4artifacts7logs16sections7commands/aapt2BC3); finalstaged14file independent reviewPASS; worktree/index sesuai129sourcehashraw. Tidak ada actualUI/HP/ilmiah/Playproof. JavaAPI/Gradle9 deprecations tetap backlog.
+
+Gempur_0.3.43-alpha.1_Paket_Uji.zip **SUCCESS tersimpan sekali**,647328bytes/SHA256 `95e0e4761669cedf9835b481cc854f46a4252c19afc18e86fdc50af1aef57437`, LibraryID `libfile_fde3_f-7836753604348191ac5a9af017dabf1d_8162528d2fa88191b5cbb7e1fb757a2a`, version0. ZIP6entries/CRC/5sums/embeddedraw/3binarybyteexact/receipt-xattrs-hash root+reviewerPASS. Debugsigneractualinstall belumdiverifikasi; preserveAPK/data/instalasi/signerasli/versionCodenaik/offlinepreflight tanpauninstall/reset/keychat. Paket5–27DesSUCCESS historis;3/4DespersistentUNCERTAIN tetapuncertain tidakdiretry/dianggaptersimpanolehpaketbaru. Binary/rawlogs tidakmasukrepo public.
+
 ## 27 Desember 2026 — pesan kegagalan cleanup tanpa detail exception
 
 Kandidat **0.3.42-alpha.1/code45** mengganti hanya dua pesan catch existing MainActivity: initial preparation deleteRemoteAccount dan hapus riwayat deteksi lokal kini memakai fixed conservative copy tanpa e.getMessage(). Catch scope/type, urutan stop/pending/account/DELETE dan shutdown/clear/render tetap. Initial failure masih return sebelum DELETE; shutdown throw tetap abort history-clear. History failure dapat terjadi sesudah clear/render sehingga tidak menjanjikan rollback/dataunchanged. Info dapat no-op/throw, bukan semua error/rawdetails seluruh app tersanitasi atau proof storage/OS/server-off. [Laporan](development/2026-12-27.md), [riset](development/2026-12-27-research.md).

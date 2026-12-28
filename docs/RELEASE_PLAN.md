@@ -156,3 +156,7 @@ Kandidat0.3.41-alpha.1/code44 memperkuat feedback error card privat. Fresh full 
 ## Penyesuaian 27 Desember 2026
 
 Kandidat0.3.42/code45 membatasi raw exception pada dua feedback cleanup, bukan penyelesaian lifecycle/revokasi universal. Pilot14hari belum dimulai; hanya setelah signer asli+upgradepreflight+QAduaHP. Gate endpoint HTTPSoperator/URLprivacy-deletion+kontakpublik/accountdeveloper/uploadsigning/tester sesuaiakun/keputusan Google belum dibuktikan, sehingga target publik lama tetap tidak aktif. AABunsigned/listing/DataSafety/VPN-FGS scripts/signingworkflow tetap persiapan, bukan video/submission/approval/deploy.
+
+## Penyesuaian 28 Desember 2026
+
+Kandidat0.3.43/code46 memperbaiki tiga feedback error tanpa mengubah proof/network. Pilot14hari tetap hanya setelah signer asli+upgrade preflight+QAduaHP dan HTTPSoperator siap. Tidak ada tanggal mulai baru; target publik lama tidak aktif. AABunsigned/signing/listing/privacy/DataSafety/VPNFGS scripts tetap persiapan; developer account/uploadkey/domain privacy-deletion+kontak/tester sesuaiakun/keputusan Google masih gate. Tidak deploy/submit/invite/contact.
