@@ -1,5 +1,20 @@
 # Release Readiness
 
+## 29 Desember 2026 — feedback worker umum tanpa raw exception
+
+Kandidat **0.3.44-alpha.1/code47** mengganti hanya satu existing info pada cabang non-401 generic remote(work,done): title/body tetap “Hasil permintaan belum terkonfirmasi” dengan panduan koneksi, penyimpanan HP dan sinkronisasi server. e.getMessage/null fallback tidak dipantulkan pada callsite ini. Typed401, busy flags, worker/UI scheduling, catchscope, callback/proof/status/accountbinding tetap; work dapat sudah mengubah server/data sebelum throw, bukan not-sent/rollback/no-retry universal. Sharedordinary+private; bukan seluruh UI/log disanitasi atau displayproof. [Laporan](development/2026-12-29.md), [riset](development/2026-12-29-research.md).
+
+| Acceptance P-FR-53 | Bukti kandidat29Des | Batas |
+| --- | --- | --- |
+| Non401 worker info tanpa message echo | Source/callsite/copy review | Bukan actual sentinel/UI/globalprivacy proof |
+| Typed401/busy/catch/scheduling tetap | Review workertry dan UI callbacks | Queued done/execute rejection di luar catch; no retry/cancel baru |
+| Copy conservative hasil unconfirmed | Review work mayalreadychange server/local | Bukan not-sent/rollback/server-off proof |
+| Build ordinary/private/evidence source match | Freshfe84bd PASS265/actualcheck valid:true/mergeEligible:true | Hasil28Des bukan gate; instrumentasi compile-only |
+
+Freshfull `fe84bd` PASS265(108Node25engine66ordinary66private), lint0/0/7commands/163executedtasks/signatures/isolation/V1integrity69parityPASS. Sourcebefore/after/current `c11498b5d240dd99ad8cf9e004c92d533fd76a5f1634e3bfc44e312efadd9980`,129sourcefiles/29reports/4artifacts/7logs. Actual --check-evidence valid:true/mergeEligible:true, [evidence](evidence/2026-12-29-remote-feedback-build.json). Independent source/tests/docs/raw/summary/package/receipt reviewPASS (129source29reports4artifacts7logs16sections7commands/aapt2BC3); finalstaged14file independent reviewPASS; actualindex129sourcehash cocok raw; tidak ada actualUI/HP/ilmiah/Playproof. JavaAPI/Gradle9deprecations tetap backlog.
+
+Gempur_0.3.44-alpha.1_Paket_Uji.zip **SUCCESS tersimpan sekali**,647376bytes/SHA256 `da2db93169048378cdf6f67c3b0d684d7c9e0223b06f875af1bfe99c8bdd7ce2`, LibraryID `libfile_fde3_f-2a5545f83c788191b7ca984f75a2b75a_8162528d2fa88191b5cbb7e1fb757a2a`, version0. ZIP6entries/CRC/5sums/embeddedraw/3binarybyteexact/receipt-xattrs-version0-hash root+reviewerPASS. Debugsigneractualinstall belumdiverifikasi; preserveAPK/data/instalasi/signerasli/versionCodenaik/offlinepreflight tanpauninstall/reset/keychat. Paket5–28DesSUCCESS historis;3/4DespersistentUNCERTAIN tetapuncertain tidakdiretry/dianggaptersimpanolehpaketbaru. Binary/rawlogs tidakmasukrepo public.
+
 ## 28 Desember 2026 — feedback pencabutan dan penghapusan tanpa raw exception
 
 Kandidat **0.3.43-alpha.1/code46** mengganti copy pada tiga existing catch info MainActivity: persiapan syncRevocation, response/postprocessing syncRevocation, serta response/postprocessing deleteRemoteAccount. Copy tetap konservatif tanpa e.getMessage/rawexception; catchscope/type/order/return/pinned DELETE/ACK/accountbinding/pendingmarker tetap. Response catch dapat terjadi SESUDAH server revoked/deleted=true, ACK atau sebagian local writes/render/success-info, sehingga hasil keseluruhan belum terkonfirmasi bukan bukti server tidak berubah/rollback/proof dihapus. Cakupan ordinary+private; tidak mengaktifkan monitoring biasa. Generic remote/work error path dan dialog rawmessage lain tetap backlog. [Laporan](development/2026-12-28.md), [riset primer](development/2026-12-28-research.md).

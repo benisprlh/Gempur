@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.44-alpha.1 — 29 Desember 2026
+
+- Generic worker non-401: fixed conservative request-result feedback tanpa raw exception. Jalur401/scheduling/proof tetap; work dapat sudah mengubah state/server dan dialog bukan konfirmasi rollback/off. [Laporan29Des](docs/development/2026-12-29.md).
+
 ## 0.3.43-alpha.1 — 28 Desember 2026
 
 - Tiga dialog kegagalan persiapan/hasil pencabutan dan hasil penghapusan akun memakai copy tetap tanpa detail exception. Alur/proof/return tetap; bukan global sanitization, rollback atau server-off proof. [Laporan28Des](docs/development/2026-12-28.md).

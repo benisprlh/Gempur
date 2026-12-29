@@ -1,5 +1,9 @@
 # Development Log
 
+## 29 Desember 2026 — feedback worker umum tanpa raw exception
+
+Kandidat **0.3.44-alpha.1/code47** mengganti hanya satu existing info pada cabang non-401 generic remote(work,done): title/body tetap “Hasil permintaan belum terkonfirmasi” dengan panduan koneksi, penyimpanan HP dan sinkronisasi server. e.getMessage/null fallback tidak dipantulkan pada callsite ini. Typed401, busy flags, worker/UI scheduling, catchscope, callback/proof/status/accountbinding tetap; work dapat sudah mengubah server/data sebelum throw, bukan not-sent/rollback/no-retry universal. Sharedordinary+private; bukan seluruh UI/log disanitasi atau displayproof. [Laporan](development/2026-12-29.md), [riset](development/2026-12-29-research.md).
+
 ## 28 Desember 2026 — feedback pencabutan dan penghapusan tanpa raw exception
 
 Kandidat **0.3.43-alpha.1/code46** mengganti copy pada tiga existing catch info MainActivity: persiapan syncRevocation, response/postprocessing syncRevocation, serta response/postprocessing deleteRemoteAccount. Copy tetap konservatif tanpa e.getMessage/rawexception; catchscope/type/order/return/pinned DELETE/ACK/accountbinding/pendingmarker tetap. Response catch dapat terjadi SESUDAH server revoked/deleted=true, ACK atau sebagian local writes/render/success-info, sehingga hasil keseluruhan belum terkonfirmasi bukan bukti server tidak berubah/rollback/proof dihapus. Cakupan ordinary+private; tidak mengaktifkan monitoring biasa. Generic remote/work error path dan dialog rawmessage lain tetap backlog. [Laporan](development/2026-12-28.md), [riset primer](development/2026-12-28-research.md).
@@ -329,3 +333,5 @@ Backlog26Des: actualerrorcard stop/fixedinfo failure+normal-info outsidecatch/li
 Backlog27Des: actual dua dialog sentinel/no-op/throw/lifecycle dan abort cleanup/account flow, rawmessage UI callbacks lain+async; publicvoidhandledfalse/UI-sync/statuspriority, pendingRevocation-DELETE-clearRemote tails/heldcleanup-reoptin/accountwriters/TTL/repost/ownership/queuedSTART/notifdedup/finaleffects. Regional rightsbytes/independentpositive-negative labels+newholdouts sebelumfit dan QAduaHP/DNS/battery/accessibility tetap gate.
 
 Backlog28Des: actual3catch sentinel/lifecycle/partialpostprocessing; generic remote/work error path+otherrawdialogs, publicvoidhandledfalse/statuspriority/UI-sync/pendingRevocation tails/heldcleanup-reoptin/writers/TTL/repost/manualstoprestartownership/queuedSTART/notifdedup/finaleffects. Lab2HP heldHTTP/POST/ACK/proof/AtomicFilefaultcoldprocess/permissions/slowIO/DoHDoT/directIP/TCPDNS/IPv6/secondVPN/batterylockI/OANR/TalkBack/fontbesar pending. Regional rightsbytes/independentpositive-negative/newholdoutsbeforefit; V1frozen/labels0/NO-GO.
+
+Backlog29Des: actual genericremote non401 null/non-null/sentinel/work/scheduling failures, preserved401/queuedDone outsidecatch/execute rejection/dialoglifecycle; otherraw UI callbacks/field errors remain. Consent/queue/ownership/writers/TTL/repost/status/finaleffect races, deviceDNS/battery/ANR/accessibility, regional rightsbytes/independentlabels/newholdouts remain separate gates.
