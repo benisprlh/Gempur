@@ -757,7 +757,7 @@ public final class MainActivity extends Activity {
                 if(e instanceof CompanionClient.ApiException&&((CompanionClient.ApiException)e).status==401){
                     new AlertDialog.Builder(this).setTitle("Sesi server tidak berlaku").setMessage("Sesi mungkin kedaluwarsa atau tidak lagi valid. Kamu dapat melepas koneksi lokal lalu membuat akun perangkat baru. Ini bukan konfirmasi bahwa seluruh data server telah dihapus; hubungi pengelola bila diperlukan.")
                         .setNegativeButton("Tutup",null).setPositiveButton("Lepas koneksi lokal",(d,w)->{try{stopPrivateLocally();store.clearRemote();store.put("role","");store.put("pendingRevocation","");store.put("pendingPairingId","");store.put("exceptionId","");RuleRepository.clearTemporaryAllowances(this);render();}catch(Exception ignored){info("Belum tersimpan","Coba kembali.");}}).show();
-                }else info("Permintaan belum berhasil",e.getMessage()==null?"Periksa koneksi dan coba kembali. Tidak ada pengiriman ulang otomatis.":e.getMessage());
+                }else info("Hasil permintaan belum terkonfirmasi","Hasil permintaan belum dapat dikonfirmasi. Periksa koneksi, penyimpanan HP, dan status sinkronisasi server.");
             });}});
     }
 }
