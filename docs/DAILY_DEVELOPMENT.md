@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 30 Desember 2026 — pemulihan busy pada penolakan worker
+
+Kandidat **0.3.45-alpha.1/code48** menangani hanya RejectedExecutionException sinkron dari invokasi worker.execute pada remote(work,done): busy dikembalikan false sebelum satu upaya info dengan copy tetap “Penjadwalan permintaan belum terkonfirmasi”. Inner worker try/catch, typed401 dan UI callbacks tetap. Toast masih sebelum try; tidak ada retry, executor pengganti, pembatalan task atau perubahan proof/account/history. Berlaku ordinary+private tanpa monitoring baru pada ordinary. [Laporan](development/2026-12-30.md), [riset](development/2026-12-30-research.md).
+
 ## 29 Desember 2026 — feedback worker umum tanpa raw exception
 
 Kandidat **0.3.44-alpha.1/code47** mengganti hanya satu existing info pada cabang non-401 generic remote(work,done): title/body tetap “Hasil permintaan belum terkonfirmasi” dengan panduan koneksi, penyimpanan HP dan sinkronisasi server. e.getMessage/null fallback tidak dipantulkan pada callsite ini. Typed401, busy flags, worker/UI scheduling, catchscope, callback/proof/status/accountbinding tetap; work dapat sudah mengubah server/data sebelum throw, bukan not-sent/rollback/no-retry universal. Sharedordinary+private; bukan seluruh UI/log disanitasi atau displayproof. [Laporan](development/2026-12-29.md), [riset](development/2026-12-29-research.md).

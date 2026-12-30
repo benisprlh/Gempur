@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.45-alpha.1 — 30 Desember 2026
+
+- Remote request: penolakan sinkron worker mengembalikan busy sebelum feedback tetap tanpa raw exception. Inner401/proof tetap; task lama/inflight tidak dibatalkan dan reset bukan server-off proof. [Laporan30Des](docs/development/2026-12-30.md).
+
 ## 0.3.44-alpha.1 — 29 Desember 2026
 
 - Generic worker non-401: fixed conservative request-result feedback tanpa raw exception. Jalur401/scheduling/proof tetap; work dapat sudah mengubah state/server dan dialog bukan konfirmasi rollback/off. [Laporan29Des](docs/development/2026-12-29.md).

@@ -1,5 +1,20 @@
 # Release Readiness
 
+## 30 Desember 2026 — pemulihan busy pada penolakan worker
+
+Kandidat **0.3.45-alpha.1/code48** menangani hanya RejectedExecutionException sinkron dari invokasi worker.execute pada remote(work,done): busy dikembalikan false sebelum satu upaya info dengan copy tetap “Penjadwalan permintaan belum terkonfirmasi”. Inner worker try/catch, typed401 dan UI callbacks tetap. Toast masih sebelum try; tidak ada retry, executor pengganti, pembatalan task atau perubahan proof/account/history. Berlaku ordinary+private tanpa monitoring baru pada ordinary. [Laporan](development/2026-12-30.md), [riset](development/2026-12-30-research.md).
+
+| Acceptance P-FR-54 | Bukti kandidat30Des | Batas |
+| --- | --- | --- |
+| Targeted synchronous submission rejection | Source/callsite review outertry hanya execute | Bukan actual Activity/framework fault injection |
+| busy=false sebelum fixed conservative info | Review assignment/order/copy | Info no-op/throw; reset bukan worker hidup kembali/display proof |
+| Inner work/typed401/proof/order tetap | Diff/source review | Queued done, Toast failure dan self-test submission terpisah |
+| Ordinary/private/source-matched full gate | Fresha1c75d PASS265/actualcheck valid:true/mergeEligible:true | Hasil29Des bukan gate; instrumentasi compile-only |
+
+Freshfull `a1c75d` PASS265(108Node25engine66ordinary66private), lint0/0/7commands/163executedtasks/signatures/isolation/V1integrity69parityPASS. Sourcebefore/after/current `30616ebd6b02e2e1da975d1e6ca8ea972e932f5c380cee4b8dc0f761cfde16e2`,129sourcefiles/29reports/4artifacts/7logs. Actual --check-evidence valid:true/mergeEligible:true; independent source/tests/docs/raw auditPASS (aapt2APK+3BCcode48/MLbinding), [evidence](evidence/2026-12-30-input-feedback-build.json). Independent summary16sections/7commands equality+package6entries/CRC/5sums/embeddedraw3binarybyteexact reviewPASS; Libraryreceipt rootverified; finalstaged14file independent reviewPASS dan actualindex129sourcehash cocok raw. Hasil29Des bukan gate source baru. JavaAPI/Gradle9deprecations, QAduaHP/DNS/baterai/ANR/aksesibilitas, signer asli dan HTTPSoperator tetap terbuka. Pilot14hari belum dimulai; AABunsigned/listing/privacy/DataSafety/VPNFGS scripts/signingworkflow persiapan, bukan submission/approval/deploy.
+
+Gempur_0.3.45-alpha.1_Paket_Uji.zip **SUCCESS tersimpan sekali**,647579bytes/SHA256 `b1471a054dca15c3645f8a0614d60bab3844aeeb9b5c8107264e12c56247f051`, LibraryID `libfile_fde3_f-297c704a579881919270c790b651394b_8162528d2fa88191b5cbb7e1fb757a2a`, version0. ZIP6entries/CRC/5sums/embeddedraw/3binarybyteexact/receipt-xattrs-version0-hash root+reviewerPASS. Debugsigneractualinstall belumdiverifikasi; preserveAPK/data/instalasi/signerasli/versionCodenaik/offlinepreflight tanpauninstall/reset/keychat. Paket5–29DesSUCCESS historis;3/4DespersistentUNCERTAIN tetapuncertain tidakdiretry/dianggaptersimpanolehpaketbaru. Binary/rawlogs tidakmasukrepo public.
+
 ## 29 Desember 2026 — feedback worker umum tanpa raw exception
 
 Kandidat **0.3.44-alpha.1/code47** mengganti hanya satu existing info pada cabang non-401 generic remote(work,done): title/body tetap “Hasil permintaan belum terkonfirmasi” dengan panduan koneksi, penyimpanan HP dan sinkronisasi server. e.getMessage/null fallback tidak dipantulkan pada callsite ini. Typed401, busy flags, worker/UI scheduling, catchscope, callback/proof/status/accountbinding tetap; work dapat sudah mengubah server/data sebelum throw, bukan not-sent/rollback/no-retry universal. Sharedordinary+private; bukan seluruh UI/log disanitasi atau displayproof. [Laporan](development/2026-12-29.md), [riset](development/2026-12-29-research.md).

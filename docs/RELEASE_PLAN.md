@@ -164,3 +164,7 @@ Kandidat0.3.43/code46 memperbaiki tiga feedback error tanpa mengubah proof/netwo
 ## Penyesuaian 29 Desember 2026
 
 Kandidat0.3.44/code47 mempersempit pemantulan raw exception pada generic worker non-401, bukan menyelesaikan seluruh UI/revokasi/ownership. Pilot14hari belum dimulai dan hanya setelah original signer+upgradepreflight+QAduaHP serta HTTPSoperator siap. Target publik lama tidak aktif; developeraccount/uploadsigning/domainprivacy-deletion+kontak/tester sesuaiakun dan keputusan Google masih gate. AABunsigned/listing/privacy/DataSafety/VPNFGSscripts/signingworkflow tetap persiapan, bukan video/submission/approval/deploy.
+
+## Penyesuaian 30 Desember 2026
+
+Kandidat0.3.45/code48 mempersempit synchronous remote worker submission rejection dengan busy-reset+fixedinfo, bukan seluruh lifecycle/queue/revokasi selesai. Fresh full source30Des+review independen wajib; hasil29Des historis. Pilot14hari hanya setelah actualinstalledAPK+signerasli/upgradepreflight+QAduaHP dan HTTPSoperator siap; belum tanggalmulai baru. Target publik lama tetap tidak aktif, menunggu developeraccount/uploadsigning/domainprivacy-deletion+kontakpublik/tester sesuaiakun dan keputusan Google. AABunsigned/listing/privacy/DataSafety/VPNFGSscripts/signingworkflow tetap persiapan, bukan video/submission/approval/deploy.

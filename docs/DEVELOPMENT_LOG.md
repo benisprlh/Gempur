@@ -1,5 +1,9 @@
 # Development Log
 
+## 30 Desember 2026 — penolakan worker tidak meninggalkan busy
+
+Kandidat **0.3.45-alpha.1/code48** menangani hanya RejectedExecutionException sinkron dari invokasi worker.execute pada remote(work,done): busy dikembalikan false sebelum satu upaya info dengan copy tetap “Penjadwalan permintaan belum terkonfirmasi”. Inner worker try/catch, typed401 dan UI callbacks tetap. Toast masih sebelum try; tidak ada retry, executor pengganti, pembatalan task atau perubahan proof/account/history. Berlaku ordinary+private tanpa monitoring baru pada ordinary. [Laporan](development/2026-12-30.md), [riset](development/2026-12-30-research.md).
+
 ## 29 Desember 2026 — feedback worker umum tanpa raw exception
 
 Kandidat **0.3.44-alpha.1/code47** mengganti hanya satu existing info pada cabang non-401 generic remote(work,done): title/body tetap “Hasil permintaan belum terkonfirmasi” dengan panduan koneksi, penyimpanan HP dan sinkronisasi server. e.getMessage/null fallback tidak dipantulkan pada callsite ini. Typed401, busy flags, worker/UI scheduling, catchscope, callback/proof/status/accountbinding tetap; work dapat sudah mengubah server/data sebelum throw, bukan not-sent/rollback/no-retry universal. Sharedordinary+private; bukan seluruh UI/log disanitasi atau displayproof. [Laporan](development/2026-12-29.md), [riset](development/2026-12-29-research.md).
@@ -335,3 +339,5 @@ Backlog27Des: actual dua dialog sentinel/no-op/throw/lifecycle dan abort cleanup
 Backlog28Des: actual3catch sentinel/lifecycle/partialpostprocessing; generic remote/work error path+otherrawdialogs, publicvoidhandledfalse/statuspriority/UI-sync/pendingRevocation tails/heldcleanup-reoptin/writers/TTL/repost/manualstoprestartownership/queuedSTART/notifdedup/finaleffects. Lab2HP heldHTTP/POST/ACK/proof/AtomicFilefaultcoldprocess/permissions/slowIO/DoHDoT/directIP/TCPDNS/IPv6/secondVPN/batterylockI/OANR/TalkBack/fontbesar pending. Regional rightsbytes/independentpositive-negative/newholdoutsbeforefit; V1frozen/labels0/NO-GO.
 
 Backlog29Des: actual genericremote non401 null/non-null/sentinel/work/scheduling failures, preserved401/queuedDone outsidecatch/execute rejection/dialoglifecycle; otherraw UI callbacks/field errors remain. Consent/queue/ownership/writers/TTL/repost/status/finaleffect races, deviceDNS/battery/ANR/accessibility, regional rightsbytes/independentlabels/newholdouts remain separate gates.
+
+Backlog30Des: actualremote executor rejection/busyreset/fixedinfo no-op-throw/lifecycle serta accepted/queuedDone/Toastfailure/selftestsubmission lain; rawprompt-field errors/otherUIcallbacks, publicvoidhandledfalse/UI-sync/statuspriority/pendingRevocationtails/heldcleanup-reoptin/accountwriters/TTL/repost/ownership/queuedSTART/notifdedup/finaleffects. Regional authorizedrightsbytes/independentIndonesia positive-negativeuncertain labels/newholdoutsBEFOREfit; QAduaHP/DNS/battery/ANR/TalkBack/fontbesar dan originalsigner/HTTPSoperator tetap gate.
