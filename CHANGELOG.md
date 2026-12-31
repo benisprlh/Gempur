@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.46-alpha.1 — 31 Desember 2026
+
+- Tes proteksi aman: penolakan sinkron submission worker mengembalikan busy sebelum feedback tetap. Callback DNS accepted tetap; bukan DNS berhasil/worker pulih/seluruh task batal. [Laporan](docs/development/2026-12-31.md).
+
 ## 0.3.45-alpha.1 — 30 Desember 2026
 
 - Remote request: penolakan sinkron worker mengembalikan busy sebelum feedback tetap tanpa raw exception. Inner401/proof tetap; task lama/inflight tidak dibatalkan dan reset bukan server-off proof. [Laporan30Des](docs/development/2026-12-30.md).
