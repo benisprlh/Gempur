@@ -1,5 +1,21 @@
 # Release Readiness
 
+## 31 Desember 2026 — penolakan penjadwalan tes lokal
+
+Kandidat **0.3.46-alpha.1/code49** menangani hanya RejectedExecutionException sinkron pada existing worker.execute tombol “Jalankan tes proteksi aman” di home: busy=false sebelum satu upaya info tetap “Penjadwalan tes lokal belum terkonfirmasi”. Callback accepted selfTest→runOnUiThread→busy=false→normalinfo tetap byte-identik. Tidak menambah retry/worker replacement/cancel/await atau mengubah tes DNS, remote helper PR54, proof/account/history/model. Shared ordinary+private tanpa monitoring/permission baru pada ordinary.
+
+| Acceptance P-FR-55 | Bukti kandidat31Des | Batas |
+| --- | --- | --- |
+| Catch submission syncRejectedExecutionException | Source/diff review | Bukan actual Activity fault |
+| Busy=false sebelum fixedinfo | Review order/copy | Info no-op/throw/display tidak dijamin |
+| Acceptedcallback dan remote PR54 tetap | Exact source comparison | Acceptedwork/queuedUI failure terpisah |
+| Full source-matched gate | Fresha05c97 PASS265/actualcheck valid:true/mergeEligible:true | Hasil30Des historis; instrumentation compile-only |
+
+Freshfull a05c97 PASS265(108Node25engine66ordinary66private), lint0/0/7commands/163executedtasks/signatures/isolation/V1integrity69parityPASS; sourcebefore/after/current `1c2d4a1fee70ad5719413533a8bc2edf65851ede36816de73fe5705b7368a38b`,129source/29reports/4artifacts/7logs. Root actualcheck valid:true/mergeEligible:true; [evidence](evidence/2026-12-31-selftest-feedback-build.json). Independent raw/summary16sections/7commands equality+package6entries/CRC/5sums/embeddedraw/3binaryexact reviewPASS; Libraryreceipt rootverified; finalstaged14file independent reviewPASS; actualindex129sourcehash cocok raw. JavaAPI/Gradle9deprecations tetapbacklog. Signer asli/upgradepreflight/QAduaHP/HTTPSoperator serta DNS/battery/ANR/accessibility tetap gate. Pilot14hari belum dimulai; AABunsigned/listing/privacy/DataSafety/VPNFGSscripts adalah persiapan, bukan video/submission/approval/deploy.
+
+
+Gempur_0.3.46-alpha.1_Paket_Uji.zip **SUCCESS tersimpan sekali**,647782bytes/SHA256 `5ba8d119929f863de1c433bd234b8fde56fae3eb986b4eb01ca6ecaddf2340ac`, LibraryID `libfile_fde3_f-ab1643156e788191b34800f26656a871_8162528d2fa88191b5cbb7e1fb757a2a`,version0. ZIP6entries/CRC/5sums/embeddedraw/3binaryexact/receipt-xattrs-version0-hash rootverified, package independentreviewPASS. Debugsigneractualinstall belumdiverifikasi; preserveAPK/data/signerasli/versionCodenaik/offlinepreflight tanpauninstall/reset/keychat. Paket5–30DesSUCCESS historis;3/4DespersistentUNCERTAIN tetapuncertain tidakdiretry/dianggaptersimpanolehpaketbaru. Binary/rawlogs tidakmasukrepo public.
+
 ## 30 Desember 2026 — pemulihan busy pada penolakan worker
 
 Kandidat **0.3.45-alpha.1/code48** menangani hanya RejectedExecutionException sinkron dari invokasi worker.execute pada remote(work,done): busy dikembalikan false sebelum satu upaya info dengan copy tetap “Penjadwalan permintaan belum terkonfirmasi”. Inner worker try/catch, typed401 dan UI callbacks tetap. Toast masih sebelum try; tidak ada retry, executor pengganti, pembatalan task atau perubahan proof/account/history. Berlaku ordinary+private tanpa monitoring baru pada ordinary. [Laporan](development/2026-12-30.md), [riset](development/2026-12-30-research.md).

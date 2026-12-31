@@ -273,3 +273,7 @@ PENDING disposable emulator opt-in: sintetis null/non-null/sentinel Exception, c
 ## QA penolakan worker — 30 Desember 2026
 
 PENDING actual Activity pada disposable emulator opt-in: shutdown executor aktual lalu panggil remote dengan busy awal false; pastikan targeted rejection mengembalikan busy=false sebelum fixedinfo dan tidak memantulkan sentinel. Uji normal accepted task, busy awal true, typed401/non401, failure work dan scheduling, queued done throw, Toast failure sebelumtry, info no-op/throw/rotation/Back/TalkBack/fontbesar. Pastikan tidak ada retry/executor replacement dan task lama/inflight tidak diasumsikan batal. Self-test submission terpisah tetap backlog. JVM/helper regressions dan source/full build bukan actual Activity/executor-injection/framework/OS QA. Tidak reset/menjalankan fixture destructive pada HP peserta; actualAPK/signerasli/versionCode48/offlinepreflight tetap gate upgrade.
+
+## QA penolakan self-test worker — 31 Desember 2026
+
+PENDING actual Activity pada disposable emulator opt-in: actualexecutor shutdown→tap selftest dengan busyawalfalse, pastikan reset sebelum fixedinfo dan sentinel tidak dipantulkan; busyawaltrue tetapreturn, acceptedtrue/false dan acceptedquery/work/schedulingfailure/queuedinfo throw tetap diuji terpisah. Uji info no-op/throw/rotation/Back/TalkBack/fontbesar dan tasklama/inflight. Source/helper JVM/full build bukan Activity fault atau DNS/battery/ANR benchmark. Tidak reset/fixture destructive pada HP peserta; originalinstalledAPK+signerasli/versionCode49/offlinepreflight tetap gate upgrade.

@@ -116,7 +116,10 @@ public final class MainActivity extends Activity {
         button(next,"Catat kondisi saya",this::checkIn,false);
         button(next,"Jalankan tes proteksi aman",()->{
             if(busy)return;busy=true;
-            worker.execute(()->{boolean result=ProtectionService.selfTest();runOnUiThread(()->{busy=false;info(result?"Tes lokal berhasil":"Tes lokal belum berhasil",result?"Resolver lokal merespons domain uji sesuai aturan. Ini menguji jalur DNS sintetis, bukan seluruh browser, DoH, atau semua situs judi.":"Aktifkan proteksi, periksa Private DNS/VPN lain, lalu coba kembali. Tidak ada situs judi yang dibuka.");});});
+            try{worker.execute(()->{boolean result=ProtectionService.selfTest();runOnUiThread(()->{busy=false;info(result?"Tes lokal berhasil":"Tes lokal belum berhasil",result?"Resolver lokal merespons domain uji sesuai aturan. Ini menguji jalur DNS sintetis, bukan seluruh browser, DoH, atau semua situs judi.":"Aktifkan proteksi, periksa Private DNS/VPN lain, lalu coba kembali. Tidak ada situs judi yang dibuka.");});});}catch(java.util.concurrent.RejectedExecutionException e){
+                busy=false;
+                info("Penjadwalan tes lokal belum terkonfirmasi","Penjadwalan tes lokal belum dapat dikonfirmasi. Periksa kondisi aplikasi dan coba kembali bila siap.");
+            }
         },false);
         label(next,BuildConfig.PRIVATE_BUILD?"Uji privat: deteksi tambahan dan berbagi otomatis hanya setelah pilihan terpisah di tab Deteksi. Bukan perlindungan menyeluruh.":"Versi awal: belum layak sebagai satu-satunya perlindungan judol. Tidak ada pemantauan tersembunyi atau unggahan aktivitas otomatis.",12,MUTED,false);
     }
