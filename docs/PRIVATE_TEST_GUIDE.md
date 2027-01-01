@@ -277,3 +277,8 @@ PENDING actual Activity pada disposable emulator opt-in: shutdown executor aktua
 ## QA penolakan self-test worker — 31 Desember 2026
 
 PENDING actual Activity pada disposable emulator opt-in: actualexecutor shutdown→tap selftest dengan busyawalfalse, pastikan reset sebelum fixedinfo dan sentinel tidak dipantulkan; busyawaltrue tetapreturn, acceptedtrue/false dan acceptedquery/work/schedulingfailure/queuedinfo throw tetap diuji terpisah. Uji info no-op/throw/rotation/Back/TalkBack/fontbesar dan tasklama/inflight. Source/helper JVM/full build bukan Activity fault atau DNS/battery/ANR benchmark. Tidak reset/fixture destructive pada HP peserta; originalinstalledAPK+signerasli/versionCode49/offlinepreflight tetap gate upgrade.
+
+
+## QA accepted self-test failure — 1 Januari 2027
+
+PENDING actual Activity pada disposable emulator opt-in: inject RuntimeException dari selfTest sebelum/selama query, lalu tahan UIqueue dan buktikan busy belum diasumsikan reset sampai recovery action berjalan; cocokkan fixedinfo tanpa sentinel/rawdetails. Uji normal true/false callback unchanged, submission rejected branch PR55, scheduling recovery throw/queuedinfo no-op-throw/rotation-Back/TalkBack-fontbesar. Tidak retry atau mengganti executor. Source/full/helper JVM bukan Activity/OS/DNSlatency/battery/ANR proof. HP peserta tidak reset/destructivefixture; originalinstalledAPK/signerasli/versionCode50/offlinepreflight tetap gate.

@@ -1,5 +1,20 @@
 # Release Readiness
 
+## 1 Januari 2027 — feedback worker tes lokal
+
+Kandidat **0.3.47-alpha.1/code50** menangani hanya RuntimeException yang keluar dari invokasi ProtectionService.selfTest di worker yang sudah diterima. Catch menjadwalkan SATU recovery UI action; hanya bila action berjalan, busy=false dilakukan sebelum fixedinfo “Hasil tes lokal belum terkonfirmasi”. Normal result callback tetap byte-identik di luar try, outer submission-rejection PR55 tetap. Tidak mengubah selfTest DNS/proof/history/model atau menambah retry/worker replacement/cancel.
+
+| Acceptance P-FR-56 | Bukti kandidat | Batas |
+| --- | --- | --- |
+| Catch hanya selfTest RTE | Source/catchscope review | Scheduling/UI failures di luar |
+| Queued recovery busyfalse sebelum fixedinfo | Review Runnable/order/copy | Reset hanya bila UIaction berjalan |
+| Normalcallback/outerPR55 tetap | Exact diff comparison | Bukan semua busy path recovery |
+| Source-matched full gate | Fresh9ef7c0 PASS265/actualcheck valid:true/mergeEligible:true | Hasil31Des historis; instrumentation compile-only |
+
+Freshfull9ef7c0 PASS265/lint0/0/7commands/163executed/signatures/isolation/V1integrity69parityPASS. Sourcebefore/after/current43b41ac2caa939c1dbf3afdeb273694c35b1f0328da86ce38d3d47114f2d078e,129source/29reports/4artifacts/7logs; actualcheck valid:true/mergeEligible:true and independentrawreviewPASS (aapt2APK+3BC50/MLbinding). [Evidence](evidence/2027-01-01-selftest-worker-build.json). Independent summary16sections/7commands equality+package6CRC5sums/embeddedraw3binaryexact reviewPASS; Libraryreceipt rootverified; finalstaged14file independent reviewPASS; actualindex129sourcehash cocok raw. Signer asli/upgradepreflight/QAduaHP/HTTPSoperator dan DNS/battery/ANR/accessibility tetap gate; pilot14hari belum dimulai. JavaAPI/Gradle9deprecations dicatat dari logactual, bukan klaim allpatched. [Laporan](development/2027-01-01.md).
+
+Gempur_0.3.47-alpha.1_Paket_Uji.zip **SUCCESS tersimpan sekali**,648038bytes/SHA256 `8082013d8597a5dd062ba16fe47ccdba10347c32b9f811fb20fc803ec0e5121b`, LibraryID `libfile_fde3_f-db5b24aee5148191a54d97bc30aed2d8_8162528d2fa88191b5cbb7e1fb757a2a`,version0. ZIP6entries/CRC/5sums/embeddedraw/3binaryexact/receipt-xattrs-version0-hash rootverified, package independentreviewPASS. Debugsigneractualinstall belumdiverifikasi; preserveAPK/data/signerasli/versionCodenaik/offlinepreflight tanpauninstall/reset/keychat. Paket5–31DesSUCCESS historis;3/4DespersistentUNCERTAIN tetapuncertain tidakdiretry/dianggaptersimpanolehpaketbaru. Binary/rawlogs tidakmasukrepo public.
+
 ## 31 Desember 2026 — penolakan penjadwalan tes lokal
 
 Kandidat **0.3.46-alpha.1/code49** menangani hanya RejectedExecutionException sinkron pada existing worker.execute tombol “Jalankan tes proteksi aman” di home: busy=false sebelum satu upaya info tetap “Penjadwalan tes lokal belum terkonfirmasi”. Callback accepted selfTest→runOnUiThread→busy=false→normalinfo tetap byte-identik. Tidak menambah retry/worker replacement/cancel/await atau mengubah tes DNS, remote helper PR54, proof/account/history/model. Shared ordinary+private tanpa monitoring/permission baru pada ordinary.
