@@ -172,3 +172,8 @@ Kandidat0.3.45/code48 mempersempit synchronous remote worker submission rejectio
 ## Penyesuaian 31 Desember 2026
 
 Kandidat0.3.46/code49 mempersempit penolakan submission self-test, bukan seluruh lifecycle/queue/DNS/revokasi selesai. Fresh fullsource31Des/review independen wajib; hasil30Des historis. Pilot14hari belum tanggalmulai: actualinstalledAPK+signerasli/upgradepreflight+QAduaHP+HTTPSoperator masih gate. Targetpubliklama tetap tidakaktif; developeraccount/uploadsigning/domainprivacy-deletion+kontakpublik/tester sesuaiakun/keputusan Google belum dibuktikan. AABunsigned/listing/privacy/DataSafety/VPNFGSscripts/signingworkflow tetap persiapan; tidak submit/deploy/purchase/contact.
+
+
+## Penyesuaian 1 Januari 2027
+
+Kandidat0.3.47/code50 mempersempit worker selfTest RuntimeException, bukan seluruh lifecycle/queue/DNS/revokasi selesai. Pilot14hari tetap setelah originalinstalledAPK+signerasli/upgradepreflight+QAduaHP+HTTPSoperator; belum tanggalmulai. Targetpubliklama tidakaktif; developeraccount/uploadsigning/domainprivacy-deletion+kontakpublik/tester sesuaiakun/keputusan Google belum dibuktikan. AABunsigned/listing/privacy/DataSafety/VPNFGSscripts/signingworkflow persiapan, bukan upload/submission/approval/deploy.

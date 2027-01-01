@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.47-alpha.1 — 1 Januari 2027
+
+- Tes lokal: RuntimeException dari selfTest yang sudah diterima kini menjadwalkan feedback tetap; reset busy terjadi hanya bila action UI berjalan. Normal callback dan submission catch tetap. [Laporan](docs/development/2027-01-01.md).
+
 ## 0.3.46-alpha.1 — 31 Desember 2026
 
 - Tes proteksi aman: penolakan sinkron submission worker mengembalikan busy sebelum feedback tetap. Callback DNS accepted tetap; bukan DNS berhasil/worker pulih/seluruh task batal. [Laporan](docs/development/2026-12-31.md).

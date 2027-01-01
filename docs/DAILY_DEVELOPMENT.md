@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 1 Januari 2027 — feedback kegagalan worker tes lokal
+
+Kandidat **0.3.47-alpha.1/code50** menangani hanya RuntimeException yang keluar dari invokasi ProtectionService.selfTest di worker yang sudah diterima. Catch menjadwalkan SATU recovery UI action; hanya bila action berjalan, busy=false dilakukan sebelum fixedinfo “Hasil tes lokal belum terkonfirmasi”. Normal result callback tetap byte-identik di luar try, outer submission-rejection PR55 tetap. Tidak mengubah selfTest DNS/proof/history/model atau menambah retry/worker replacement/cancel. [Laporan](development/2027-01-01.md), [riset](development/2027-01-01-research.md).
+
 ## 31 Desember 2026 — penolakan penjadwalan tes lokal
 
 Kandidat **0.3.46-alpha.1/code49** menangani hanya RejectedExecutionException sinkron pada existing worker.execute tombol “Jalankan tes proteksi aman” di home: busy=false sebelum satu upaya info tetap “Penjadwalan tes lokal belum terkonfirmasi”. Callback accepted selfTest→runOnUiThread→busy=false→normalinfo tetap byte-identik. Tidak menambah retry/worker replacement/cancel/await atau mengubah tes DNS, remote helper PR54, proof/account/history/model. Shared ordinary+private tanpa monitoring/permission baru pada ordinary. [Laporan](development/2026-12-31.md), [riset](development/2026-12-31-research.md).
