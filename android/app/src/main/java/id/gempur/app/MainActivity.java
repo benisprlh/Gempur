@@ -755,7 +755,11 @@ public final class MainActivity extends Activity {
         d.setOnShowListener(v->d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(b->{try{action.accept(field.getText().toString().trim());d.dismiss();}catch(Exception e){field.setError(e.getMessage());}}));d.show();
     }
     private void remote(Work work,Done done){
-        if(busy)return;busy=true;Toast.makeText(this,"Memproses permintaan…",Toast.LENGTH_SHORT).show();
+        if(busy)return;busy=true;
+        try{Toast.makeText(this,"Memproses permintaan…",Toast.LENGTH_SHORT).show();}catch(RuntimeException e){
+            busy=false;
+            info("Persiapan permintaan belum terkonfirmasi","Persiapan permintaan belum dapat dikonfirmasi. Periksa kondisi aplikasi dan status sinkronisasi server.");return;
+        }
         try{worker.execute(()->{try{JSONObject r=work.run();runOnUiThread(()->{busy=false;if(!isFinishing()&&!isDestroyed())done.accept(r);});}
             catch(Exception e){runOnUiThread(()->{busy=false;
                 if(isFinishing()||isDestroyed())return;

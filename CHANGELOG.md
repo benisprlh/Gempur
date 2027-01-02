@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.48-alpha.1 — 2 Januari 2027
+
+- Remote: kegagalan sinkron Toast awal memulihkan busy sebelum fixedinfo dan abort sebelum submission. Normal worker/401/proof tetap; bukan all-UI recovery. [Laporan](docs/development/2027-01-02.md).
+
 ## 0.3.47-alpha.1 — 1 Januari 2027
 
 - Tes lokal: RuntimeException dari selfTest yang sudah diterima kini menjadwalkan feedback tetap; reset busy terjadi hanya bila action UI berjalan. Normal callback dan submission catch tetap. [Laporan](docs/development/2027-01-01.md).

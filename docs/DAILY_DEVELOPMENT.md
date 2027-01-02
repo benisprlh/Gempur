@@ -1,5 +1,9 @@
 # Pengembangan dan riset harian
 
+## 2 Januari 2027 — feedback persiapan permintaan
+
+Kandidat **0.3.48-alpha.1/code51** menangani hanya RuntimeException sinkron dari existing Toast.makeText(...).show() pada awal remote(work,done). Busy guard/busy=true tetap; catch melakukan busy=false sebelum fixedinfo “Persiapan permintaan belum terkonfirmasi”, lalu return bila info normal, sebelum worker.execute. Normal worker/submission/innercatch/typed401/proof/callback tetap byte-identik. Tidak menambah retry/helper/testmethod/newworker/network atau mengubah selfTest/consent/model. [Laporan](development/2027-01-02.md), [riset](development/2027-01-02-research.md).
+
 ## 1 Januari 2027 — feedback kegagalan worker tes lokal
 
 Kandidat **0.3.47-alpha.1/code50** menangani hanya RuntimeException yang keluar dari invokasi ProtectionService.selfTest di worker yang sudah diterima. Catch menjadwalkan SATU recovery UI action; hanya bila action berjalan, busy=false dilakukan sebelum fixedinfo “Hasil tes lokal belum terkonfirmasi”. Normal result callback tetap byte-identik di luar try, outer submission-rejection PR55 tetap. Tidak mengubah selfTest DNS/proof/history/model atau menambah retry/worker replacement/cancel. [Laporan](development/2027-01-01.md), [riset](development/2027-01-01-research.md).

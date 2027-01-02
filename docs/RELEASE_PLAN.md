@@ -177,3 +177,7 @@ Kandidat0.3.46/code49 mempersempit penolakan submission self-test, bukan seluruh
 ## Penyesuaian 1 Januari 2027
 
 Kandidat0.3.47/code50 mempersempit worker selfTest RuntimeException, bukan seluruh lifecycle/queue/DNS/revokasi selesai. Pilot14hari tetap setelah originalinstalledAPK+signerasli/upgradepreflight+QAduaHP+HTTPSoperator; belum tanggalmulai. Targetpubliklama tidakaktif; developeraccount/uploadsigning/domainprivacy-deletion+kontakpublik/tester sesuaiakun/keputusan Google belum dibuktikan. AABunsigned/listing/privacy/DataSafety/VPNFGSscripts/signingworkflow persiapan, bukan upload/submission/approval/deploy.
+
+## Penyesuaian 2 Januari 2027
+
+Kandidat0.3.48/code51 mempersempit kegagalan awal Toast remote, bukan seluruh lifecycle/queue/revokasi selesai. Freshfullsource2Jan/review wajib; hasil1Jan historis. Pilot14hari belumtanggalmulai: originalinstalledAPK+signerasli/upgradepreflight+QAduaHP+HTTPSoperator masihgate. Targetpubliklama tidakaktif; developeraccount/uploadsigning/domainprivacy-deletion+kontakpublik/tester sesuaiakun/Googleapproval belumdibuktikan. AABunsigned/listing/privacy/DataSafety/VPNFGSscripts/signingworkflow tetap persiapan; no submission/deploy/purchase/contact.

@@ -282,3 +282,7 @@ PENDING actual Activity pada disposable emulator opt-in: actualexecutor shutdown
 ## QA accepted self-test failure — 1 Januari 2027
 
 PENDING actual Activity pada disposable emulator opt-in: inject RuntimeException dari selfTest sebelum/selama query, lalu tahan UIqueue dan buktikan busy belum diasumsikan reset sampai recovery action berjalan; cocokkan fixedinfo tanpa sentinel/rawdetails. Uji normal true/false callback unchanged, submission rejected branch PR55, scheduling recovery throw/queuedinfo no-op-throw/rotation-Back/TalkBack-fontbesar. Tidak retry atau mengganti executor. Source/full/helper JVM bukan Activity/OS/DNSlatency/battery/ANR proof. HP peserta tidak reset/destructivefixture; originalinstalledAPK/signerasli/versionCode50/offlinepreflight tetap gate.
+
+## QA persiapan remote — 2 Januari 2027
+
+PENDING disposableemulator opt-in: syntheticToastmake/show RuntimeException/null-sentinel/partialframeworkeffects; pastikan busyfalse sebelum fixedinfo dan worker.execute tidakdicapai; info no-op/throw tidakretry/recatch. Busyawaltrue return; normalToast→worker submission/typed401/non401/queuedDone/selfTestPR56 tetap. Error/hang/async/nocallbackOS di luar. Source/helperJVM/fullbuild bukan actualActivity/Toastfault injection. QArotationBack/TalkBack/fontbesar/performance pending. HP peserta preserveAPK/data/signerasli/versionCode51/offlinepreflight, tidakreset/destructivefixture.
