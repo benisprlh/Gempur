@@ -1,5 +1,24 @@
 # Release Readiness
 
+## 2 Januari 2027 — persiapan permintaan
+
+Kandidat **0.3.48-alpha.1/code51** menangani hanya RuntimeException sinkron dari existing Toast.makeText(...).show() pada awal remote(work,done). Busy guard/busy=true tetap; catch melakukan busy=false sebelum fixedinfo “Persiapan permintaan belum terkonfirmasi”, lalu return bila info normal, sebelum worker.execute. Normal worker/submission/innercatch/typed401/proof/callback tetap byte-identik. Tidak menambah retry/helper/testmethod/newworker/network atau mengubah selfTest/consent/model.
+
+| Acceptance P-FR-57 | Bukti kandidat | Batas |
+| --- | --- | --- |
+| Catch hanya Toast awal | Source/catchscope review | Bukan actualToast fault |
+| Busyfalse sebelum fixedinfo/abortsubmission | Review order/return | Info no-op/throw; bukan displayproof |
+| Worker/401/proof tetap | Exact diff comparison | Async/queuedUI tetap terpisah |
+| Source-matched full gate | Freshdbd8eb PASS265/actualcheck valid:true/mergeEligible:true | Hasil1Jan historis; instrumentation compile-only |
+
+Fresh ONE fullschema3 **PASS265** (108Node25engine66ordinary66private), lintordinary/private0/0/7commands exit0/163forced-executed Gradletasks, signatures/isolation/V1integrity69parityPASS. Raw `out/verify/20270102T021544356Z-dbd8eb/evidence.json`,2Jan09:15:44.356–09:20:11.890WIB; Gradle4m 19s. Sourcebefore/after/current `71f198f30c6437f2b0e7eab77696e95c561f245fb81435904db366872828af8c`,129files terpisah fingerprint. Builder, author, reviewer dan root actual --check-evidence valid:true/PASS/mergeEligible:true; raw/allhash/aapt2APK+3BuildConfigcode51/MLbinding reviewPASS. [Evidence](evidence/2027-01-02-remote-start-build.json) mengikuti raw sama; independent summary16sections/7commands equality+package6entries/CRC/5sums/embeddedraw3binaryexact reviewPASS; Libraryreceipt rootverified; finalstaged review menunggu fakta aktual. Hasil1Jan historis bukan gate source baru.
+
+NoFULLFAIL2Jan/noSDKmetadatawarnings; JavaAPIdeprecationnotes+Gradle9incompatibilitysummary tetapbacklog, bukan warning-mode-all/allpatchedproof. OfficialNode24.22.3/JDK17.0.21.1+2/Gradle8.14.9/SDK36BASEr02/buildtools35 officialchecksums/pins dipakai; exactsingleversioncanonicalfreshhashboundGradle gate/bootstrapwrapperJAR-scripts unchanged. BASEr02rev2/Extension17/IsBaseSdktrue bukanext19; CA/TLSverified. Semua7logs dibaca author; commandsexit0/limits emulator-physical-play-signingfalse. Tidakmenambah mirroredtestmethod; existinghelperJVM/source review bukan actualActivity/Toast/framework/OSfault. Instrumentation hanya DIKOMPILASI; ADBempty/noHP/emulator/heldHTTP/vaultfault/OSlifecycle/DNSlatency/battery/twoHPnotifications/accessibilityproof. SoftwarePASS bukan ilmiah/Playapproval.
+
+Gempur_0.3.48-alpha.1_Paket_Uji.zip **SUCCESS tersimpan sekali**,648261bytes/SHA256 `7046278121b76e79211aac3e5be20501ab464c2fc661bed8c88a4c46f7aa7e31`, LibraryID `libfile_fde3_f-4864a65e79488191b734b829fa6a642b_8162528d2fa88191b5cbb7e1fb757a2a`,version0. ZIP6entries/CRC/5sums/embeddedraw/3binaryexact/receipt-xattrs-version0-hash rootverified, package independentreviewPASS. Debugsigneractualinstall belumdiverifikasi; preserveAPK/data/signerasli/versionCodenaik/offlinepreflight tanpauninstall/reset/keychat. Paket5Des–1JanSUCCESS historis;3/4DespersistentUNCERTAIN tetapuncertain tidakdiretry/dianggaptersimpanolehpaketbaru. Binary/rawlogs tidakmasukrepo public.
+
+Signer asli/upgradepreflight/QAduaHP/HTTPSoperator dan DNS/battery/ANR/accessibility tetapgate; pilot14hari belumdimulai. [Laporan](development/2027-01-02.md).
+
 ## 1 Januari 2027 — feedback worker tes lokal
 
 Kandidat **0.3.47-alpha.1/code50** menangani hanya RuntimeException yang keluar dari invokasi ProtectionService.selfTest di worker yang sudah diterima. Catch menjadwalkan SATU recovery UI action; hanya bila action berjalan, busy=false dilakukan sebelum fixedinfo “Hasil tes lokal belum terkonfirmasi”. Normal result callback tetap byte-identik di luar try, outer submission-rejection PR55 tetap. Tidak mengubah selfTest DNS/proof/history/model atau menambah retry/worker replacement/cancel.
